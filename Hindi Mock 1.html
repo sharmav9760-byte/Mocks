@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>जवाहर नवोदय विद्यालय (कक्षा 9) — हिंदी अभ्यास परीक्षा</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-hindi: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      font-family: var(--font-hindi);
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hindi-text {
+      line-height: 1.75;
+    }
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    .palette-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .palette-btn:hover {
+      transform: translateY(-1px);
+    }
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .timer-urgent {
+      animation: gentlePulse 1s infinite;
+    }
+    /* कस्टम स्क्रॉलबार */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- शीर्ष पट्टी (Header) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center font-bold text-lg shadow-xs shrink-0">
+          हिं
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-blue-950 leading-tight">
+            जवाहर नवोदय विद्यालय चयन परीक्षा (कक्षा 9)
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 font-medium">
+            केवल हिंदी विषय • 50 आदर्श प्रश्न • समय: 20 मिनट
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- सक्रिय विद्यार्थी का नाम (जब परीक्षा चल रही हो) -->
+        <div id="headerStudentBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
+          <span>विद्यार्थी:</span>
+          <span id="headerStudentName" class="text-blue-900"></span>
+        </div>
+
+        <!-- 20 मिनट का टाइमर (परीक्षा के दौरान) -->
+        <div id="headerTimerBox" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-bold text-sm sm:text-base tabular-nums">
+          <span>⏱ शेष समय:</span>
+          <span id="testTimerDisplay">20:00</span>
+        </div>
+
+        <!-- ध्वनि चालू / बंद बटन -->
+        <button id="soundToggleBtn" type="button"
+          class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer flex items-center gap-1.5"
+          title="ध्वनि चालू या बंद करें">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">ध्वनि चालू</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- प्रगति पट्टी (परीक्षा के दौरान) -->
+    <div id="headerProgressContainer" class="hidden border-t border-slate-100 bg-slate-50/90">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-4 font-medium">
+          <span class="text-emerald-700">उत्तर दिए गए: <strong id="countAttempted">0</strong></span>
+          <span class="text-slate-600">शेष प्रश्न: <strong id="countUnattempted">50</strong></span>
+          <span class="text-amber-700">पुनर्विचार: <strong id="countMarked">0</strong></span>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-56">
+          <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-blue-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="progressPercentText" class="text-xs font-bold text-blue-900 tabular-nums w-9 text-right">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- मुख्य सामग्री क्षेत्र -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== 1. प्रतीक्षा / स्वागत स्क्रीन ==================== -->
+    <section id="welcomeScreen" class="max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- शीर्ष अभिवादन पट्टी -->
+        <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white px-6 py-7 sm:px-8">
+          <div class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs sm:text-sm font-semibold mb-3">
+            नवोदय पार्श्व प्रवेश चयन परीक्षा (कक्षा 9) • हिंदी अभ्यास सत्र
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">
+            प्रिय विद्यार्थी, आपका हार्दिक स्वागत है!
+          </h2>
+          <p class="text-blue-100 text-sm sm:text-base hindi-text">
+            यह अभ्यास परीक्षा नवीनतम नवोदय विद्यालय समिति कक्षा 9 पार्श्व प्रवेश (कक्षा 8 स्तर) हिंदी पाठ्यक्रम और विगत वर्षों के प्रश्नों के अनुरूप तैयार की गई है। शांत मन और पूर्ण एकाग्रता के साथ अपना सर्वश्रेष्ठ प्रदर्शन करें।
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- शाम 5:30 बजे का लॉक व काउंटडाउन कार्ड -->
+          <div id="scheduleStatusCard" class="rounded-xl border p-5 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <div id="scheduleBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full mb-2"></div>
+                <p id="scheduleMessage" class="text-sm sm:text-base font-semibold text-slate-800"></p>
+              </div>
+              <div id="lockCountdownBox" class="shrink-0 bg-white border border-amber-200 rounded-xl px-4 py-2.5 text-center shadow-2xs">
+                <div class="text-[11px] font-bold text-amber-700 uppercase">शेष समय</div>
+                <div id="lockCountdownDisplay" class="text-2xl font-extrabold text-amber-900 tabular-nums tracking-wide">00:00:00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- विद्यार्थी का नाम व प्रारंभ बटन -->
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-4">
+            <div>
+              <label for="studentNameInput" class="block text-sm sm:text-base font-bold text-slate-800 mb-2">
+                अपना पूरा नाम लिखें <span class="text-rose-600">*</span>
+              </label>
+              <input
+                id="studentNameInput"
+                type="text"
+                maxlength="60"
+                autocomplete="name"
+                placeholder="उदाहरण: आरव शर्मा"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-base font-medium focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              />
+              <p id="nameErrorMsg" class="hidden mt-1.5 text-sm font-medium text-rose-600">
+                कृपया परीक्षा शुरू करने से पहले अपना नाम अवश्य लिखें।
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+              <p class="text-xs sm:text-sm text-slate-600">
+                शाम 5:30 बजते ही यदि आपका नाम दर्ज होगा, तो परीक्षा स्वतः ही आरंभ हो जाएगी।
+              </p>
+              <button
+                id="startTestBtn"
+                type="button"
+                disabled
+                class="px-6 py-3 rounded-xl font-bold text-base transition shadow-xs flex items-center justify-center gap-2 shrink-0 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed bg-blue-800 hover:bg-blue-900 text-white cursor-pointer"
+              >
+                <span id="startBtnText">टेस्ट शुरू करें (5:30 बजे तक प्रतीक्षा)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- पाठ्यक्रम व परीक्षा नियम सारांश -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl border border-slate-200 p-4 bg-white">
+              <h3 class="font-bold text-blue-950 text-sm sm:text-base mb-2.5 flex items-center gap-2">
+                <span>📋</span> पाठ्यक्रम संरचना (50 प्रश्न)
+              </h3>
+              <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <li class="flex justify-between"><span>1. वर्ण विचार, उच्चारण व वर्तनी शुद्धि</span><strong class="text-blue-900">6 प्रश्न</strong></li>
+                <li class="flex justify-between"><span>2. संधि और समास</span><strong class="text-blue-900">8 प्रश्न</strong></li>
+                <li class="flex justify-between"><span>3. उपसर्ग और प्रत्यय</span><strong class="text-blue-900">5 प्रश्न</strong></li>
+                <li class="flex justify-between"><span>4. पर्यायवाची, विलोम व अनेकार्थी</span><strong class="text-blue-900">9 प्रश्न</strong></li>
+                <li class="flex justify-between"><span>5. वाक्यांश हेतु एक शब्द व तत्सम-तद्भव</span><strong class="text-blue-900">6 प्रश्न</strong></li>
+                <li class="flex justify-between"><span>6. मुहावरे एवं लोकोक्तियाँ</span><strong class="text-blue-900">6 प्रश्न</strong></li>
+                <li class="flex justify-between"><span>7. वाक्य-शुद्धि, लिंग, वचन, कारक व काल</span><strong class="text-blue-900">5 प्रश्न</strong></li>
+                <li class="flex justify-between"><span>8. अपठित गद्यांश (बोध एवं व्याकरण)</span><strong class="text-blue-900">5 प्रश्न</strong></li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 p-4 bg-white flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-blue-950 text-sm sm:text-base mb-2.5 flex items-center gap-2">
+                  <span>📌</span> परीक्षा के प्रमुख निर्देश
+                </h3>
+                <ul class="text-xs sm:text-sm text-slate-700 space-y-2 hindi-text">
+                  <li>• कुल <strong>50 बहुविकल्पीय प्रश्न</strong> हैं, प्रत्येक प्रश्न के 4 विकल्प हैं।</li>
+                  <li>• कुल अवधि <strong>20 मिनट</strong> है। समय समाप्त होने पर उत्तर स्वतः जमा हो जाएँगे।</li>
+                  <li>• कोई ऋणात्मक अंकन (नकारात्मक अंक) नहीं है।</li>
+                  <li>• परीक्षा के बीच पृष्ठ रीफ्रेश होने पर भी आपका समय और उत्तर सुरक्षित रहेंगे।</li>
+                </ul>
+              </div>
+              <div class="mt-4 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 font-medium">
+                सुझाव: परीक्षा पूर्ण होने पर गलत व छोड़े गए प्रश्नों की व्याख्या अपनी अभ्यास कॉपी में अवश्य लिखें।
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. सक्रिय परीक्षा स्क्रीन ==================== -->
+    <section id="testScreen" class="hidden space-y-5">
+      <!-- संक्षिप्त निर्देश पट्टी -->
+      <div class="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 flex items-start sm:items-center gap-3 text-xs sm:text-sm text-amber-950">
+        <span class="text-lg leading-none shrink-0">📝</span>
+        <p class="font-medium hindi-text">
+          <strong>महत्वपूर्ण निर्देश:</strong> सभी प्रश्नों को ध्यानपूर्वक पढ़ें। परीक्षा जमा करने के पश्चात् प्रत्येक प्रश्न की व्याकरणिक व्याख्या अवश्य देखें और अपनी अशुद्धियों को अपनी अभ्यास कॉपी में लिखकर दोहराएँ।
+        </p>
+      </div>
+
+      <!-- प्रश्न कार्ड -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <!-- प्रश्न शीर्षक -->
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="questionNumberBadge" class="px-3 py-1 rounded-lg bg-blue-900 text-white text-xs sm:text-sm font-bold">
+              प्रश्न 1 / 50
+            </span>
+            <span id="questionTopicBadge" class="px-3 py-1 rounded-lg bg-blue-50 text-blue-900 border border-blue-200 text-xs sm:text-sm font-semibold">
+              खंड 1
+            </span>
+          </div>
+          <span id="questionMarkBadge" class="hidden px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold">
+            ★ पुनर्विचार हेतु चिह्नित
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- अपठित गद्यांश बॉक्स (केवल प्रश्न 46–50 के लिए) -->
+          <div id="passageContainer" class="hidden rounded-xl bg-indigo-50/70 border border-indigo-200 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm sm:text-base font-bold text-indigo-950 flex items-center gap-1.5">
+                <span>📖</span> अपठित गद्यांश (निम्नलिखित अनुच्छेद को ध्यानपूर्वक पढ़कर प्रश्न का उत्तर दें)
+              </h3>
+            </div>
+            <p id="passageText" class="text-sm sm:text-base text-slate-800 hindi-text font-medium"></p>
+          </div>
+
+          <!-- प्रश्न का पाठ -->
+          <div>
+            <h2 id="questionPrompt" class="text-lg sm:text-xl font-bold text-slate-900 hindi-text"></h2>
+          </div>
+
+          <!-- विकल्प (क, ख, ग, घ) -->
+          <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
+        </div>
+
+        <!-- नेविगेशन और क्रिया बटन -->
+        <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="prevBtn" type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-45 disabled:cursor-not-allowed text-sm font-bold text-slate-700 transition cursor-pointer">
+              ← पिछला प्रश्न
+            </button>
+            <button id="markReviewBtn" type="button"
+              class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-sm font-bold text-amber-900 transition cursor-pointer">
+              पुनर्विचार हेतु चिह्नित करें
+            </button>
+            <button id="clearResponseBtn" type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 text-sm font-bold text-slate-700 transition cursor-pointer">
+              उत्तर हटाएँ
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="nextBtn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-bold transition cursor-pointer shadow-xs">
+              अगला प्रश्न →
+            </button>
+            <button id="openSubmitModalBtn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition cursor-pointer shadow-xs">
+              परीक्षा जमा करें
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- निचली प्रश्न तालिका (Question Palette 1–50) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+            प्रश्न तालिका (सीधे किसी भी प्रश्न पर जाएँ)
+          </h3>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-700">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span> उत्तर दिया गया
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> पुनर्विचार
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-violet-600 inline-block"></span> उत्तर व पुनर्विचार
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-300 inline-block"></span> अनुत्तरित
+            </span>
+          </div>
+        </div>
+        <div id="questionPaletteGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. परिणाम व समीक्षा स्क्रीन ==================== -->
+    <section id="resultScreen" class="hidden space-y-6">
+      <!-- प्राप्तांक कार्ड (Scorecard) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-950 to-indigo-900 text-white px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="text-xs sm:text-sm text-blue-200 font-semibold mb-1">परीक्षा परिणाम पत्र • हिंदी (कक्षा 9)</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold" id="resultStudentName">विद्यार्थी</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-white/15 backdrop-blur rounded-xl px-5 py-3 text-center">
+              <div class="text-xs text-blue-100 font-medium">कुल प्राप्तांक</div>
+              <div id="resultScoreBig" class="text-3xl font-extrabold tabular-nums">0 / 50</div>
+            </div>
+            <button id="resetTestBtn" type="button"
+              class="px-4 py-3 rounded-xl bg-white text-blue-950 hover:bg-blue-50 font-bold text-xs sm:text-sm transition cursor-pointer shadow-xs">
+              नई अभ्यास परीक्षा दें
+            </button>
+          </div>
+        </div>
+
+        <!-- मुख्य आँकड़े -->
+        <div class="p-6 grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+            <div class="text-xs font-bold text-emerald-700">सही उत्तर</div>
+            <div id="statCorrect" class="text-2xl font-extrabold text-emerald-800 mt-1 tabular-nums">0</div>
+          </div>
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-4 text-center">
+            <div class="text-xs font-bold text-rose-700">गलत उत्तर</div>
+            <div id="statIncorrect" class="text-2xl font-extrabold text-rose-800 mt-1 tabular-nums">0</div>
+          </div>
+          <div class="rounded-xl bg-slate-100 border border-slate-200 p-4 text-center">
+            <div class="text-xs font-bold text-slate-600">छोड़े गए</div>
+            <div id="statUnattempted" class="text-2xl font-extrabold text-slate-800 mt-1 tabular-nums">0</div>
+          </div>
+          <div class="rounded-xl bg-blue-50 border border-blue-200 p-4 text-center">
+            <div class="text-xs font-bold text-blue-700">सटीकता</div>
+            <div id="statAccuracy" class="text-2xl font-extrabold text-blue-900 mt-1 tabular-nums">0%</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 rounded-xl bg-indigo-50 border border-indigo-200 p-4 text-center">
+            <div class="text-xs font-bold text-indigo-700">लिया गया समय</div>
+            <div id="statTimeTaken" class="text-xl sm:text-2xl font-extrabold text-indigo-900 mt-1 tabular-nums">00:00</div>
+          </div>
+        </div>
+
+        <!-- रचनात्मक हिंदी मार्गदर्शन -->
+        <div class="px-6 pb-6">
+          <div id="feedbackBox" class="rounded-xl border p-4 sm:p-5 hindi-text">
+            <h3 class="font-bold text-base mb-1.5 flex items-center gap-2">
+              <span>💡</span> शिक्षक का मार्गदर्शन एवं सुधार सुझाव
+            </h3>
+            <p id="feedbackText" class="text-sm sm:text-base"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- विषयवार प्रदर्शन तालिका -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+        <h3 class="text-lg font-bold text-blue-950 mb-4">विषयवार प्रदर्शन विवरण</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                <th class="py-3 px-3 font-bold">व्याकरण / बोध खंड</th>
+                <th class="py-3 px-3 font-bold text-center">कुल प्रश्न</th>
+                <th class="py-3 px-3 font-bold text-center text-emerald-700">सही</th>
+                <th class="py-3 px-3 font-bold text-center text-rose-700">गलत</th>
+                <th class="py-3 px-3 font-bold text-center text-slate-600">छोड़े गए</th>
+                <th class="py-3 px-3 font-bold text-right">सटीकता / अंक %</th>
+              </tr>
+            </thead>
+            <tbody id="topicTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- संपूर्ण 50 प्रश्नों की समीक्षा -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-blue-950">संपूर्ण 50 प्रश्नों की व्याख्या सहित समीक्षा</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">अपनी गलतियों को पहचानकर उन्हें अभ्यास कॉपी में अवश्य लिखें।</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter="all"
+              class="review-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-blue-900 text-white border-blue-900">
+              सभी प्रश्न (<span id="filterCountAll">50</span>)
+            </button>
+            <button type="button" data-filter="incorrect"
+              class="review-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+              केवल गलत (<span id="filterCountIncorrect">0</span>)
+            </button>
+            <button type="button" data-filter="unattempted"
+              class="review-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+              छोड़े गए (<span id="filterCountUnattempted">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="reviewListContainer" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- अंतिम जमा पुष्टिकरण संवाद (Confirmation Modal) -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4">
+      <h3 class="text-xl font-extrabold text-slate-900">क्या आप परीक्षा जमा करना चाहते हैं?</h3>
+      <p class="text-sm text-slate-600 hindi-text">
+        जमा करने के बाद आप उत्तरों में परिवर्तन नहीं कर सकेंगे और आपका अंतिम परिणाम तुरंत प्रदर्शित हो जाएगा।
+      </p>
+      <div class="grid grid-cols-3 gap-2 text-center py-2">
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
+          <div class="text-xs text-emerald-700 font-semibold">उत्तर दिए</div>
+          <div id="modalAttempted" class="text-lg font-extrabold text-emerald-900">0</div>
+        </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5">
+          <div class="text-xs text-amber-700 font-semibold">पुनर्विचार</div>
+          <div id="modalMarked" class="text-lg font-extrabold text-amber-900">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-100 border border-slate-200 p-2.5">
+          <div class="text-xs text-slate-600 font-semibold">छोड़े गए</div>
+          <div id="modalUnattempted" class="text-lg font-extrabold text-slate-800">0</div>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancelSubmitBtn" type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-sm font-bold text-slate-700 cursor-pointer">
+          वापस परीक्षा पर जाएँ
+        </button>
+        <button id="confirmSubmitBtn" type="button"
+          class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold cursor-pointer">
+          हाँ, अंतिम जमा करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- पाद लेख (Footer) -->
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500">
+      जवाहर नवोदय विद्यालय चयन परीक्षा (कक्षा 9 पार्श्व प्रवेश) — शुद्ध हिंदी अभ्यास मंच
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== 1. परीक्षा का पाठ्यक्रम व 50 प्रश्न ====================
+      const OPTION_LABELS = ['क', 'ख', 'ग', 'घ'];
+      const TOTAL_TEST_SECONDS = 20 * 60; // 20 मिनट = 1200 सेकंड
+      const STORAGE_KEY = 'jnvst_class9_hindi_mock_state_v1';
+      const SOUND_KEY = 'jnvst_class9_hindi_sound_enabled_v1';
+
+      const PASSAGE_TEXT =
+        'समय मानव जीवन की सबसे अमूल्य निधि है। खोया हुआ धन कठिन परिश्रम से पुनः अर्जित किया जा सकता है, किंतु बीता हुआ एक क्षण भी किसी कीमत पर वापस नहीं लौटता। प्रकृति के समस्त उपादान—सूर्य, चंद्रमा, ऋतुएँ और नदियाँ—नियमित समय-चक्र के अनुसार अपना कार्य संपादित करते हैं। जो विद्यार्थी समय के मूल्य को पहचानकर प्रत्येक कार्य का संतुलित विभाजन करता है, वह न केवल परीक्षाओं में सफलता प्राप्त करता है, अपितु जीवन के प्रत्येक क्षेत्र में आत्मविश्वास से आगे बढ़ता है। इसके विपरीत, आलस्य में समय गँवाने वाले व्यक्ति अंततः पश्चाताप ही करते हैं। अतः अनुशासन और समयबद्धता ही उन्नति का वास्तविक आधार हैं।';
+
+      const TOPICS = [
+        { id: 'varna', name: 'वर्ण विचार, उच्चारण व वर्तनी शुद्धि' },
+        { id: 'sandhi_samas', name: 'संधि और समास' },
+        { id: 'upsarg_pratyay', name: 'उपसर्ग और प्रत्यय' },
+        { id: 'shabd_bhandar', name: 'पर्यायवाची, विलोम व अनेकार्थी शब्द' },
+        { id: 'ek_shabd_tatsam', name: 'वाक्यांश हेतु एक शब्द व तत्सम-तद्भव' },
+        { id: 'muhavare', name: 'मुहावरे एवं लोकोक्तियाँ' },
+        { id: 'vakya_vyakaran', name: 'वाक्य-शुद्धि, लिंग, वचन, कारक व काल' },
+        { id: 'gadyansh', name: 'अपठित गद्यांश (बोध एवं व्याकरण)' }
+      ];
+
+      const QUESTIONS = [
+        // --- खंड 1: वर्ण विचार, उच्चारण व वर्तनी शुद्धि (6 प्रश्न: Q1–Q6) ---
+        {
+          id: 1,
+          topicId: 'varna',
+          question: 'निम्नलिखित में से शुद्ध वर्तनी वाला शब्द चुनिए—',
+          options: ['उज्वल', 'उज्ज्वल', 'उज्व्वल', 'ऊज्ज्वल'],
+          answer: 1,
+          explanation: '‘उत् + ज्वल’ की व्यंजन संधि से ‘उज्ज्वल’ शब्द बनता है, जिसमें दोनों ‘ज’ आधे (हलंत) रहते हैं।'
+        },
+        {
+          id: 2,
+          topicId: 'varna',
+          question: '‘कवि’ शब्द का शुद्ध स्त्रीलिंग रूप व सही वर्तनी कौन-सी है?',
+          options: ['कवियित्री', 'कवयित्री', 'कवियत्री', 'कवयत्री'],
+          answer: 1,
+          explanation: '‘कवि’ का शुद्ध स्त्रीलिंग रूप ‘कवयित्री’ है। इसमें ‘व’ पर कोई मात्रा नहीं लगती, ‘य’ पर ह्रस्व इ (ि) तथा ‘त्र’ पर दीर्घ ई (ी) की मात्रा होती है।'
+        },
+        {
+          id: 3,
+          topicId: 'varna',
+          question: 'हिंदी वर्णमाला में ‘क्ष’ संयुक्त व्यंजन किन दो वर्णों के मेल से बनता है?',
+          options: ['क् + ष', 'क् + श', 'ख् + ष', 'क् + स'],
+          answer: 0,
+          explanation: '‘क्ष’ एक संयुक्त व्यंजन है, जिसका निर्माण स्वर-रहित ‘क्’ और मूर्धन्य ‘ष्’ (अर्थात् क् + ष) के योग से होता है।'
+        },
+        {
+          id: 4,
+          topicId: 'varna',
+          question: 'उच्चारण स्थान की दृष्टि से ‘च, छ, ज, झ, ञ’ किस वर्ग के अंतर्गत आते हैं?',
+          options: ['कंठ्य', 'मूर्धन्य', 'तालव्य', 'दंत्य'],
+          answer: 2,
+          explanation: 'च-वर्ग (च, छ, ज, झ, ञ) का उच्चारण जिह्वा के तालु को स्पर्श करने से होता है, अतः ये ‘तालव्य’ व्यंजन कहलाते हैं।'
+        },
+        {
+          id: 5,
+          topicId: 'varna',
+          question: 'निम्नलिखित में से किस शब्द की वर्तनी अशुद्ध है?',
+          options: ['आशीर्वाद', 'उपर्युक्त', 'संसारिक', 'पूजनीय'],
+          answer: 2,
+          explanation: '‘संसार’ शब्द में ‘इक’ प्रत्यय लगने से आदि स्वर में वृद्धि होती है, जिससे शुद्ध शब्द ‘सांसारिक’ बनता है; ‘संसारिक’ अशुद्ध है।'
+        },
+        {
+          id: 6,
+          topicId: 'varna',
+          question: 'निम्नलिखित में से ‘अंतःस्थ’ व्यंजनों का सही समूह कौन-सा है?',
+          options: ['श, ष, स, ह', 'य, र, ल, व', 'क्ष, त्र, ज्ञ, श्र', 'ड़, ढ़, ं, ः'],
+          answer: 1,
+          explanation: '‘य, र, ल, व’ को अंतःस्थ व्यंजन कहा जाता है, क्योंकि इनका उच्चारण स्वर और व्यंजन के मध्य स्थित माना जाता है। (श, ष, स, ह ऊष्म व्यंजन हैं।)'
+        },
+
+        // --- खंड 2: संधि और समास (8 प्रश्न: Q7–Q14) ---
+        {
+          id: 7,
+          topicId: 'sandhi_samas',
+          question: '‘स्वागत’ शब्द का सही संधि-विच्छेद क्या होगा?',
+          options: ['स्व + आगत', 'सु + आगत', 'स्वा + गत', 'स + आगत'],
+          answer: 1,
+          explanation: '‘सु + आगत = स्वागत’ में यण स्वर संधि है। यहाँ ‘उ’ के पश्चात् भिन्न स्वर ‘आ’ आने पर ‘उ’ का ‘व्’ हो जाता है।'
+        },
+        {
+          id: 8,
+          topicId: 'sandhi_samas',
+          question: '‘नयन’ शब्द में कौन-सी संधि है?',
+          options: ['गुण संधि', 'वृद्धि संधि', 'अयादि संधि', 'दीर्घ संधि'],
+          answer: 2,
+          explanation: '‘ने + अन = नयन’ में अयादि स्वर संधि है, जहाँ ‘ए’ के बाद ‘अ’ आने पर ‘ए’ का परिवर्तन ‘अय्’ में हो जाता है।'
+        },
+        {
+          id: 9,
+          topicId: 'sandhi_samas',
+          question: '‘सज्जन’ शब्द का शुद्ध संधि-विच्छेद चुनिए—',
+          options: ['सज् + जन', 'सत् + जन', 'सद् + जन', 'स + जन'],
+          answer: 1,
+          explanation: '‘सत् + जन = सज्जन’ में व्यंजन संधि है। नियम के अनुसार ‘त्’ के बाद ‘ज’ आने पर ‘त्’ भी ‘ज्’ में परिवर्तित हो जाता है।'
+        },
+        {
+          id: 10,
+          topicId: 'sandhi_samas',
+          question: '‘नीरोग’ शब्द का सही संधि-विच्छेद क्या है?',
+          options: ['नी + रोग', 'निः + रोग', 'निर + रोग', 'नि + अरोग'],
+          answer: 1,
+          explanation: '‘निः + रोग = नीरोग’ में विसर्ग संधि है। विसर्ग के बाद ‘र’ आने पर विसर्ग का लोप हो जाता है और पूर्ववर्ती ह्रस्व ‘इ’ दीर्घ ‘ई’ हो जाता है।'
+        },
+        {
+          id: 11,
+          topicId: 'sandhi_samas',
+          question: '‘पीतांबर’ (पीला है अंबर जिसका अर्थात् श्रीकृष्ण) में कौन-सा समास है?',
+          options: ['कर्मधारय समास', 'तत्पुरुष समास', 'बहुव्रीहि समास', 'द्विगु समास'],
+          answer: 2,
+          explanation: 'जब दोनों पद मिलकर किसी तीसरे विशेष अर्थ (श्रीकृष्ण/विष्णु) की ओर संकेत करते हैं, तब वहाँ ‘बहुव्रीहि समास’ होता है।'
+        },
+        {
+          id: 12,
+          topicId: 'sandhi_samas',
+          question: '‘यथाशक्ति’ शब्द का सही समास-विग्रह और समास का नाम बताइए—',
+          options: ['शक्ति के अनुसार — अव्ययीभाव समास', 'शक्ति से हीन — तत्पुरुष समास', 'यथा और शक्ति — द्वंद्व समास', 'शक्ति का स्वामी — बहुव्रीहि समास'],
+          answer: 0,
+          explanation: '‘यथाशक्ति’ का प्रथम पद ‘यथा’ अव्यय है तथा इसका विग्रह ‘शक्ति के अनुसार’ होता है, अतः यह अव्ययीभाव समास है।'
+        },
+        {
+          id: 13,
+          topicId: 'sandhi_samas',
+          question: 'निम्नलिखित में से किस शब्द में ‘द्विगु समास’ है?',
+          options: ['देशभक्ति', 'नीलकमल', 'चौराहा', 'माता-पिता'],
+          answer: 2,
+          explanation: '‘चौराहा’ (चार राहों का समूह) का प्रथम पद संख्यावाचक है और यह समूह का बोध कराता है, इसलिए यहाँ द्विगु समास है।'
+        },
+        {
+          id: 14,
+          topicId: 'sandhi_samas',
+          question: '‘देशभक्ति’ शब्द का सही समास-विग्रह क्या होगा?',
+          options: ['देश में भक्ति', 'देश के लिए भक्ति', 'देश से भक्ति', 'देश पर भक्ति'],
+          answer: 1,
+          explanation: '‘देशभक्ति’ का सही विग्रह ‘देश के लिए भक्ति’ होता है। इसमें संप्रदान तत्पुरुष समास (के लिए परसर्ग का लोप) है।'
+        },
+
+        // --- खंड 3: उपसर्ग और प्रत्यय (5 प्रश्न: Q15–Q19) ---
+        {
+          id: 15,
+          topicId: 'upsarg_pratyay',
+          question: '‘प्रतिकूल’ शब्द में कौन-सा उपसर्ग प्रयुक्त हुआ है?',
+          options: ['प्र', 'प्रति', 'पर', 'प्रा'],
+          answer: 1,
+          explanation: '‘प्रतिकूल’ शब्द ‘प्रति’ उपसर्ग और ‘कूल’ मूल शब्द के संयोग से निर्मित है।'
+        },
+        {
+          id: 16,
+          topicId: 'upsarg_pratyay',
+          question: '‘निर्धन’ शब्द में उपसर्ग और मूल शब्द का सही विकल्प कौन-सा है?',
+          options: ['नि + धन', 'निर् + धन', 'निः + धन', 'निर + धन'],
+          answer: 1,
+          explanation: '‘निर्धन’ शब्द में स्वर-रहित ‘निर्’ उपसर्ग तथा ‘धन’ मूल शब्द का प्रयोग हुआ है।'
+        },
+        {
+          id: 17,
+          topicId: 'upsarg_pratyay',
+          question: '‘सजावट’ शब्द में किस प्रत्यय का प्रयोग किया गया है?',
+          options: ['वट', 'आवट', 'आट', 'ट'],
+          answer: 1,
+          explanation: '‘सज’ धातु (सजना क्रिया) में ‘आवट’ प्रत्यय जुड़ने से ‘सजावट’ भाववाचक संज्ञा बनती है।'
+        },
+        {
+          id: 18,
+          topicId: 'upsarg_pratyay',
+          question: '‘भौगोलिक’ शब्द में मूल शब्द और प्रत्यय की सही पहचान कीजिए—',
+          options: ['भूगोल + इक', 'भोगोल + इक', 'भू + गोलिक', 'भौगोल + क'],
+          answer: 0,
+          explanation: '‘भूगोल’ मूल शब्द में ‘इक’ प्रत्यय जुड़ने पर प्रथम स्वर ‘ऊ’ की वृद्धि ‘औ’ में हो जाती है और ‘भौगोलिक’ शब्द बनता है।'
+        },
+        {
+          id: 19,
+          topicId: 'upsarg_pratyay',
+          question: 'निम्नलिखित में से किस शब्द में ‘अ’ उपसर्ग का प्रयोग नहीं हुआ है?',
+          options: ['अज्ञान', 'अनपढ़', 'अनाथ', 'असत्य'],
+          answer: 1,
+          explanation: 'अज्ञान (अ + ज्ञान), अनाथ (अ + नाथ) और असत्य (अ + सत्य) में ‘अ’ उपसर्ग है, जबकि ‘अनपढ़’ में ‘अन’ उपसर्ग प्रयुक्त हुआ है।'
+        },
+
+        // --- खंड 4: पर्यायवाची, विलोम, और अनेकार्थी शब्द (9 प्रश्न: Q20–Q28) ---
+        {
+          id: 20,
+          topicId: 'shabd_bhandar',
+          question: 'निम्नलिखित में से ‘कमल’ शब्द का पर्यायवाची कौन-सा नहीं है?',
+          options: ['पंकज', 'जलज', 'नीरद', 'सरोज'],
+          answer: 2,
+          explanation: 'पंकज, जलज और सरोज ‘कमल’ के पर्यायवाची हैं, जबकि ‘नीरद’ (नीर देने वाला) ‘बादल’ का पर्यायवाची होता है।'
+        },
+        {
+          id: 21,
+          topicId: 'shabd_bhandar',
+          question: '‘सूर्य’ का सही पर्यायवाची समूह कौन-सा है?',
+          options: ['दिनकर, दिवाकर, भास्कर', 'राकेश, मयंक, शशि', 'पावक, अनल, कृशानु', 'समीर, मारुत, पवन'],
+          answer: 0,
+          explanation: 'दिनकर, दिवाकर और भास्कर ‘सूर्य’ के पर्यायवाची हैं। शेष विकल्प क्रमशः चंद्रमा, अग्नि और वायु के पर्यायवाची हैं।'
+        },
+        {
+          id: 22,
+          topicId: 'shabd_bhandar',
+          question: '‘अमृत’ शब्द का सही पर्यायवाची चुनिए—',
+          options: ['गरल', 'पीयूष', 'कालकूट', 'हलाहल'],
+          answer: 1,
+          explanation: '‘पीयूष’ (सुधा, अमी, सोम) ‘अमृत’ का पर्यायवाची है, जबकि गरल, कालकूट और हलाहल ‘विष’ के पर्यायवाची हैं।'
+        },
+        {
+          id: 23,
+          topicId: 'shabd_bhandar',
+          question: '‘उत्कर्ष’ शब्द का सटीक विलोम शब्द क्या है?',
+          options: ['निष्कर्ष', 'अपकर्ष', 'विकर्ष', 'संकर्ष'],
+          answer: 1,
+          explanation: '‘उत्कर्ष’ (उन्नति या ऊपर उठना) का सटीक विपरीतार्थक शब्द ‘अपकर्ष’ (अवनति या नीचे गिरना) है।'
+        },
+        {
+          id: 24,
+          topicId: 'shabd_bhandar',
+          question: '‘स्थावर’ शब्द का सही विलोम शब्द चुनिए—',
+          options: ['चंचल', 'चेतन', 'जंगम', 'जड़'],
+          answer: 2,
+          explanation: '‘स्थावर’ (जो एक स्थान पर अचल रहे) का विलोम ‘जंगम’ (जो चल-फिर सके) होता है।'
+        },
+        {
+          id: 25,
+          topicId: 'shabd_bhandar',
+          question: '‘अनुरक्त’ शब्द का विपरीतार्थक (विलोम) शब्द क्या होगा?',
+          options: ['आरक्त', 'विरक्त', 'आसक्त', 'परिरक्त'],
+          answer: 1,
+          explanation: '‘अनुरक्त’ (जिसका किसी विषय में अनुराग या लगाव हो) का विलोम ‘विरक्त’ (उदासीन/लगाव रहित) होता है।'
+        },
+        {
+          id: 26,
+          topicId: 'shabd_bhandar',
+          question: 'निम्नलिखित में से कौन-सा शब्द ‘कनक’ का अनेकार्थी अर्थ नहीं है?',
+          options: ['सोना', 'धतूरा', 'गेहूँ', 'चाँदी'],
+          answer: 3,
+          explanation: '‘कनक’ के प्रमुख अनेकार्थी अर्थ सोना, धतूरा और गेहूँ हैं; ‘चाँदी’ इसका अर्थ नहीं होता।'
+        },
+        {
+          id: 27,
+          topicId: 'shabd_bhandar',
+          question: '‘अंबर’ शब्द के दो भिन्न अर्थ (अनेकार्थी) कौन-से हैं?',
+          options: ['आकाश और वस्त्र', 'पृथ्वी और जल', 'बादल और हवा', 'पर्वत और नदी'],
+          answer: 0,
+          explanation: '‘अंबर’ एक अनेकार्थी शब्द है, जिसका प्रयोग ‘आकाश’ और ‘वस्त्र’ (कपड़ा) दोनों अर्थों में किया जाता है।'
+        },
+        {
+          id: 28,
+          topicId: 'shabd_bhandar',
+          question: '‘कर’ शब्द का निम्नलिखित में से कौन-सा अर्थ नहीं होता?',
+          options: ['हाथ', 'शुल्क (राजस्व)', 'किरण', 'कान'],
+          answer: 3,
+          explanation: '‘कर’ अनेकार्थी शब्द है, जिसके अर्थ हाथ, शुल्क, किरण तथा हाथी की सूँड़ होते हैं; ‘कान’ (कर्ण) इसका अर्थ नहीं है।'
+        },
+
+        // --- खंड 5: वाक्यांश के लिए एक शब्द और तत्सम-तद्भव (6 प्रश्न: Q29–Q34) ---
+        {
+          id: 29,
+          topicId: 'ek_shabd_tatsam',
+          question: '‘जो सब कुछ जानता हो’ — इस वाक्यांश के लिए एक उपयुक्त शब्द है:',
+          options: ['अल्पज्ञ', 'सर्वज्ञ', 'अज्ञ', 'मर्मज्ञ'],
+          answer: 1,
+          explanation: 'जो सब कुछ जानता हो उसे ‘सर्वज्ञ’ कहते हैं। कम जानने वाले को ‘अल्पज्ञ’ और कुछ न जानने वाले को ‘अज्ञ’ कहा जाता है।'
+        },
+        {
+          id: 30,
+          topicId: 'ek_shabd_tatsam',
+          question: '‘जिसका कोई शत्रु न जन्मा हो’ — वाक्यांश के लिए एक शब्द चुनिए:',
+          options: ['शत्रुहीन', 'अजातशत्रु', 'निर्विरोध', 'अपराजित'],
+          answer: 1,
+          explanation: 'जिसका कोई शत्रु उत्पन्न ही न हुआ हो, उसके लिए एक शब्द ‘अजातशत्रु’ प्रयुक्त होता है।'
+        },
+        {
+          id: 31,
+          topicId: 'ek_shabd_tatsam',
+          question: '‘जो किए गए उपकार को मानता हो’ — उसके लिए एक शब्द क्या होगा?',
+          options: ['कृतघ्न', 'कृतज्ञ', 'परोपकारी', 'उपकृत'],
+          answer: 1,
+          explanation: 'किए गए उपकार को मानने वाला ‘कृतज्ञ’ कहलाता है, जबकि उपकार को भूल जाने या न मानने वाले को ‘कृतघ्न’ कहते हैं।'
+        },
+        {
+          id: 32,
+          topicId: 'ek_shabd_tatsam',
+          question: 'निम्नलिखित में से ‘अग्नि’ शब्द का तद्भव रूप कौन-सा है?',
+          options: ['अनल', 'आग', 'पावक', 'अंगार'],
+          answer: 1,
+          explanation: 'संस्कृत का ‘अग्नि’ तत्सम शब्द है, जिसका हिंदी में परिवर्तित तद्भव रूप ‘आग’ है।'
+        },
+        {
+          id: 33,
+          topicId: 'ek_shabd_tatsam',
+          question: 'निम्नलिखित में से कौन-सा शब्द ‘तत्सम’ है?',
+          options: ['कान', 'हाथ', 'दुग्ध', 'घर'],
+          answer: 2,
+          explanation: '‘दुग्ध’ संस्कृत का मूल (तत्सम) शब्द है, जिसका तद्भव रूप ‘दूध’ है। कान (कर्ण), हाथ (हस्त) व घर (गृह) तद्भव शब्द हैं।'
+        },
+        {
+          id: 34,
+          topicId: 'ek_shabd_tatsam',
+          question: '‘घी’ तद्भव शब्द का सही तत्सम रूप क्या होगा?',
+          options: ['घृत', 'घृणा', 'क्षीर', 'दधि'],
+          answer: 0,
+          explanation: '‘घी’ का तत्सम रूप ‘घृत’ होता है। (‘क्षीर’ से खीर तथा ‘दधि’ से दही तद्भव शब्द बनते हैं।)'
+        },
+
+        // --- खंड 6: मुहावरे एवं लोकोक्तियाँ (6 प्रश्न: Q35–Q40) ---
+        {
+          id: 35,
+          topicId: 'muhavare',
+          question: '‘ईद का चाँद होना’ मुहावरे का सही अर्थ क्या है?',
+          options: ['अत्यधिक सुंदर दिखाई देना', 'बहुत दिनों बाद दिखाई देना', 'त्योहार के दिन मिलना', 'रात्रि में यात्रा करना'],
+          answer: 1,
+          explanation: '‘ईद का चाँद होना’ मुहावरे का अर्थ है—बहुत लंबे अंतराल के बाद दिखाई देना या मिलना।'
+        },
+        {
+          id: 36,
+          topicId: 'muhavare',
+          question: '‘आँख का तारा’ मुहावरे का सटीक अर्थ चुनिए—',
+          options: ['बहुत क्रोधित होना', 'अत्यंत प्यारा होना', 'धोखा दे जाना', 'बहुत दूर होना'],
+          answer: 1,
+          explanation: '‘आँख का तारा होना’ का अर्थ ‘अत्यधिक प्रिय या प्यारा होना’ होता है।'
+        },
+        {
+          id: 37,
+          topicId: 'muhavare',
+          question: '‘ऊँट के मुँह में जीरा’ लोकोक्ति का सही अर्थ क्या है?',
+          options: ['असंभव कार्य को संभव बनाना', 'आवश्यकता से बहुत कम वस्तु मिलना', 'जानवर को कम भोजन देना', 'स्वादिष्ट भोजन की कमी होना'],
+          answer: 1,
+          explanation: 'जहाँ अधिक मात्रा की आवश्यकता हो, किंतु उसकी तुलना में अत्यंत कम वस्तु प्राप्त हो, वहाँ ‘ऊँट के मुँह में जीरा’ कहा जाता है।'
+        },
+        {
+          id: 38,
+          topicId: 'muhavare',
+          question: '‘अंधों में काना राजा’ लोकोक्ति का उपयुक्त भावार्थ कौन-सा है?',
+          options: [
+            'मूर्खों के बीच थोड़ा-सा ज्ञान रखने वाला ही श्रेष्ठ माना जाता है',
+            'नेत्रहीनों का नेतृत्व करना कठिन होता है',
+            'दोष होने पर भी राजा बन जाना',
+            'बिना योग्यता के बड़ा पद प्राप्त करना'
+          ],
+          answer: 0,
+          explanation: 'इस लोकोक्ति का भावार्थ यह है कि अज्ञानियों के मध्य अल्पज्ञ व्यक्ति को भी विद्वान अथवा श्रेष्ठ मान लिया जाता है।'
+        },
+        {
+          id: 39,
+          topicId: 'muhavare',
+          question: '‘नौ दो ग्यारह होना’ मुहावरे का उचित वाक्य प्रयोग किस विकल्प में हुआ है?',
+          options: [
+            'मोहन ने नौ और दो जोड़कर ग्यारह लिख दिया।',
+            'पुलिस को देखते ही चोर नौ दो ग्यारह हो गए।',
+            'परीक्षा में नौ से ग्यारह बजे तक समय मिला।',
+            'दोनों मित्रों में नौ दो ग्यारह की बात तय हुई।'
+          ],
+          answer: 1,
+          explanation: '‘नौ दो ग्यारह होना’ का अर्थ ‘चुपचाप भाग जाना’ है, जिसका सटीक और स्वाभाविक प्रयोग विकल्प (ख) में हुआ है।'
+        },
+        {
+          id: 40,
+          topicId: 'muhavare',
+          question: '‘नाच न जाने आँगन टेढ़ा’ लोकोक्ति का सही अर्थ बताइए—',
+          options: [
+            'नृत्य सीखने के लिए बड़ा आँगन चाहिए',
+            'अपनी अयोग्यता छिपाने के लिए साधन या परिस्थिति में दोष निकालना',
+            'टेढ़े आँगन में नृत्य नहीं हो सकता',
+            'दिखावा करने से कार्य बिगड़ जाता है'
+          ],
+          answer: 1,
+          explanation: 'जब कोई व्यक्ति स्वयं किसी कार्य में दक्ष न हो और अपनी कमजोरी छिपाने के लिए साधनों पर दोष मढ़े, तब यह लोकोक्ति प्रयुक्त होती है।'
+        },
+
+        // --- खंड 7: वाक्य-शुद्धि, लिंग, वचन, कारक, सर्वनाम/विशेषण व काल (5 प्रश्न: Q41–Q45) ---
+        {
+          id: 41,
+          topicId: 'vakya_vyakaran',
+          question: 'निम्नलिखित में से व्याकरण की दृष्टि से शुद्ध वाक्य कौन-सा है?',
+          options: [
+            'मेरे को अभी बाजार जाना है।',
+            'वह अनेकों बार दिल्ली गया है।',
+            'कृपया मुझे एक गिलास पानी दीजिए।',
+            'सीता ने गीत गाई।'
+          ],
+          answer: 2,
+          explanation: '‘कृपया मुझे एक गिलास पानी दीजिए’ पूर्णतः शुद्ध वाक्य है। अन्य वाक्यों में क्रमशः सर्वनाम (‘मुझे’), वचन (‘अनेक’) और क्रिया-लिंग (‘गाया’) की अशुद्धियाँ हैं।'
+        },
+        {
+          id: 42,
+          topicId: 'vakya_vyakaran',
+          question: '‘पेड़ से पत्ता गिरा’ — इस वाक्य में ‘पेड़ से’ पद में कौन-सा कारक है?',
+          options: ['करण कारक', 'अपादान कारक', 'संप्रदान कारक', 'अधिकरण कारक'],
+          answer: 1,
+          explanation: 'जहाँ किसी वस्तु से दूसरी वस्तु के अलग होने (अलगाव) का भाव प्रकट हो, वहाँ ‘अपादान कारक’ होता है। यहाँ पत्ता पेड़ से अलग हो रहा है।'
+        },
+        {
+          id: 43,
+          topicId: 'vakya_vyakaran',
+          question: '‘यह पुस्तक बहुत रोचक है।’ — इस वाक्य में ‘रोचक’ शब्द व्याकरण की किस कोटि के अंतर्गत आता है?',
+          options: ['संज्ञा', 'सर्वनाम', 'विशेषण', 'क्रिया-विशेषण'],
+          answer: 2,
+          explanation: '‘रोचक’ शब्द संज्ञा (‘पुस्तक’) की विशेषता (गुण) प्रकट कर रहा है, अतः यह गुणवाचक विशेषण है।'
+        },
+        {
+          id: 44,
+          topicId: 'vakya_vyakaran',
+          question: '‘दादी ने बच्चों को कहानी सुनाई।’ — यह वाक्य किस काल का उदाहरण है?',
+          options: ['सामान्य वर्तमान काल', 'सामान्य भूतकाल', 'संदिग्ध भविष्यत् काल', 'अपूर्ण भूतकाल'],
+          answer: 1,
+          explanation: '‘सुनाई’ क्रिया से कार्य के बीते हुए समय में सामान्य रूप से पूर्ण होने का बोध होता है, इसलिए यह सामान्य भूतकाल का उदाहरण है।'
+        },
+        {
+          id: 45,
+          topicId: 'vakya_vyakaran',
+          question: 'निम्नलिखित में से कौन-सा शब्द पुल्लिंग नहीं है (अर्थात् स्त्रीलिंग है)?',
+          options: ['हिमालय', 'सोमवार', 'नदी', 'सोना'],
+          answer: 2,
+          explanation: '‘नदी’ स्त्रीलिंग शब्द है (जैसे—नदी बहती है), जबकि पर्वतों के नाम (हिमालय), दिनों के नाम (सोमवार) और धातु (सोना) पुल्लिंग होते हैं।'
+        },
+
+        // --- खंड 8: अपठित गद्यांश (5 प्रश्न: Q46–Q50) ---
+        {
+          id: 46,
+          topicId: 'gadyansh',
+          hasPassage: true,
+          question: 'गद्यांश के अनुसार मानव जीवन की सबसे अमूल्य निधि किसे बताया गया है?',
+          options: ['धन को', 'समय को', 'आत्मविश्वास को', 'प्रकृति को'],
+          answer: 1,
+          explanation: 'गद्यांश के प्रथम वाक्य में स्पष्ट उल्लेख है कि “समय मानव जीवन की सबसे अमूल्य निधि है।”'
+        },
+        {
+          id: 47,
+          topicId: 'gadyansh',
+          hasPassage: true,
+          question: 'आलस्य में समय गँवाने वाले व्यक्ति को अंत में क्या प्राप्त होता है?',
+          options: ['सफलता', 'धन', 'पश्चाताप', 'आत्मविश्वास'],
+          answer: 2,
+          explanation: 'गद्यांश के अनुसार “आलस्य में समय गँवाने वाले व्यक्ति अंततः पश्चाताप ही करते हैं।”'
+        },
+        {
+          id: 48,
+          topicId: 'gadyansh',
+          hasPassage: true,
+          question: 'गद्यांश में प्रयुक्त ‘अमूल्य’ शब्द का सही अर्थ क्या है?',
+          options: [
+            'जिसका कोई मूल्य न आंका जा सके (अत्यंत कीमती)',
+            'जो बहुत सस्ता हो',
+            'जो आसानी से मिल जाए',
+            'जिसका मूल्य शून्य हो'
+          ],
+          answer: 0,
+          explanation: '‘अमूल्य’ शब्द का अर्थ है—इतना मूल्यवान कि उसका कोई मूल्य निर्धारित न किया जा सके।'
+        },
+        {
+          id: 49,
+          topicId: 'gadyansh',
+          hasPassage: true,
+          question: 'गद्यांश में प्रयुक्त ‘समयबद्धता’ शब्द में कौन-सा प्रत्यय जुड़ा है?',
+          options: ['बद्ध', 'ता', 'आ', 'द्धता'],
+          answer: 1,
+          explanation: '‘समयबद्ध’ विशेषण शब्द में ‘ता’ प्रत्यय जुड़ने से ‘समयबद्धता’ भाववाचक संज्ञा का निर्माण हुआ है।'
+        },
+        {
+          id: 50,
+          topicId: 'gadyansh',
+          hasPassage: true,
+          question: 'प्रस्तुत गद्यांश का सर्वाधिक उपयुक्त शीर्षक क्या हो सकता है?',
+          options: ['धन का महत्त्व', 'प्रकृति की सुंदरता', 'समय का सदुपयोग', 'परीक्षा की चिंता'],
+          answer: 2,
+          explanation: 'संपूर्ण गद्यांश समय के मूल्य, अनुशासन और उसके सही उपयोग पर केंद्रित है, अतः ‘समय का सदुपयोग’ सर्वाधिक उपयुक्त शीर्षक है।'
+        }
+      ];
+
+      // ==================== 2. ऑफ़लाइन वेब ऑडियो ध्वनि प्रणाली ====================
+      let soundEnabled = true;
+      try {
+        const savedSound = localStorage.getItem(SOUND_KEY);
+        if (savedSound !== null) soundEnabled = savedSound === 'true';
+      } catch (_) {}
+
+      let audioCtx = null;
+      function getAudioContext() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type, volume, delay = 0) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+
+      function playClickSFX() {
+        playTone(620, 0.06, 'sine', 0.05);
+      }
+
+      function playUnlockChimeSFX() {
+        playTone(523.25, 0.22, 'triangle', 0.09, 0);
+        playTone(659.25, 0.22, 'triangle', 0.09, 0.14);
+        playTone(783.99, 0.35, 'triangle', 0.1, 0.28);
+      }
+
+      function playSubmitChimeSFX() {
+        playTone(587.33, 0.18, 'sine', 0.08, 0);
+        playTone(880.0, 0.32, 'sine', 0.09, 0.15);
+      }
+
+      function playWarningSFX() {
+        playTone(440, 0.14, 'sine', 0.07, 0);
+        playTone(440, 0.14, 'sine', 0.07, 0.22);
+      }
+
+      // ==================== 3. स्थिति (State) एवं लोकल स्टोरेज ====================
+      function createDefaultState(name = '') {
+        return {
+          studentName: name,
+          status: 'waiting', // 'waiting' | 'active' | 'submitted'
+          remainingSeconds: TOTAL_TEST_SECONDS,
+          currentIndex: 0,
+          answers: {},
+          markedForReview: {},
+          timeTakenSeconds: 0
+        };
+      }
+
+      let state = loadState();
+      let lockInterval = null;
+      let testInterval = null;
+      let unlockTriggeredThisLoad = false;
+      let warningTwoMinPlayed = false;
+      let activeReviewFilter = 'all';
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return createDefaultState();
+          return {
+            studentName: typeof parsed.studentName === 'string' ? parsed.studentName : '',
+            status: ['waiting', 'active', 'submitted'].includes(parsed.status) ? parsed.status : 'waiting',
+            remainingSeconds: Number.isFinite(parsed.remainingSeconds) ? Math.max(0, Math.min(TOTAL_TEST_SECONDS, parsed.remainingSeconds)) : TOTAL_TEST_SECONDS,
+            currentIndex: Number.isInteger(parsed.currentIndex) ? Math.max(0, Math.min(QUESTIONS.length - 1, parsed.currentIndex)) : 0,
+            answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+            markedForReview: parsed.markedForReview && typeof parsed.markedForReview === 'object' ? parsed.markedForReview : {},
+            timeTakenSeconds: Number.isFinite(parsed.timeTakenSeconds) ? parsed.timeTakenSeconds : 0
+          };
+        } catch (_) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      // ==================== 4. DOM संदर्भ ====================
+      const el = {
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundIcon: document.getElementById('soundIcon'),
+        soundLabel: document.getElementById('soundLabel'),
+        headerStudentBadge: document.getElementById('headerStudentBadge'),
+        headerStudentName: document.getElementById('headerStudentName'),
+        headerTimerBox: document.getElementById('headerTimerBox'),
+        testTimerDisplay: document.getElementById('testTimerDisplay'),
+        headerProgressContainer: document.getElementById('headerProgressContainer'),
+        countAttempted: document.getElementById('countAttempted'),
+        countUnattempted: document.getElementById('countUnattempted'),
+        countMarked: document.getElementById('countMarked'),
+        progressBarFill: document.getElementById('progressBarFill'),
+        progressPercentText: document.getElementById('progressPercentText'),
+
+        welcomeScreen: document.getElementById('welcomeScreen'),
+        scheduleStatusCard: document.getElementById('scheduleStatusCard'),
+        scheduleBadge: document.getElementById('scheduleBadge'),
+        scheduleMessage: document.getElementById('scheduleMessage'),
+        lockCountdownBox: document.getElementById('lockCountdownBox'),
+        lockCountdownDisplay: document.getElementById('lockCountdownDisplay'),
+        studentNameInput: document.getElementById('studentNameInput'),
+        nameErrorMsg: document.getElementById('nameErrorMsg'),
+        startTestBtn: document.getElementById('startTestBtn'),
+        startBtnText: document.getElementById('startBtnText'),
+
+        testScreen: document.getElementById('testScreen'),
+        questionNumberBadge: document.getElementById('questionNumberBadge'),
+        questionTopicBadge: document.getElementById('questionTopicBadge'),
+        questionMarkBadge: document.getElementById('questionMarkBadge'),
+        passageContainer: document.getElementById('passageContainer'),
+        passageText: document.getElementById('passageText'),
+        questionPrompt: document.getElementById('questionPrompt'),
+        optionsContainer: document.getElementById('optionsContainer'),
+        prevBtn: document.getElementById('prevBtn'),
+        markReviewBtn: document.getElementById('markReviewBtn'),
+        clearResponseBtn: document.getElementById('clearResponseBtn'),
+        nextBtn: document.getElementById('nextBtn'),
+        openSubmitModalBtn: document.getElementById('openSubmitModalBtn'),
+        questionPaletteGrid: document.getElementById('questionPaletteGrid'),
+
+        submitModal: document.getElementById('submitModal'),
+        modalAttempted: document.getElementById('modalAttempted'),
+        modalMarked: document.getElementById('modalMarked'),
+        modalUnattempted: document.getElementById('modalUnattempted'),
+        cancelSubmitBtn: document.getElementById('cancelSubmitBtn'),
+        confirmSubmitBtn: document.getElementById('confirmSubmitBtn'),
+
+        resultScreen: document.getElementById('resultScreen'),
+        resultStudentName: document.getElementById('resultStudentName'),
+        resultScoreBig: document.getElementById('resultScoreBig'),
+        resetTestBtn: document.getElementById('resetTestBtn'),
+        statCorrect: document.getElementById('statCorrect'),
+        statIncorrect: document.getElementById('statIncorrect'),
+        statUnattempted: document.getElementById('statUnattempted'),
+        statAccuracy: document.getElementById('statAccuracy'),
+        statTimeTaken: document.getElementById('statTimeTaken'),
+        feedbackBox: document.getElementById('feedbackBox'),
+        feedbackText: document.getElementById('feedbackText'),
+        topicTableBody: document.getElementById('topicTableBody'),
+        filterCountAll: document.getElementById('filterCountAll'),
+        filterCountIncorrect: document.getElementById('filterCountIncorrect'),
+        filterCountUnattempted: document.getElementById('filterCountUnattempted'),
+        reviewListContainer: document.getElementById('reviewListContainer')
+      };
+
+      // ==================== 5. सहायक फ़ंक्शन ====================
+      function pad2(n) {
+        return String(Math.floor(n)).padStart(2, '0');
+      }
+
+      function formatMMSS(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+      }
+
+      function formatHHMMSS(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = s % 60;
+        return `${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`;
+      }
+
+      function getTarget530PM() {
+        const target = new Date();
+        target.setHours(17, 30, 0, 0); // आज शाम 5:30:00 बजे
+        return target;
+      }
+
+      function getTopicName(topicId) {
+        const found = TOPICS.find((t) => t.id === topicId);
+        return found ? found.name : '';
+      }
+
+      function updateSoundUI() {
+        el.soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        el.soundLabel.textContent = soundEnabled ? 'ध्वनि चालू' : 'ध्वनि बंद';
+      }
+
+      el.soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        try {
+          localStorage.setItem(SOUND_KEY, String(soundEnabled));
+        } catch (_) {}
+        updateSoundUI();
+        if (soundEnabled) playClickSFX();
+      });
+
+      // ==================== 6. शाम 5:30 बजे का लॉक व स्वागत स्क्रीन ====================
+      function renderScheduleLock() {
+        const now = new Date();
+        const target = getTarget530PM();
+        const diffMs = target.getTime() - now.getTime();
+
+        if (diffMs > 0) {
+          const remainingSec = Math.ceil(diffMs / 1000);
+          el.scheduleStatusCard.className = 'rounded-xl border border-amber-200 bg-amber-50 p-5 transition-colors';
+          el.scheduleBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full mb-2 bg-amber-200/70 text-amber-900';
+          el.scheduleBadge.textContent = '🔒 निर्धारित समय लॉक सक्रिय';
+          el.scheduleMessage.textContent = `टेस्ट ठीक शाम 5:30 बजे शुरू होगा — शेष समय: ${formatHHMMSS(remainingSec)}`;
+          el.lockCountdownBox.classList.remove('hidden');
+          el.lockCountdownDisplay.textContent = formatHHMMSS(remainingSec);
+
+          el.startTestBtn.disabled = true;
+          el.startBtnText.textContent = 'टेस्ट शुरू करें (शाम 5:30 बजे खुलेगा)';
+        } else {
+          // समय 5:30 बजे या उसके बाद हो चुका है
+          el.scheduleStatusCard.className = 'rounded-xl border border-emerald-200 bg-emerald-50 p-5 transition-colors';
+          el.scheduleBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full mb-2 bg-emerald-200/70 text-emerald-900';
+          el.scheduleBadge.textContent = '🔓 परीक्षा कक्ष खुला है';
+          el.scheduleMessage.textContent = 'शाम 5:30 बज चुके हैं। आप अपना नाम लिखकर तुरंत 20 मिनट की अभ्यास परीक्षा आरंभ कर सकते हैं।';
+          el.lockCountdownBox.classList.add('hidden');
+
+          el.startTestBtn.disabled = false;
+          el.startBtnText.textContent = 'टेस्ट शुरू करें';
+
+          // यदि विद्यार्थी प्रतीक्षा स्क्रीन पर ही था और ठीक 5:30:00 बजे हुए हैं
+          if (!unlockTriggeredThisLoad && lockInterval !== null) {
+            unlockTriggeredThisLoad = true;
+            clearInterval(lockInterval);
+            lockInterval = null;
+            playUnlockChimeSFX();
+
+            const trimmedName = el.studentNameInput.value.trim();
+            if (trimmedName.length > 0 && state.status === 'waiting') {
+              state.studentName = trimmedName;
+              beginActiveTest(false);
+            } else {
+              el.studentNameInput.focus();
+            }
+          }
+        }
+      }
+
+      function showWelcomeScreen() {
+        clearInterval(testInterval);
+        testInterval = null;
+
+        el.welcomeScreen.classList.remove('hidden');
+        el.testScreen.classList.add('hidden');
+        el.resultScreen.classList.add('hidden');
+
+        el.headerStudentBadge.classList.add('hidden');
+        el.headerStudentBadge.classList.remove('flex');
+        el.headerTimerBox.classList.add('hidden');
+        el.headerTimerBox.classList.remove('flex');
+        el.headerProgressContainer.classList.add('hidden');
+
+        el.studentNameInput.value = state.studentName || '';
+        unlockTriggeredThisLoad = false;
+
+        if (lockInterval) clearInterval(lockInterval);
+        renderScheduleLock();
+        const now = new Date();
+        if (getTarget530PM().getTime() > now.getTime()) {
+          lockInterval = setInterval(renderScheduleLock, 500);
+        }
+      }
+
+      el.studentNameInput.addEventListener('input', () => {
+        state.studentName = el.studentNameInput.value;
+        saveState();
+        if (el.studentNameInput.value.trim().length > 0) {
+          el.nameErrorMsg.classList.add('hidden');
+        }
+      });
+
+      el.studentNameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !el.startTestBtn.disabled) {
+          e.preventDefault();
+          el.startTestBtn.click();
+        }
+      });
+
+      el.startTestBtn.addEventListener('click', () => {
+        const now = new Date();
+        if (now.getTime() < getTarget530PM().getTime()) return;
+
+        const name = el.studentNameInput.value.trim();
+        if (!name) {
+          el.nameErrorMsg.classList.remove('hidden');
+          el.studentNameInput.focus();
+          return;
+        }
+        state.studentName = name;
+        playUnlockChimeSFX();
+        beginActiveTest(true);
+      });
+
+      // ==================== 7. सक्रिय परीक्षा संचालन ====================
+      function beginActiveTest(isFreshOrButton) {
+        if (lockInterval) {
+          clearInterval(lockInterval);
+          lockInterval = null;
+        }
+        if (state.status !== 'active') {
+          state.status = 'active';
+          state.remainingSeconds = TOTAL_TEST_SECONDS;
+          state.currentIndex = 0;
+          state.answers = {};
+          state.markedForReview = {};
+          state.timeTakenSeconds = 0;
+          warningTwoMinPlayed = false;
+          saveState();
+        }
+        try {
+          history.pushState({ jnvstActive: true }, '', window.location.href);
+        } catch (_) {}
+
+        el.welcomeScreen.classList.add('hidden');
+        el.resultScreen.classList.add('hidden');
+        el.testScreen.classList.remove('hidden');
+
+        el.headerStudentName.textContent = state.studentName;
+        el.headerStudentBadge.classList.remove('hidden');
+        el.headerStudentBadge.classList.add('flex');
+        el.headerTimerBox.classList.remove('hidden');
+        el.headerTimerBox.classList.add('flex');
+        el.headerProgressContainer.classList.remove('hidden');
+
+        renderQuestion();
+        renderPalette();
+        updateProgressStats();
+        startTestTimer();
+      }
+
+      function updateTimerUI() {
+        el.testTimerDisplay.textContent = formatMMSS(state.remainingSeconds);
+        el.headerTimerBox.classList.remove(
+          'bg-blue-50', 'border-blue-200', 'text-blue-900',
+          'bg-amber-50', 'border-amber-300', 'text-amber-900',
+          'bg-rose-50', 'border-rose-300', 'text-rose-700', 'timer-urgent'
+        );
+
+        if (state.remainingSeconds <= 60) {
+          el.headerTimerBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-700', 'timer-urgent');
+        } else if (state.remainingSeconds <= 300) {
+          el.headerTimerBox.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+        } else {
+          el.headerTimerBox.classList.add('bg-blue-50', 'border-blue-200', 'text-blue-900');
+        }
+      }
+
+      function startTestTimer() {
+        if (testInterval) clearInterval(testInterval);
+        updateTimerUI();
+
+        if (state.remainingSeconds <= 0) {
+          finalizeAndSubmitTest();
+          return;
+        }
+
+        testInterval = setInterval(() => {
+          state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
+          saveState();
+          updateTimerUI();
+
+          if (state.remainingSeconds === 120 && !warningTwoMinPlayed) {
+            warningTwoMinPlayed = true;
+            playWarningSFX();
+          }
+
+          if (state.remainingSeconds <= 0) {
+            clearInterval(testInterval);
+            testInterval = null;
+            finalizeAndSubmitTest();
+          }
+        }, 1000);
+      }
+
+      function updateProgressStats() {
+        const attempted = Object.keys(state.answers).length;
+        const unattempted = QUESTIONS.length - attempted;
+        const marked = Object.keys(state.markedForReview).filter((k) => state.markedForReview[k]).length;
+        const pct = Math.round((attempted / QUESTIONS.length) * 100);
+
+        el.countAttempted.textContent = attempted;
+        el.countUnattempted.textContent = unattempted;
+        el.countMarked.textContent = marked;
+        el.progressBarFill.style.width = `${pct}%`;
+        el.progressPercentText.textContent = `${pct}%`;
+      }
+
+      function renderQuestion() {
+        const idx = state.currentIndex;
+        const q = QUESTIONS[idx];
+        const selectedOpt = state.answers[idx];
+        const isMarked = Boolean(state.markedForReview[idx]);
+
+        el.questionNumberBadge.textContent = `प्रश्न ${idx + 1} / ${QUESTIONS.length}`;
+        el.questionTopicBadge.textContent = getTopicName(q.topicId);
+
+        if (isMarked) {
+          el.questionMarkBadge.classList.remove('hidden');
+          el.markReviewBtn.textContent = 'पुनर्विचार चिह्न हटाएँ';
+          el.markReviewBtn.className = 'px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-200/70 hover:bg-amber-200 text-sm font-bold text-amber-950 transition cursor-pointer';
+        } else {
+          el.questionMarkBadge.classList.add('hidden');
+          el.markReviewBtn.textContent = 'पुनर्विचार हेतु चिह्नित करें';
+          el.markReviewBtn.className = 'px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-sm font-bold text-amber-900 transition cursor-pointer';
+        }
+
+        if (q.hasPassage) {
+          el.passageContainer.classList.remove('hidden');
+          el.passageText.textContent = PASSAGE_TEXT;
+        } else {
+          el.passageContainer.classList.add('hidden');
+        }
+
+        el.questionPrompt.textContent = q.question;
+
+        el.optionsContainer.innerHTML = '';
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = selectedOpt === optIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'option-card w-full text-left px-4 py-3.5 rounded-xl border-2 flex items-start gap-3.5 cursor-pointer ' +
+            (isSelected
+              ? 'border-blue-700 bg-blue-50/90 text-blue-950 shadow-2xs'
+              : 'border-slate-200 bg-white text-slate-800');
+
+          const badge = document.createElement('span');
+          badge.className =
+            'w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 ' +
+            (isSelected ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 border border-slate-300');
+          badge.textContent = OPTION_LABELS[optIdx];
+
+          const txt = document.createElement('span');
+          txt.className = 'text-base font-medium hindi-text';
+          txt.textContent = optText;
+
+          btn.appendChild(badge);
+          btn.appendChild(txt);
+          btn.addEventListener('click', () => {
+            playClickSFX();
+            state.answers[idx] = optIdx;
+            saveState();
+            renderQuestion();
+            renderPalette();
+            updateProgressStats();
+          });
+
+          el.optionsContainer.appendChild(btn);
+        });
+
+        el.prevBtn.disabled = idx === 0;
+        el.nextBtn.disabled = idx === QUESTIONS.length - 1;
+        el.clearResponseBtn.disabled = selectedOpt === undefined;
+      }
+
+      function renderPalette() {
+        el.questionPaletteGrid.innerHTML = '';
+        QUESTIONS.forEach((_, idx) => {
+          const isCurrent = idx === state.currentIndex;
+          const isAnswered = state.answers[idx] !== undefined;
+          const isMarked = Boolean(state.markedForReview[idx]);
+
+          let colorClasses = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+          if (isAnswered && isMarked) {
+            colorClasses = 'bg-violet-600 text-white border-violet-700';
+          } else if (isAnswered) {
+            colorClasses = 'bg-emerald-600 text-white border-emerald-700';
+          } else if (isMarked) {
+            colorClasses = 'bg-amber-400 text-amber-950 border-amber-500';
+          }
+
+          const ringClass = isCurrent ? 'ring-2 ring-blue-700 ring-offset-2 font-extrabold' : 'font-bold';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `palette-btn h-9 rounded-lg border text-xs sm:text-sm tabular-nums cursor-pointer ${colorClasses} ${ringClass}`;
+          btn.textContent = idx + 1;
+          btn.title = `प्रश्न ${idx + 1}`;
+          btn.addEventListener('click', () => {
+            playClickSFX();
+            state.currentIndex = idx;
+            saveState();
+            renderQuestion();
+            renderPalette();
+          });
+
+          el.questionPaletteGrid.appendChild(btn);
+        });
+      }
+
+      // नेविगेशन बटन
+      el.prevBtn.addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          playClickSFX();
+          state.currentIndex -= 1;
+          saveState();
+          renderQuestion();
+          renderPalette();
+        }
+      });
+
+      el.nextBtn.addEventListener('click', () => {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          playClickSFX();
+          state.currentIndex += 1;
+          saveState();
+          renderQuestion();
+          renderPalette();
+        }
+      });
+
+      el.markReviewBtn.addEventListener('click', () => {
+        playClickSFX();
+        const idx = state.currentIndex;
+        if (state.markedForReview[idx]) {
+          delete state.markedForReview[idx];
+        } else {
+          state.markedForReview[idx] = true;
+        }
+        saveState();
+        renderQuestion();
+        renderPalette();
+        updateProgressStats();
+      });
+
+      el.clearResponseBtn.addEventListener('click', () => {
+        playClickSFX();
+        const idx = state.currentIndex;
+        delete state.answers[idx];
+        saveState();
+        renderQuestion();
+        renderPalette();
+        updateProgressStats();
+      });
+
+      // जमा पुष्टिकरण संवाद
+      el.openSubmitModalBtn.addEventListener('click', () => {
+        playClickSFX();
+        const attempted = Object.keys(state.answers).length;
+        const marked = Object.keys(state.markedForReview).filter((k) => state.markedForReview[k]).length;
+        const unattempted = QUESTIONS.length - attempted;
+
+        el.modalAttempted.textContent = attempted;
+        el.modalMarked.textContent = marked;
+        el.modalUnattempted.textContent = unattempted;
+        el.submitModal.classList.remove('hidden');
+      });
+
+      el.cancelSubmitBtn.addEventListener('click', () => {
+        playClickSFX();
+        el.submitModal.classList.add('hidden');
+      });
+
+      el.confirmSubmitBtn.addEventListener('click', () => {
+        el.submitModal.classList.add('hidden');
+        finalizeAndSubmitTest();
+      });
+
+      // ==================== 8. परीक्षा समाप्ति, परिणाम पत्र व समीक्षा ====================
+      function finalizeAndSubmitTest() {
+        if (testInterval) {
+          clearInterval(testInterval);
+          testInterval = null;
+        }
+        state.status = 'submitted';
+        state.timeTakenSeconds = Math.max(0, TOTAL_TEST_SECONDS - state.remainingSeconds);
+        saveState();
+        playSubmitChimeSFX();
+        showResultScreen();
+      }
+
+      function computeAnalytics() {
+        let correct = 0;
+        let incorrect = 0;
+        let unattempted = 0;
+
+        const topicStats = {};
+        TOPICS.forEach((t) => {
+          topicStats[t.id] = {
+            id: t.id,
+            name: t.name,
+            total: 0,
+            correct: 0,
+            incorrect: 0,
+            unattempted: 0
+          };
+        });
+
+        QUESTIONS.forEach((q, idx) => {
+          const ts = topicStats[q.topicId];
+          ts.total += 1;
+          const userAns = state.answers[idx];
+          if (userAns === undefined) {
+            unattempted += 1;
+            ts.unattempted += 1;
+          } else if (userAns === q.answer) {
+            correct += 1;
+            ts.correct += 1;
+          } else {
+            incorrect += 1;
+            ts.incorrect += 1;
+          }
+        });
+
+        const attempted = correct + incorrect;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+        return { correct, incorrect, unattempted, attempted, accuracy, topicStats };
+      }
+
+      function showResultScreen() {
+        el.welcomeScreen.classList.add('hidden');
+        el.testScreen.classList.add('hidden');
+        el.resultScreen.classList.remove('hidden');
+
+        el.headerStudentBadge.classList.add('hidden');
+        el.headerStudentBadge.classList.remove('flex');
+        el.headerTimerBox.classList.add('hidden');
+        el.headerTimerBox.classList.remove('flex');
+        el.headerProgressContainer.classList.add('hidden');
+
+        const analytics = computeAnalytics();
+
+        el.resultStudentName.textContent = state.studentName || 'विद्यार्थी';
+        el.resultScoreBig.textContent = `${analytics.correct} / ${QUESTIONS.length}`;
+        el.statCorrect.textContent = analytics.correct;
+        el.statIncorrect.textContent = analytics.incorrect;
+        el.statUnattempted.textContent = analytics.unattempted;
+        el.statAccuracy.textContent = `${analytics.accuracy}%`;
+
+        const mins = Math.floor(state.timeTakenSeconds / 60);
+        const secs = state.timeTakenSeconds % 60;
+        el.statTimeTaken.textContent = `${pad2(mins)}:${pad2(secs)}`;
+
+        // कमजोर विषय की पहचान एवं हिंदी मार्गदर्शन
+        const topicArray = Object.values(analytics.topicStats);
+        let weakest = topicArray[0];
+        let lowestRatio = 2;
+        topicArray.forEach((t) => {
+          const ratio = t.total > 0 ? t.correct / t.total : 1;
+          if (ratio < lowestRatio) {
+            lowestRatio = ratio;
+            weakest = t;
+          }
+        });
+
+        let msg = '';
+        if (analytics.correct >= 43) {
+          el.feedbackBox.className = 'rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 p-4 sm:p-5 hindi-text';
+          msg = `शाबाश ${state.studentName}! आपका प्रदर्शन अत्यंत सराहनीय है। आपने ${analytics.correct} अंक प्राप्त करके मजबूत व्याकरणिक पकड़ का परिचय दिया है। फिर भी “${weakest.name}” खंड के गलत या छूटे प्रश्नों को एक बार अपनी अभ्यास कॉपी में अवश्य लिख लें ताकि परीक्षा में शत-प्रतिशत अंक सुनिश्चित हो सकें।`;
+        } else if (analytics.correct >= 30) {
+          el.feedbackBox.className = 'rounded-xl border border-blue-200 bg-blue-50 text-blue-950 p-4 sm:p-5 hindi-text';
+          msg = `बहुत अच्छा प्रयास, ${state.studentName}! आपका आधार मजबूत है और निरंतर अभ्यास से आप 45+ अंकों तक आसानी से पहुँच सकते हैं। आपका अपेक्षाकृत कमजोर क्षेत्र “${weakest.name}” रहा है। कृपया नीचे दी गई व्याख्या पढ़कर इस विषय के नियमों को अपनी कॉपी में नोट करें और पुनः अभ्यास करें।`;
+        } else {
+          el.feedbackBox.className = 'rounded-xl border border-amber-200 bg-amber-50 text-amber-950 p-4 sm:p-5 hindi-text';
+          msg = `प्रयास अच्छा रहा, ${state.studentName}! घबराने की आवश्यकता नहीं है—यह अभ्यास परीक्षा आपकी कमियों को समय रहते पहचानने के लिए ही है। विशेष रूप से “${weakest.name}” खंड पर अधिक ध्यान दें। आज ही सभी गलत और छूटे हुए प्रश्नों को उनकी व्याख्या सहित अपनी कॉपी में लिखें और कल पुनः दोहराएँ।`;
+        }
+        el.feedbackText.textContent = msg;
+
+        // विषयवार तालिका
+        el.topicTableBody.innerHTML = '';
+        topicArray.forEach((t) => {
+          const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50';
+          tr.innerHTML = `
+            <td class="py-3 px-3 font-semibold text-slate-800">${t.name}</td>
+            <td class="py-3 px-3 text-center font-medium tabular-nums">${t.total}</td>
+            <td class="py-3 px-3 text-center font-bold text-emerald-700 tabular-nums">${t.correct}</td>
+            <td class="py-3 px-3 text-center font-bold text-rose-700 tabular-nums">${t.incorrect}</td>
+            <td class="py-3 px-3 text-center font-medium text-slate-600 tabular-nums">${t.unattempted}</td>
+            <td class="py-3 px-3 text-right font-bold text-blue-900 tabular-nums">${pct}%</td>
+          `;
+          el.topicTableBody.appendChild(tr);
+        });
+
+        // फ़िल्टर गिनती
+        el.filterCountAll.textContent = QUESTIONS.length;
+        el.filterCountIncorrect.textContent = analytics.incorrect;
+        el.filterCountUnattempted.textContent = analytics.unattempted;
+
+        activeReviewFilter = 'all';
+        updateFilterButtons();
+        renderReviewList();
+      }
+
+      function updateFilterButtons() {
+        document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+          const f = btn.getAttribute('data-filter');
+          if (f === activeReviewFilter) {
+            btn.className = 'review-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-blue-900 text-white border-blue-900';
+          } else {
+            btn.className = 'review-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+          }
+        });
+      }
+
+      document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playClickSFX();
+          activeReviewFilter = btn.getAttribute('data-filter');
+          updateFilterButtons();
+          renderReviewList();
+        });
+      });
+
+      function renderReviewList() {
+        el.reviewListContainer.innerHTML = '';
+        let shownCount = 0;
+
+        QUESTIONS.forEach((q, idx) => {
+          const userAns = state.answers[idx];
+          const isUnattempted = userAns === undefined;
+          const isCorrect = !isUnattempted && userAns === q.answer;
+          const isIncorrect = !isUnattempted && userAns !== q.answer;
+
+          if (activeReviewFilter === 'incorrect' && !isIncorrect) return;
+          if (activeReviewFilter === 'unattempted' && !isUnattempted) return;
+
+          shownCount += 1;
+
+          let statusBadge = '';
+          let cardBorder = 'border-slate-200';
+          if (isCorrect) {
+            statusBadge = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✓ सही उत्तर</span>';
+            cardBorder = 'border-emerald-200';
+          } else if (isIncorrect) {
+            statusBadge = '<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">✕ गलत उत्तर</span>';
+            cardBorder = 'border-rose-200';
+          } else {
+            statusBadge = '<span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">• छोड़ा गया</span>';
+          }
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border ${cardBorder} bg-white p-4 sm:p-5 space-y-3`;
+
+          const optionsHtml = q.options
+            .map((opt, optIdx) => {
+              let optClass = 'border-slate-200 bg-slate-50 text-slate-700';
+              let tag = '';
+              if (optIdx === q.answer) {
+                optClass = 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold';
+                tag = '<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">सही उत्तर</span>';
+              } else if (optIdx === userAns && isIncorrect) {
+                optClass = 'border-rose-400 bg-rose-50 text-rose-950 font-semibold';
+                tag = '<span class="ml-auto text-xs font-bold text-rose-700 shrink-0">आपका उत्तर</span>';
+              }
+
+              return `
+                <div class="px-3.5 py-2.5 rounded-lg border ${optClass} flex items-center gap-2.5 text-sm">
+                  <span class="font-bold shrink-0">(${OPTION_LABELS[optIdx]})</span>
+                  <span class="hindi-text">${opt}</span>
+                  ${tag}
+                </div>
+              `;
+            })
+            .join('');
+
+          const passageNote = q.hasPassage
+            ? `<details class="rounded-lg bg-indigo-50/70 border border-indigo-200 px-3.5 py-2 text-xs sm:text-sm text-indigo-950">
+                 <summary class="font-bold cursor-pointer">अपठित गद्यांश पुनः देखें</summary>
+                 <p class="mt-2 hindi-text text-slate-800">${PASSAGE_TEXT}</p>
+               </details>`
+            : '';
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white text-xs font-bold">प्रश्न ${idx + 1}</span>
+                <span class="text-xs font-semibold text-slate-600">${getTopicName(q.topicId)}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            ${passageNote}
+            <p class="text-base font-bold text-slate-900 hindi-text">${q.question}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
+            <div class="rounded-lg bg-blue-50/70 border border-blue-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 hindi-text">
+              <strong class="text-blue-950">व्याकरणिक व्याख्या:</strong> ${q.explanation}
+            </div>
+          `;
+
+          el.reviewListContainer.appendChild(card);
+        });
+
+        if (shownCount === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'text-center py-8 text-slate-600 font-semibold text-sm sm:text-base bg-slate-50 rounded-xl border border-slate-200';
+          empty.textContent =
+            activeReviewFilter === 'incorrect'
+              ? 'बधाई हो! आपका एक भी प्रश्न गलत नहीं हुआ है।'
+              : 'बहुत बढ़िया! आपने एक भी प्रश्न नहीं छोड़ा है।';
+          el.reviewListContainer.appendChild(empty);
+        }
+      }
+
+      // पुनः आरंभ / रीसेट बटन
+      el.resetTestBtn.addEventListener('click', () => {
+        playClickSFX();
+        warningTwoMinPlayed = false;
+        const savedName = state.studentName || '';
+        state = createDefaultState(savedName);
+        saveState();
+        showWelcomeScreen();
+      });
+
+      // सक्रिय परीक्षा के दौरान बैक बटन से सुरक्षा
+      window.addEventListener('popstate', () => {
+        if (state.status === 'active') {
+          try {
+            history.pushState({ jnvstActive: true }, '', window.location.href);
+          } catch (_) {}
+          saveState();
+        }
+      });
+
+      // पृष्ठ बंद/रीफ़्रेश होने पर स्थिति सुरक्षित रखें
+      window.addEventListener('beforeunload', () => {
+        if (state.status === 'active') {
+          saveState();
+        }
+      });
+
+      // ==================== 9. प्रारंभिक लोड ====================
+      updateSoundUI();
+
+      if (state.status === 'active') {
+        beginActiveTest(false);
+      } else if (state.status === 'submitted') {
+        showResultScreen();
+      } else {
+        showWelcomeScreen();
+      }
+    })();
+  </script>
+</body>
+</html>
