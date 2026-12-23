@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JNVST कक्षा 9 — हिंदी मॉक टेस्ट (फरवरी 2027) · कठिन स्तर</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5ef; --card:#ffffff; --ink:#1f2933; --muted:#5f6b76; --line:#e3ded1;
+  --accent:#2c5282; --accent-soft:#e8eff8; --ok:#2f7d5b; --ok-soft:#e5f3ec;
+  --bad:#b5483a; --bad-soft:#fbeae7; --warn:#b7791f; --warn-soft:#fbf1dc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans Devanagari','Nirmala UI','Mangal','Kohinoor Devanagari',sans-serif;line-height:1.75;font-size:17px;-webkit-text-size-adjust:100%}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input{font-family:inherit}
+.hidden{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+.app-header{background:#fff;border-bottom:1px solid var(--line)}
+.app-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:700;color:var(--accent);font-size:1.05rem;line-height:1.4}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:10px;font-weight:600;transition:background .15s,border-color .15s}
+.btn:hover:not(:disabled){background:#f3f1ea;border-color:#cfc8b6}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover:not(:disabled){background:#244468;border-color:#244468}
+.btn-warn{background:var(--warn-soft);border-color:#e6cf9c;color:#7a5210}
+.btn-warn.on{background:var(--warn);border-color:var(--warn);color:#fff}
+.btn-danger{background:#fff;border-color:#e3b8b1;color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sound-btn{padding:6px 12px;font-size:.9rem}
+
+/* स्वागत */
+.welcome{padding:26px 0 40px}
+.greet{font-size:1.45rem;font-weight:700;color:var(--accent);line-height:1.6;margin:0 0 6px}
+.greet-sub{color:var(--muted);margin:0 0 18px}
+.clock{margin:18px 0;padding:18px;border-radius:14px;background:var(--accent-soft);text-align:center}
+.clock .digits{font-size:2.6rem;font-weight:700;letter-spacing:.08em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.3}
+.clock .msg{color:var(--ink);font-weight:500;margin-top:4px}
+.clock.open{background:var(--ok-soft)}
+.clock.open .digits{color:var(--ok)}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;border:1.5px solid #cfc8b6;border-radius:10px;font-size:1.05rem;background:#fffdf8;outline:none}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,82,130,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#f3f1ea;border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:.92rem;font-weight:500}
+.rules{margin:10px 0 0;padding-left:22px;color:#33414d;font-size:.97rem}
+.rules li{margin:3px 0}
+.start-btn{width:100%;padding:14px;font-size:1.1rem;margin-top:16px}
+
+/* टेस्ट */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(247,245,239,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--line);padding:8px 0}
+.topbar .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.who{font-weight:600;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timer{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;line-height:1.8}
+.timer.warn{color:var(--warn);border-color:#e6cf9c;background:var(--warn-soft)}
+.timer.danger{color:var(--bad);border-color:#e3b8b1;background:var(--bad-soft)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-top:4px}
+.stats b{color:var(--ink)}
+.bar{height:7px;border-radius:99px;background:#e6e1d3;margin-top:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.banner{background:var(--warn-soft);border:1px solid #ecd9a8;color:#6b4a0f;border-radius:12px;padding:10px 14px;font-size:.93rem;margin:14px 0}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tag{font-size:.82rem;font-weight:600;border-radius:999px;padding:1px 12px;background:var(--accent-soft);color:var(--accent)}
+.tag.hard{background:#f1e8f7;color:#6b3a86}
+.tag.rv{background:var(--warn-soft);color:#7a5210}
+.passage{background:#fbf9f2;border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;margin-bottom:14px;font-size:1rem;line-height:1.9;text-align:justify}
+.passage h4{margin:0 0 6px;color:var(--accent);font-size:.95rem}
+.qtext{font-size:1.12rem;font-weight:600;line-height:1.8;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;transition:background .12s,border-color .12s}
+.opt:hover{background:#faf8f1;border-color:#cfc8b6}
+.opt .lt{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid #b8b09b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.92rem;color:#4a5560;margin-top:1px}
+.opt.sel{background:var(--accent-soft);border-color:var(--accent)}
+.opt.sel .lt{background:var(--accent);border-color:var(--accent);color:#fff}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ctrls .grow{flex:1}
+.palette-card{margin-top:16px}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:8px}
+.pbtn{position:relative;height:38px;border-radius:8px;border:1.5px solid #d6d0bf;background:#efece2;font-weight:600;font-size:.9rem;color:#46515c;padding:0}
+.pbtn.ans{background:var(--ok);border-color:var(--ok);color:#fff}
+.pbtn.rev{background:var(--warn);border-color:var(--warn);color:#fff}
+.pbtn.rev.ans::after{content:"";position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--ok)}
+.pbtn.cur{outline:3px solid var(--accent);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.84rem;color:var(--muted);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#efece2;border:1.5px solid #d6d0bf}
+.legend .l-ans::before{background:var(--ok);border-color:var(--ok)}
+.legend .l-rev::before{background:var(--warn);border-color:var(--warn)}
+.legend .l-cur::before{background:#fff;border:2px solid var(--accent)}
+.foot-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 40px}
+
+/* परिणाम */
+.res-head{text-align:center}
+.res-head h2{margin:0;font-size:1.4rem;color:var(--accent)}
+.bigscore{font-size:3.2rem;font-weight:700;line-height:1.3;color:var(--accent)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fdfcf8;text-align:center}
+.stat .v{font-size:1.4rem;font-weight:700}
+.stat .k{font-size:.85rem;color:var(--muted)}
+.stat.ok .v{color:var(--ok)} .stat.bad .v{color:var(--bad)} .stat.skip .v{color:var(--warn)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:560px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th{background:#f3f1ea;font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.mini{height:8px;border-radius:99px;background:#e6e1d3;overflow:hidden;min-width:70px}
+.mini i{display:block;height:100%}
+.h3{font-size:1.15rem;font-weight:700;margin:0 0 10px;color:var(--accent)}
+.fb p{margin:6px 0}
+.fb ul{margin:6px 0;padding-left:22px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.fbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.rcard{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px;margin-bottom:12px}
+.rcard.c{border-left:5px solid var(--ok)} .rcard.w{border-left:5px solid var(--bad)} .rcard.s{border-left:5px solid var(--warn)}
+.rhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;font-weight:600}
+.st{font-size:.8rem;border-radius:999px;padding:1px 12px;font-weight:700}
+.st.c{background:var(--ok-soft);color:var(--ok)} .st.w{background:var(--bad-soft);color:var(--bad)} .st.s{background:var(--warn-soft);color:#7a5210}
+.ropt{display:flex;gap:8px;padding:6px 10px;border-radius:8px;border:1px solid transparent;margin:3px 0}
+.ropt.right{background:var(--ok-soft);border-color:#b9dccb}
+.ropt.wrong{background:var(--bad-soft);border-color:#e9c1bb}
+.expl{background:#f6f4ec;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:.96rem}
+details.pass{margin:6px 0 10px}
+details.pass summary{cursor:pointer;color:var(--accent);font-weight:600}
+.ans-line{font-size:.95rem;margin-top:6px}
+
+/* modal / toast */
+.modal-bg{position:fixed;inset:0;background:rgba(31,41,51,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px;font-size:1.2rem}
+.modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f2933;color:#fff;padding:9px 18px;border-radius:999px;z-index:60;font-size:.92rem;max-width:92vw;text-align:center}
+@media (max-width:520px){
+  body{font-size:16px}
+  .greet{font-size:1.2rem}
+  .clock .digits{font-size:2.1rem}
+  .card{padding:16px}
+  .who{max-width:100%}
+}
+@media print{
+  .app-header,.filters,.no-print,.foot-actions{display:none!important}
+  body{background:#fff}
+  .rcard{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="wrap">
+    <div class="brand">JNVST कक्षा 9 · हिंदी मॉक टेस्ट<small>फरवरी 2027 परीक्षा हेतु · कठिन स्तर · 50 प्रश्न · 25 मिनट</small></div>
+    <button id="soundBtn" class="btn sound-btn" type="button" aria-label="ध्वनि चालू या बंद करें">🔊 ध्वनि चालू</button>
+  </div>
+</header>
+
+<!-- स्वागत / प्रतीक्षा पटल -->
+<main id="screenWelcome" class="wrap welcome">
+  <div class="card">
+    <h1 class="greet">नमस्ते, भावी नवोदयी! 🌿<br>जवाहर नवोदय विद्यालय कक्षा 9 (फरवरी 2027) के परीक्षार्थियों का हार्दिक स्वागत है।</h1>
+    <p class="greet-sub">“सतत अभ्यास, सजग मन और शांत चित्त — यही सफलता की कुंजी है।” आज का यह अभ्यास-पत्र केवल हिंदी विषय का है और जान-बूझकर कठिन रखा गया है, ताकि वास्तविक परीक्षा आपको सहज लगे।</p>
+
+    <div class="field">
+      <label for="nameInput">अपना नाम लिखें (Enter Your Name)</label>
+      <input id="nameInput" type="text" maxlength="40" autocomplete="off" placeholder="यहाँ अपना पूरा नाम लिखें">
+    </div>
+
+    <div id="clockBox" class="clock" role="timer" aria-live="polite">
+      <div id="clockDigits" class="digits">00:00:00</div>
+      <div id="clockMsg" class="msg"></div>
+    </div>
+
+    <div class="chips">
+      <span class="chip">📝 कुल 50 प्रश्न</span>
+      <span class="chip">⏱ समय: 25 मिनट</span>
+      <span class="chip">✔ प्रत्येक सही उत्तर का 1 अंक</span>
+      <span class="chip">🚫 ऋणात्मक अंकन नहीं</span>
+    </div>
+
+    <ul class="rules">
+      <li>टेस्ट ठीक रात 8:45:00 बजे (आपकी डिवाइस की घड़ी के अनुसार) अपने-आप खुल जाएगा। उससे पहले बटन निष्क्रिय रहेगा।</li>
+      <li>8:45 बजे के बाद पृष्ठ खोलने पर नाम लिखते ही आप तुरंत टेस्ट शुरू कर सकते हैं।</li>
+      <li>टेस्ट के बीच पृष्ठ ताज़ा (रिफ़्रेश) हो जाए तो आपके उत्तर तथा शेष समय सुरक्षित रहेंगे; समय निरंतर चलता रहेगा।</li>
+      <li>समय समाप्त होते ही टेस्ट स्वतः जमा हो जाएगा।</li>
+    </ul>
+
+    <button id="startBtn" class="btn btn-primary start-btn" type="button" disabled>टेस्ट शुरू करें</button>
+    <p id="startHint" class="greet-sub" style="margin:10px 0 0;font-size:.9rem;text-align:center"></p>
+  </div>
+</main>
+
+<!-- टेस्ट -->
+<section id="screenTest" class="hidden">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="row">
+        <div class="who">👤 <span id="whoName"></span></div>
+        <div id="timer" class="timer" role="timer" aria-label="शेष समय">25:00</div>
+      </div>
+      <div class="stats">
+        <span>उत्तरित: <b id="stAns">0</b></span>
+        <span>अनुत्तरित: <b id="stUn">50</b></span>
+        <span>पुनर्विचार: <b id="stRv">0</b></span>
+        <span style="margin-left:auto">प्रगति: <b id="stPct">0%</b></span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="progFill"></i></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="banner">📌 <b>निर्देश:</b> जमा करने के बाद सभी उत्तरों का मिलान अवश्य करें और जो भी प्रश्न गलत हों — विशेषकर अपवाद व भेद-जाल वाले — उन्हें अपनी कॉपी में लिखकर बार-बार दोहराएँ।</div>
+
+    <div class="card" id="qCard"></div>
+
+    <div class="ctrls">
+      <button id="btnPrev" class="btn" type="button">← पिछला</button>
+      <button id="btnNext" class="btn btn-primary" type="button">अगला →</button>
+      <button id="btnRev" class="btn btn-warn" type="button">🚩 पुनर्विचार</button>
+      <button id="btnClear" class="btn" type="button">उत्तर हटाएँ</button>
+      <span class="grow"></span>
+      <button id="btnSubmit" class="btn btn-danger" type="button">टेस्ट जमा करें</button>
+    </div>
+
+    <div class="card palette-card">
+      <div style="font-weight:700">प्रश्न-पट्टिका (सीधे किसी भी प्रश्न पर जाएँ)</div>
+      <div id="palette" class="palette"></div>
+      <div class="legend">
+        <span class="l-ans">उत्तरित</span><span>अनुत्तरित</span><span class="l-rev">पुनर्विचार</span><span class="l-cur">वर्तमान प्रश्न</span>
+      </div>
+    </div>
+
+    <div class="foot-actions">
+      <span style="color:var(--muted);font-size:.88rem">कुंजी-संकेत: ← → से प्रश्न बदलें, A/B/C/D या 1–4 से विकल्प चुनें।</span>
+      <button id="btnRestart" class="btn" type="button" style="font-size:.88rem">टेस्ट पुनः आरंभ करें</button>
+    </div>
+  </div>
+</section>
+
+<!-- परिणाम -->
+<section id="screenResult" class="hidden">
+  <div class="wrap" style="padding-top:18px;padding-bottom:50px">
+    <div class="card res-head">
+      <h2>📊 परिणाम-पत्र · JNVST कक्षा 9 हिंदी (कठिन स्तर)</h2>
+      <p style="margin:4px 0 0;color:var(--muted)">परीक्षार्थी: <b id="rName" style="color:var(--ink)"></b></p>
+      <div class="bigscore"><span id="rScore">0</span><span style="font-size:1.6rem;color:var(--muted)"> / 50</span></div>
+      <div class="grid4">
+        <div class="stat"><div class="v" id="rAcc">0%</div><div class="k">सटीकता</div></div>
+        <div class="stat"><div class="v" id="rTime">0</div><div class="k">लिया गया समय</div></div>
+        <div class="stat ok"><div class="v" id="rC">0</div><div class="k">सही</div></div>
+        <div class="stat bad"><div class="v" id="rW">0</div><div class="k">गलत</div></div>
+        <div class="stat skip"><div class="v" id="rS">0</div><div class="k">छोड़े गए</div></div>
+      </div>
+      <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">सटीकता = सही उत्तर ÷ प्रयास किए गए प्रश्न × 100। यह परिणाम पृष्ठ ताज़ा करने पर मिट जाएगा; आवश्यक हो तो इसे सहेज (प्रिंट/स्क्रीनशॉट) लें।</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 class="h3">विषय-खंडवार प्रदर्शन</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>खंड</th><th>प्रश्न</th><th>सही</th><th>गलत</th><th>छोड़े</th><th>अंक</th><th>सटीकता</th><th>प्राप्ति</th></tr></thead>
+        <tbody id="secBody"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card fb" style="margin-top:14px">
+      <h3 class="h3">सटीक सुझाव एवं पुनरावृत्ति-योजना (फरवरी 2027)</h3>
+      <div id="feedback"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 class="h3">संपूर्ण 50 प्रश्नों की समीक्षा</h3>
+      <div class="filters">
+        <button class="btn fbtn active" data-f="all" type="button"></button>
+        <button class="btn fbtn" data-f="wrong" type="button"></button>
+        <button class="btn fbtn" data-f="skip" type="button"></button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+
+    <div class="foot-actions no-print" style="justify-content:center">
+      <button id="btnPrint" class="btn" type="button">🖨 परिणाम सहेजें / प्रिंट करें</button>
+      <button id="btnAgain" class="btn btn-primary" type="button">मुख्य पृष्ठ पर लौटें</button>
+    </div>
+  </div>
+</section>
+
+<div id="modalBg" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <div class="acts">
+      <button id="mCancel" class="btn" type="button"></button>
+      <button id="mOk" class="btn btn-primary" type="button"></button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ स्थिरांक ============ */
+const KEY = 'jnvst_2027_hindi_50_hard_2045_v1';
+const KEY_NAME = KEY + '_name';
+const KEY_SND = KEY + '_snd';
+const TOTAL = 50, DURATION = 1500;
+const LTR = ['A','B','C','D'];
+
+const SECTIONS = [
+  {n:'वर्ण-विचार, ध्वनि-परिवर्तन व वर्तनी-शुद्धि', tip:'वर्तनी में श/ष/स, ऋ-मात्रा, द्वित्व व पंचमाक्षर के नियम पढ़ें तथा ‘अत्यधिक’, ‘शृंगार’, ‘उज्ज्वल’ जैसे प्रचलित अशुद्ध रूपों की सूची कॉपी में बनाइए।'},
+  {n:'संधि व समास', tip:'स्वर, व्यंजन व विसर्ग संधि के सूत्र तथा छह समासों के विग्रह-भेद (विशेषकर कर्मधारय, द्विगु व बहुव्रीहि) रोज़ दस नए उदाहरणों से अभ्यास कीजिए।'},
+  {n:'उपसर्ग-प्रत्यय', tip:'प्रमुख उपसर्गों (प्र, परा, अप, सम्, वि, अनु, अव आदि) तथा कृत्-तद्धित प्रत्ययों की सूची शब्द-निर्माण सहित याद कीजिए; एक ही मूल शब्द से बने भिन्नार्थी रूप अलग लिखिए।'},
+  {n:'पर्यायवाची, विलोम व अनेकार्थी', tip:'पर्यायों के सूक्ष्म भेद तथा अनेकार्थी शब्दों को वाक्य-प्रयोग के साथ पढ़िए; विलोम को पूर्ण शब्द-युग्म के रूप में याद कीजिए, केवल उपसर्ग बदलकर अनुमान न लगाइए।'},
+  {n:'एक शब्द, तत्सम-तद्भव व शब्द-युग्म', tip:'प्रचलित ‘वाक्यांश के लिए एक शब्द’ की सूची, तत्सम-तद्भव तालिका तथा श्रुतिसमभिन्नार्थक शब्द-युग्म (अनिल–अनल, कुल–कूल, सूत–सुत) बनाकर दोहराइए।'},
+  {n:'मुहावरे व लोकोक्तियाँ', tip:'मुहावरों-लोकोक्तियों को अर्थ के साथ वाक्य-प्रयोग में पढ़िए और मिलते-जुलते मुहावरों (बगलें झाँकना / बगलें बजाना) का अंतर लिखिए।'},
+  {n:'वाक्य-रूपांतरण, कारक, लिंग-वचन व कथन-कारण', tip:'कारक-चिह्नों की भूमिका, लिंग के अपवाद (दही, मोती, आत्मा), नित्य बहुवचन शब्दों तथा वाक्य-रूपांतरण के नियमों का अभ्यास कीजिए।'},
+  {n:'अपठित गद्यांश', tip:'पहले प्रश्न पढ़िए, फिर गद्यांश; विकल्पों में गद्यांश-विरुद्ध या अति-सामान्यीकृत कथन वाले जाल पहचानने का अभ्यास कीजिए।'}
+];
+
+const PASSAGE = 'भाषा केवल विचारों के आदान-प्रदान का साधन नहीं, बल्कि समाज की सामूहिक स्मृति का वह पात्र है जिसमें पीढ़ियों का अनुभव संचित रहता है। जब कोई भाषा लुप्त होती है, तब उसके साथ उसके शब्दों में बसा ज्ञान, लोकगीतों की लय और कहावतों की सूझ-बूझ भी मौन हो जाती है। आज बाज़ार की चकाचौंध में हम सुविधा के नाम पर अपनी भाषा के सहज शब्दों को त्यागकर उधार के शब्द अपना रहे हैं। यह प्रवृत्ति ऊपर से निर्दोष प्रतीत होती है, किंतु भीतर ही भीतर हमारी सोचने की मौलिकता को क्षीण करती है। किसी भाषा को समृद्ध करना उसमें नए शब्द जोड़ना अवश्य है, परंतु उससे भी बड़ा दायित्व उसके पुराने शब्दों को जीवित रखना है। जो समाज अपनी भाषा के प्रति उदासीन हो जाता है, वह धीरे-धीरे अपनी पहचान की जड़ों से कट जाता है। अतः भाषा की रक्षा किसी एक वर्ग का नहीं, संपूर्ण समाज का साझा कर्तव्य है।';
+
+/* ============ प्रश्न-भंडार (50) ============ */
+function Q(sec,q,ok,wr,pos,exp,pass){ const o=wr.slice(); o.splice(pos,0,ok); return {sec:sec,q:q,o:o,a:pos,e:exp,p:!!pass}; }
+function QF(sec,q,o,a,exp){ return {sec:sec,q:q,o:o,a:a,e:exp,p:false}; }
+const ASR = ['A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है।','A और R दोनों सत्य हैं, किंतु R, A की सही व्याख्या नहीं है।','A असत्य है, किंतु R सत्य है।','A सत्य है, किंतु R असत्य है।'];
+
+const QS = [
+/* खंड 1 : वर्ण-विचार (6) */
+Q(0,'निम्नलिखित में से किस शब्द की वर्तनी शुद्ध है?','शृंगार',['श्रृंगार','सृंगार','श्रंगार'],1,'शुद्ध रूप ‘शृंगार’ है (श् + ऋ की मात्रा + ंगार)। ‘श्रृंगार’ में ‘र’ तथा ‘ऋ’ दोनों जुड़ जाने से बहुप्रचलित अशुद्धि बनती है।'),
+Q(0,'किस विकल्प में तीनों शब्द शुद्ध वर्तनी वाले हैं?','प्रतीक्षा, उज्ज्वल, कवयित्री',['प्रतिक्षा, उज्वल, कवियत्री','प्रतीक्षा, उज्जवल, कवियत्री','प्रतिक्षा, उज्ज्वल, कवयित्री'],3,'शुद्ध रूप हैं — प्रतीक्षा (दीर्घ ‘ई’), उज्ज्वल (ज् + ज्व) तथा कवयित्री (कवि का स्त्रीलिंग)। शेष विकल्पों में कम-से-कम एक शब्द अशुद्ध है।'),
+Q(0,'निम्नलिखित में से किस समूह के सभी वर्ण ‘सघोष महाप्राण’ व्यंजन हैं?','घ, झ, ढ',['ख, छ, ठ','ग, ज, ड','त, थ, द'],0,'वर्ग का चौथा वर्ण सघोष महाप्राण होता है — घ, झ, ढ। ख, छ, ठ अघोष महाप्राण हैं; ग, ज, ड सघोष अल्पप्राण हैं; त, थ, द में अघोष और सघोष का मेल है।'),
+Q(0,'क्ष, त्र, ज्ञ, ड़ — इनमें से कौन-सा वर्ण संयुक्त व्यंजन नहीं है?','ड़',['क्ष','त्र','ज्ञ'],2,'‘ड़’ उत्क्षिप्त (द्विगुण) व्यंजन है, जो ‘ड’ के नीचे बिंदु लगाकर बनता है। क्ष (क् + ष), त्र (त् + र) तथा ज्ञ (ज् + ञ) संयुक्त व्यंजन हैं।'),
+Q(0,'निम्नलिखित में से कौन-सा शब्द अशुद्ध है?','अत्याधिक',['अतिशयोक्ति','दुरवस्था','निरपराध'],3,'शुद्ध शब्द ‘अत्यधिक’ है (अति + अधिक = अत्यधिक, यण संधि)। ‘अत्याधिक’ में अनावश्यक दीर्घ ‘आ’ जुड़ गया है।'),
+Q(0,'‘पंडित’ को पंचमाक्षर (वर्गीय नासिक्य व्यंजन) सहित लिखने पर सही रूप होगा —','पण्डित',['पन्डित','पम्डित','पङ्डित'],1,'‘ड’ टवर्ग का वर्ण है, इसलिए उससे पहले टवर्ग का पंचम वर्ण ‘ण’ आता है — पण्डित।'),
+
+/* खंड 2 : संधि-समास (8) */
+Q(1,'‘परोपकार’ का सही संधि-विच्छेद एवं संधि-भेद है —','पर + उपकार — गुण स्वर संधि',['पर + उपकार — दीर्घ स्वर संधि','परः + उपकार — विसर्ग संधि','परो + उपकार — यण संधि'],2,'अ + उ = ओ होने से गुण स्वर संधि बनती है (पर + उपकार = परोपकार)।'),
+Q(1,'‘निश्छल’ का सही संधि-विच्छेद एवं भेद है —','निः + छल — विसर्ग संधि',['निस् + छल — व्यंजन संधि','नि + श्छल — स्वर संधि','निश् + छल — दीर्घ संधि'],0,'विसर्ग के बाद ‘छ’ आने पर विसर्ग ‘श्’ में बदल जाता है — निः + छल = निश्छल (विसर्ग संधि)।'),
+Q(1,'निम्नलिखित में से यण स्वर संधि का उदाहरण कौन-सा है?','अत्यावश्यक',['सदैव','जगदीश','नयन'],3,'अति + आवश्यक: ‘इ’ + ‘आ’ = ‘य्’ + ‘आ’ → यण संधि। सदैव (सदा + एव) वृद्धि संधि, जगदीश (जगत् + ईश) व्यंजन संधि तथा नयन (ने + अन) अयादि संधि है।'),
+Q(1,'‘नीलकंठ’ का सही समास-भेद एवं विग्रह है —','बहुव्रीहि — नीला है कंठ जिसका (शिव)',['कर्मधारय — नीला है जो कंठ','तत्पुरुष — नीले कंठ का','द्विगु — नीले कंठों का समूह'],1,'यहाँ कोई भी पद प्रधान नहीं; दोनों पद मिलकर किसी तीसरे (शिव) का बोध कराते हैं, अतः बहुव्रीहि समास।'),
+Q(1,'निम्नलिखित में से कौन-सा अव्ययीभाव समास का उदाहरण नहीं है?','महादेव',['यथासंभव','प्रतिदिन','आजीवन'],2,'महादेव = महान् है जो देव — कर्मधारय समास। यथासंभव, प्रतिदिन तथा आजीवन में पूर्वपद अव्यय है और पूरा पद अव्यय का काम करता है, इसलिए वे अव्ययीभाव हैं।'),
+Q(1,'‘पंचवटी’ का विग्रह एवं समास-भेद है —','पाँच वटों का समूह — द्विगु समास',['पाँच हैं जो वट — कर्मधारय समास','पाँच हैं वट जहाँ — बहुव्रीहि समास','पंच और वटी — द्वंद्व समास'],3,'पूर्वपद संख्यावाचक है और पूरा पद समूह का बोध कराता है, इसलिए द्विगु समास (पाँच वटों का समाहार)।'),
+Q(1,'‘पथभ्रष्ट’ का सही विग्रह एवं तत्पुरुष-भेद है —','पथ से भ्रष्ट — अपादान तत्पुरुष',['पथ में भ्रष्ट — अधिकरण तत्पुरुष','पथ का भ्रष्ट — संबंध तत्पुरुष','पथ को भ्रष्ट — कर्म तत्पुरुष'],0,'‘से’ (अलग होने के भाव में) अपादान कारक की विभक्ति है, जिसका लोप होने से अपादान तत्पुरुष बना।'),
+QF(1,'<b>कथन (A):</b> ‘पुरुषोत्तम’ शब्द में गुण स्वर संधि है।<br><b>कारण (R):</b> पुरुष + उत्तम में ‘अ’ और ‘उ’ मिलकर ‘ओ’ हो गए हैं।',ASR,0,'अ + उ = ओ गुण संधि का नियम है। अतः A सत्य है और R उसकी सही व्याख्या करता है।'),
+
+/* खंड 3 : उपसर्ग-प्रत्यय (5) */
+Q(2,'निम्नलिखित में से कौन-सा शब्द ‘प्र’ उपसर्ग से नहीं बना है?','प्रतिकूल',['प्रबल','प्रकोप','प्रवाह'],1,'प्रतिकूल = प्रति + कूल, अर्थात् उपसर्ग ‘प्रति’ है। प्रबल, प्रकोप व प्रवाह में ‘प्र’ उपसर्ग है।'),
+Q(2,'निम्नलिखित में से कौन-सा शब्द उपसर्ग और प्रत्यय — दोनों के योग से बना है?','निर्भयता',['अपमान','सुगम','प्रबल'],3,'निर्भयता = निर् (उपसर्ग) + भय + ता (प्रत्यय)। अपमान, सुगम व प्रबल में केवल उपसर्ग है।'),
+Q(2,'मूल शब्द ‘हार’ में कौन-सा उपसर्ग जोड़ने पर ‘भोजन’ अर्थ वाला शब्द बनता है?','आ',['प्र','सम्','वि'],2,'आ + हार = आहार (भोजन)। प्र + हार = प्रहार (चोट), सम् + हार = संहार (विनाश), वि + हार = विहार (भ्रमण/क्रीड़ा)।'),
+Q(2,'‘मिठास’ और ‘मिठाई’ शब्दों में प्रयुक्त प्रत्यय क्रमशः हैं —','आस, आई',['ता, ई','आवट, आव','पन, ई'],0,'मीठा + आस = मिठास तथा मिठ + आई = मिठाई। ‘आस’ व ‘आई’ दोनों प्रत्यय हैं; ‘ता’, ‘पन’ आदि यहाँ लागू नहीं होते।'),
+Q(2,'निम्नलिखित में से कौन-सा शब्द ‘इक’ प्रत्यय से नहीं बना है?','चालक',['सामाजिक','मानसिक','नैतिक'],1,'चालक = चल् + अक (कर्तावाचक)। समाज + इक = सामाजिक, मन + इक = मानसिक, नीति + इक = नैतिक।'),
+
+/* खंड 4 : पर्याय-विलोम-अनेकार्थी (7) */
+Q(3,'‘कनक’ शब्द के दो अर्थ-युग्म को चुनिए —','सोना, धतूरा',['सोना, चाँदी','चाँदी, चावल','आग, जल'],2,'‘कनक’ के प्रमुख अर्थ सोना, धतूरा और गेहूँ हैं।'),
+Q(3,'‘उत्तर’ शब्द के संदर्भ में निम्नलिखित में से कौन-सा अर्थ संभव नहीं है?','आरंभ',['जवाब','एक दिशा','बाद का (पश्चात्)'],0,'‘उत्तर’ के अर्थ हैं — जवाब, एक दिशा तथा बाद का/परवर्ती। ‘आरंभ’ इसका अर्थ नहीं है।'),
+Q(3,'निम्नलिखित में से कौन-सा शब्द ‘कमल’ का पर्यायवाची नहीं है?','जलद',['नीरज','पंकज','जलज'],3,'जलद का अर्थ बादल है (जल देने वाला)। नीरज, पंकज तथा जलज (जल/कीचड़ में उत्पन्न) कमल के पर्याय हैं।'),
+Q(3,'‘अंबर’ शब्द का प्रयोग ‘वस्त्र’ अर्थ में किस वाक्य में हुआ है?','साध्वी ने श्वेत अंबर धारण कर रखा था।',['सारा अंबर तारों से भर गया।','पर्वत की चोटी अंबर को छू रही थी।','अंबर में काले बादल घिर आए।'],1,'‘अंबर’ का अर्थ आकाश भी है और वस्त्र भी। ‘धारण कर रखा था’ का संदर्भ वस्त्र का है; शेष वाक्यों में आकाश है।'),
+Q(3,'‘आविर्भाव’ का सही विलोम शब्द है —','तिरोभाव',['अभ्युदय','प्रादुर्भाव','उद्भव'],2,'आविर्भाव (प्रकट होना) का विलोम तिरोभाव (अंतर्धान होना) है। प्रादुर्भाव और उद्भव तो उसके पर्याय हैं।'),
+Q(3,'‘अनुग्रह’ का विलोम शब्द है —','निग्रह',['आग्रह','विग्रह','दुराग्रह'],0,'अनुग्रह (कृपा) का विलोम निग्रह (दमन/नियंत्रण) है। आग्रह, विग्रह, दुराग्रह भिन्न अर्थ वाले शब्द हैं।'),
+Q(3,'‘उत्कर्ष’ का विलोम शब्द कौन-सा है?','अपकर्ष',['आकर्ष','संघर्ष','निष्कर्ष'],3,'उत्कर्ष (उन्नति) का विलोम अपकर्ष (अवनति) है। शेष शब्द ‘कर्ष’ में अन्य उपसर्ग लगने से बने हैं, पर विपरीतार्थी नहीं हैं।'),
+
+/* खंड 5 : एक शब्द, तत्सम-तद्भव, शब्द-युग्म (7) */
+Q(4,'‘जिसका कोई शत्रु उत्पन्न ही न हुआ हो’ — वाक्यांश के लिए एक शब्द है —','अजातशत्रु',['निर्विरोध','अजेय','अमित्र'],1,'अजातशत्रु = जिसका शत्रु जन्मा ही नहीं। अजेय का अर्थ जिसे जीता न जा सके और निर्विरोध का अर्थ बिना विरोध के है।'),
+Q(4,'‘दूसरों के दोष ही खोजते रहने वाला’ — के लिए उपयुक्त एक शब्द है —','छिद्रान्वेषी',['परजीवी','परोपकारी','अवसरवादी'],2,'छिद्र (दोष) + अन्वेषी (खोजने वाला) = छिद्रान्वेषी।'),
+Q(4,'निम्नलिखित में से कौन-सा तत्सम-तद्भव युग्म सुमेलित नहीं है?','यक्ष – जोगी',['शिक्षा – सीख','स्वप्न – सपना','सर्प – साँप'],0,'यक्ष का तद्भव ‘जख’ है; ‘जोगी’ तो ‘योगी’ का तद्भव रूप है।'),
+Q(4,'‘अनिल’ और ‘अनल’ के अर्थ क्रमशः हैं —','वायु और अग्नि',['अग्नि और वायु','जल और अग्नि','वायु और जल'],3,'अनिल = हवा/वायु, अनल = आग/अग्नि। ये श्रुतिसमभिन्नार्थक शब्द हैं।'),
+Q(4,'‘सूत’ और ‘सुत’ शब्दों के अर्थ क्रमशः हैं —','धागा और पुत्र',['पुत्र और धागा','पत्नी और पुत्र','धागा और पिता'],1,'सूत = धागा (तथा सारथी), सुत = पुत्र। दीर्घ-ह्रस्व के भेद से अर्थ बदल जाता है।'),
+Q(4,'‘कुम्हार’ का तत्सम रूप है —','कुंभकार',['कर्मकार','कुमार','कुंभ'],2,'कुंभ (घड़ा) + कार (बनाने वाला) = कुंभकार; इसी से तद्भव ‘कुम्हार’ बना।'),
+Q(4,'रिक्त स्थानों की पूर्ति कीजिए — “नदी के ___ पर बैठे साधु ने अपने ऊँचे ___ की चर्चा की।”','कूल, कुल',['कुल, कूल','कूल, कूल','कुल, कुल'],0,'कूल = किनारा/तट, कुल = वंश/परिवार। ‘नदी के कूल’ तथा ‘ऊँचे कुल’ ही संगत हैं।'),
+
+/* खंड 6 : मुहावरे-लोकोक्तियाँ (6) */
+Q(5,'‘गागर में सागर भरना’ मुहावरे का अर्थ है —','कम शब्दों में बहुत अधिक बात कह देना',['छोटे बरतन में पानी भरना','असंभव कार्य को संभव करना','अत्यधिक दान देना'],3,'गागर (छोटा घड़ा) में सागर समेटना अर्थात् थोड़े में बहुत कुछ कहना।'),
+Q(5,'‘बगलें झाँकना’ का सही अर्थ है —','उत्तर न सूझने पर इधर-उधर देखना',['अत्यंत प्रसन्न होना','चुपके से भाग जाना','दूसरों की निंदा करना'],2,'‘बगलें बजाना’ प्रसन्नता का सूचक है, जबकि ‘बगलें झाँकना’ निरुत्तर या लज्जित होकर इधर-उधर देखने के लिए आता है।'),
+Q(5,'‘अधजल गगरी छलकत जाए’ लोकोक्ति का सटीक भाव है —','अल्पज्ञ व्यक्ति ही अधिक दिखावा करता है',['विद्वान व्यक्ति सदा विनम्र रहता है','आधा काम करके छोड़ देना','पानी का अपव्यय करना'],1,'आधी भरी गगरी अधिक छलकती है, उसी प्रकार थोड़ा ज्ञान रखने वाला अधिक प्रदर्शन करता है। दूसरा विकल्प इसका उलटा परिणाम है, लोकोक्ति का भाव नहीं।'),
+Q(5,'‘ऊँट के मुँह में जीरा’ लोकोक्ति किस स्थिति के लिए उपयुक्त है?','आवश्यकता की तुलना में बहुत कम वस्तु मिलना',['बहुत बड़ी मात्रा में लाभ मिलना','अनुपयुक्त स्थान पर जाना','असंभव कार्य करने का प्रयास करना'],0,'ऊँट जैसे विशाल पशु के लिए जीरा अत्यल्प होता है; इसी से ‘आवश्यकता से बहुत कम’ का भाव निकलता है।'),
+Q(5,'निम्नलिखित में से किस वाक्य में मुहावरे का प्रयोग अनुचित है?','पिता की गंभीर बीमारी का समाचार सुनकर वह फूला न समाया।',['प्रथम आने पर उसके पाँव ज़मीन पर नहीं पड़ रहे थे।','बाढ़ की सूचना पाते ही किसानों के हाथ-पाँव फूल गए।','ठग ने भोले ग्राहक की आँखों में धूल झोंक दी।'],3,'‘फूले न समाना’ का अर्थ अत्यधिक प्रसन्न होना है; बीमारी के समाचार जैसे दुःखद प्रसंग में यह प्रयोग असंगत है।'),
+Q(5,'‘नाच न जाने आँगन टेढ़ा’ लोकोक्ति का सही भाव है —','कार्य न आने पर साधनों को दोष देना',['नृत्य के लिए बड़ा आँगन चाहिए','कला में निपुण होना','दूसरों की सहायता लेना'],2,'जो व्यक्ति काम नहीं जानता, वह अपनी अयोग्यता छिपाने के लिए परिस्थितियों या साधनों में दोष निकालता है।'),
+
+/* खंड 7 : वाक्य-रूपांतरण, कारक, लिंग-वचन, कथन-कारण (5) */
+Q(6,'‘यद्यपि वह थका हुआ था, तथापि उसने काम पूरा किया।’ — इस मिश्र वाक्य का सही सरल रूप है —','थका हुआ होने पर भी उसने काम पूरा किया।',['वह थका हुआ था और उसने काम पूरा किया।','वह थका हुआ था, इसलिए उसने काम पूरा किया।','उसने काम पूरा किया क्योंकि वह थका हुआ था।'],1,'‘यद्यपि–तथापि’ विरोध (विरोधाभास) का भाव देता है; सरल वाक्य में वही भाव ‘…होने पर भी’ से बनता है। अन्य विकल्पों में विरोध का भाव लुप्त है।'),
+Q(6,'निम्नलिखित में से किस वाक्य में ‘से’ चिह्न अपादान कारक का है?','गंगा हिमालय से निकलती है।',['बालक कलम से लिख रहा है।','वह प्रसन्नता से झूम उठा।','मैं अपने मित्र से बातचीत करूँगा।'],0,'अलगाव या उद्गम के अर्थ में ‘से’ अपादान है। कलम से (साधन) करण है, प्रसन्नता से (कारण/रीति) करण-हेतु है तथा बातचीत में ‘से’ कर्म-संबंधी प्रयोग है।'),
+Q(6,'निम्नलिखित में से किस समूह के सभी शब्द पुल्लिंग हैं?','दही, पानी, मोती',['आत्मा, रोटी, तेल','कविता, बादल, दीमक','घी, ऋतु, दुकान'],3,'दही, पानी, मोती पुल्लिंग हैं। आत्मा, रोटी, कविता, दीमक, ऋतु, दुकान स्त्रीलिंग हैं।'),
+Q(6,'निम्नलिखित में से कौन-सा शब्द प्रायः नित्य बहुवचन में ही प्रयुक्त होता है?','प्राण',['पुस्तक','पर्वत','विद्यार्थी'],2,'प्राण, आँसू, दर्शन, होश, हस्ताक्षर जैसे शब्द सामान्यतः बहुवचन में ही चलते हैं।'),
+QF(6,'<b>कथन (A):</b> ‘सेना’ शब्द व्यक्तिवाचक संज्ञा है।<br><b>कारण (R):</b> यह अनेक सैनिकों के समूह का बोध कराता है।',ASR,2,'‘सेना’ समूहवाचक संज्ञा है, व्यक्तिवाचक नहीं; अतः A असत्य है। R सत्य है, क्योंकि समूह का बोध कराना ही समूहवाचक संज्ञा की पहचान है।'),
+
+/* खंड 8 : अपठित गद्यांश (6) */
+Q(7,'गद्यांश में भाषा को ‘सामूहिक स्मृति का पात्र’ क्यों कहा गया है?','क्योंकि उसमें पीढ़ियों का संचित अनुभव सुरक्षित रहता है',['क्योंकि वह केवल विचारों के आदान-प्रदान का साधन है','क्योंकि उसमें नए शब्द निरंतर जुड़ते रहते हैं','क्योंकि वह बाज़ार की आवश्यकता पूरी करती है'],1,'गद्यांश के आरंभ में ही कहा गया है कि भाषा केवल आदान-प्रदान का साधन नहीं, बल्कि पीढ़ियों के अनुभव को सँजोने वाला पात्र है।',true),
+Q(7,'गद्यांश के अनुसार उधार के शब्द अपनाने की प्रवृत्ति का सबसे गंभीर परिणाम क्या है?','सोचने की मौलिकता का क्षीण होना',['शब्दकोश का बहुत बढ़ जाना','बाज़ार का विस्तार रुक जाना','लोकगीतों का अधिक प्रचलित होना'],0,'गद्यांश कहता है कि यह प्रवृत्ति ‘भीतर ही भीतर हमारी सोचने की मौलिकता को क्षीण करती है’।',true),
+Q(7,'इस गद्यांश के लिए सर्वाधिक उपयुक्त शीर्षक कौन-सा है?','भाषा : सामूहिक स्मृति और हमारा दायित्व',['बाज़ार की चकाचौंध','लोकगीतों की लय','नए शब्दों की आवश्यकता'],3,'गद्यांश का केंद्रीय विचार भाषा का स्मृति-रूप तथा उसकी रक्षा का सामूहिक कर्तव्य है; अन्य विकल्प एकांगी हैं।',true),
+Q(7,'गद्यांश में आए शब्द ‘सामूहिक’ में मूल शब्द और प्रत्यय क्रमशः हैं —','समूह और इक',['सामूह और इक','समूह और ईक','सम और ऊहिक'],2,'समूह + इक = सामूहिक। ‘इक’ प्रत्यय जुड़ने पर आदि स्वर ‘अ’ का ‘आ’ हो जाता है (वृद्धि)।',true),
+Q(7,'‘यह प्रवृत्ति ऊपर से निर्दोष प्रतीत होती है’ — इस वाक्यांश का आशय है —','प्रवृत्ति बाहर से हानिरहित दिखती है, पर भीतर से हानिकारक है',['प्रवृत्ति वास्तव में पूरी तरह दोषमुक्त है','प्रवृत्ति केवल ऊपरी वर्ग तक सीमित है','प्रवृत्ति दंडनीय अपराध है'],1,'‘प्रतीत होती है’ और अगला कथन ‘किंतु भीतर ही भीतर…’ बताते हैं कि दोष ऊपर से दिखाई नहीं देता, पर प्रभाव हानिकारक है।',true),
+Q(7,'गद्यांश के आधार पर निम्नलिखित में से कौन-सा कथन असत्य है?','भाषा की रक्षा केवल विद्वानों का दायित्व है',['पुराने शब्दों को जीवित रखना बड़ा दायित्व है','भाषा लुप्त होने पर लोकगीतों की लय भी मौन हो जाती है','भाषा के प्रति उदासीन समाज अपनी पहचान की जड़ों से कट जाता है'],3,'अंतिम वाक्य के अनुसार भाषा की रक्षा ‘किसी एक वर्ग का नहीं, संपूर्ण समाज का साझा कर्तव्य’ है; अतः यह कथन असत्य है।',true)
+];
+
+/* ============ सहायक ============ */
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pad(n){ return n<10 ? '0'+n : ''+n; }
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.add('hidden'),2600); }
+function showScreen(id){ ['screenWelcome','screenTest','screenResult'].forEach(s=>$(s).classList.toggle('hidden',s!==id)); window.scrollTo(0,0); }
+function targetTime(){ const d=new Date(); d.setHours(20,45,0,0); return d.getTime(); }
+function fmtHMS(ms){ const s=Math.max(0,Math.ceil(ms/1000)); return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60); }
+function fmtMS(s){ return pad(Math.floor(s/60))+':'+pad(s%60); }
+
+/* ============ ध्वनि (Web Audio API) ============ */
+let soundOn = lsGet(KEY_SND) !== 'off';
+let AC = null;
+function ctx(){
+  try{
+    if(!AC){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; AC = new C(); }
+    if(AC.state === 'suspended') AC.resume();
+    return AC;
+  }catch(e){ return null; }
+}
+function tone(freq,start,dur,vol,type){
+  const c = ctx(); if(!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
+  o.type = type || 'sine'; o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.05);
+}
+const SFX = {
+  chime(){ if(!soundOn) return; [523.25,659.25,783.99,1046.5].forEach((f,i)=>{ tone(f,i*0.22,1.1,0.12,'sine'); tone(f*2,i*0.22,0.7,0.02,'sine'); }); },
+  click(){ if(!soundOn) return; tone(520,0,0.07,0.05,'sine'); },
+  pick(){ if(!soundOn) return; tone(660,0,0.09,0.05,'triangle'); tone(880,0.07,0.1,0.04,'triangle'); },
+  warn(){ if(!soundOn) return; tone(440,0,0.25,0.07,'sine'); tone(440,0.35,0.25,0.07,'sine'); },
+  done(){ if(!soundOn) return; [784,659,523].forEach((f,i)=>tone(f,i*0.18,0.5,0.08,'sine')); }
+};
+function renderSound(){ $('soundBtn').textContent = soundOn ? '🔊 ध्वनि चालू' : '🔇 ध्वनि बंद'; }
+$('soundBtn').addEventListener('click',()=>{ soundOn=!soundOn; lsSet(KEY_SND,soundOn?'on':'off'); renderSound(); if(soundOn) SFX.click(); });
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,function prime(){ ctx(); },{passive:true,once:false}));
+renderSound();
+
+/* ============ स्थिति ============ */
+let S = null;          // सक्रिय सत्र
+let timerId = null;
+let warned5 = false, warned1 = false;
+
+function save(){ if(S) lsSet(KEY, JSON.stringify(S)); }
+function loadState(){
+  try{
+    const raw = lsGet(KEY); if(!raw) return null;
+    const o = JSON.parse(raw);
+    if(o && o.phase==='test' && Array.isArray(o.ans) && o.ans.length===TOTAL && Array.isArray(o.rev) && o.rev.length===TOTAL && typeof o.endAt==='number') return o;
+  }catch(e){}
+  return null;
+}
+
+/* ============ स्वागत एवं 8:45 बजे का ताला ============ */
+let locked = Date.now() < targetTime();
+let welcomeTimer = null;
+const nameInput = $('nameInput');
+
+function validName(){ return nameInput.value.trim().length >= 2; }
+function updateWelcome(){
+  const now = Date.now(), tg = targetTime(), left = tg - now;
+  const box = $('clockBox'), btn = $('startBtn'), hint = $('startHint');
+  if(left > 0){
+    box.classList.remove('open');
+    $('clockDigits').textContent = fmtHMS(left);
+    $('clockMsg').textContent = 'टेस्ट ठीक रात 8:45 बजे शुरू होगा — शेष समय: ' + fmtHMS(left);
+    btn.disabled = true;
+    hint.textContent = validName() ? 'नाम सुरक्षित है। ठीक 8:45:00 बजे टेस्ट अपने-आप शुरू हो जाएगा।' : 'कृपया 8:45 से पहले अपना नाम लिख लें, ताकि टेस्ट बिना रुकावट आरंभ हो सके।';
+  } else {
+    if(locked){
+      locked = false;
+      SFX.chime();
+      if(validName()){ box.classList.add('open'); $('clockDigits').textContent='00:00:00'; $('clockMsg').textContent='रात 8:45 बज चुके हैं — टेस्ट आरंभ हो रहा है…'; startTest(); return; }
+    }
+    box.classList.add('open');
+    $('clockDigits').textContent = '00:00:00';
+    $('clockMsg').textContent = validName() ? 'रात 8:45 बज चुके हैं — टेस्ट शुरू करने हेतु तैयार हैं।' : 'रात 8:45 बज चुके हैं — कृपया अपना नाम लिखें।';
+    btn.disabled = !validName();
+    hint.textContent = validName() ? '' : 'नाम कम-से-कम दो अक्षर का होना चाहिए।';
+  }
+}
+nameInput.value = lsGet(KEY_NAME) || '';
+nameInput.addEventListener('input',()=>{ lsSet(KEY_NAME,nameInput.value.trim()); updateWelcome(); });
+nameInput.addEventListener('keydown',e=>{ if(e.key==='Enter' && !$('startBtn').disabled) startTest(); });
+$('startBtn').addEventListener('click',()=>{ if(!$('startBtn').disabled){ SFX.click(); startTest(); } });
+
+function startWelcome(){
+  showScreen('screenWelcome');
+  locked = Date.now() < targetTime();
+  updateWelcome();
+  clearInterval(welcomeTimer);
+  welcomeTimer = setInterval(updateWelcome,250);
+}
+
+/* ============ टेस्ट आरंभ / पुनःआरंभ ============ */
+function startTest(){
+  if(!validName() || S) return;
+  if(Date.now() < targetTime()) return;
+  clearInterval(welcomeTimer);
+  const now = Date.now();
+  S = { phase:'test', name:nameInput.value.trim(), startAt:now, endAt:now+DURATION*1000, rem:DURATION, ans:new Array(TOTAL).fill(-1), rev:new Array(TOTAL).fill(false), cur:0 };
+  save();
+  enterTest();
+}
+function enterTest(){
+  $('whoName').textContent = S.name;
+  showScreen('screenTest');
+  warned5 = S.endAt - Date.now() <= 300000;
+  warned1 = S.endAt - Date.now() <= 60000;
+  buildPalette();
+  renderQ();
+  tick();
+  clearInterval(timerId);
+  timerId = setInterval(tick,250);
+}
+function tick(){
+  if(!S) return;
+  const rem = Math.max(0, Math.ceil((S.endAt - Date.now())/1000));
+  const el = $('timer');
+  el.textContent = fmtMS(rem);
+  el.classList.toggle('warn', rem<=300 && rem>60);
+  el.classList.toggle('danger', rem<=60);
+  if(rem !== S.rem){ S.rem = rem; save(); }
+  if(rem<=300 && !warned5){ warned5=true; SFX.warn(); toast('⏳ केवल 5 मिनट शेष हैं।'); }
+  if(rem<=60 && !warned1){ warned1=true; SFX.warn(); toast('⚠ अंतिम 1 मिनट शेष है।'); }
+  if(rem<=0){ finish(true); }
+}
+
+/* ============ प्रश्न-प्रदर्शन ============ */
+function buildPalette(){
+  const p = $('palette'); p.innerHTML='';
+  for(let i=0;i<TOTAL;i++){
+    const b = document.createElement('button');
+    b.type='button'; b.className='pbtn'; b.id='pb'+i; b.textContent=i+1;
+    b.setAttribute('aria-label','प्रश्न '+(i+1));
+    b.addEventListener('click',()=>{ SFX.click(); go(i); });
+    p.appendChild(b);
+  }
+}
+function updatePalette(){
+  for(let i=0;i<TOTAL;i++){
+    const b = $('pb'+i); if(!b) continue;
+    b.className = 'pbtn' + (S.ans[i]>=0?' ans':'') + (S.rev[i]?' rev':'') + (i===S.cur?' cur':'');
+  }
+}
+function updateStats(){
+  const a = S.ans.filter(x=>x>=0).length, r = S.rev.filter(Boolean).length;
+  $('stAns').textContent=a; $('stUn').textContent=TOTAL-a; $('stRv').textContent=r;
+  const pct = Math.round(a/TOTAL*100);
+  $('stPct').textContent=pct+'%'; $('progFill').style.width=pct+'%';
+}
+function renderQ(){
+  const i = S.cur, q = QS[i];
+  let h = '<div class="qmeta"><span class="tag">प्रश्न '+(i+1)+' / '+TOTAL+'</span><span class="tag">'+esc(SECTIONS[q.sec].n)+'</span><span class="tag hard">कठिन स्तर</span>'+(S.rev[i]?'<span class="tag rv">🚩 पुनर्विचार हेतु चिह्नित</span>':'')+'</div>';
+  if(q.p) h += '<div class="passage"><h4>अपठित गद्यांश (प्रश्न 45–50 इसी पर आधारित हैं)</h4>'+PASSAGE+'</div>';
+  h += '<p class="qtext">'+q.q+'</p><div class="opts" role="radiogroup">';
+  q.o.forEach((t,k)=>{
+    h += '<button type="button" class="opt'+(S.ans[i]===k?' sel':'')+'" data-k="'+k+'" role="radio" aria-checked="'+(S.ans[i]===k)+'"><span class="lt">'+LTR[k]+'</span><span>'+t+'</span></button>';
+  });
+  h += '</div>';
+  $('qCard').innerHTML = h;
+  $('qCard').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.k)));
+  $('btnPrev').disabled = i===0;
+  $('btnNext').disabled = i===TOTAL-1;
+  const rb = $('btnRev'); rb.classList.toggle('on',S.rev[i]); rb.textContent = S.rev[i] ? '🚩 पुनर्विचार हटाएँ' : '🚩 पुनर्विचार';
+  $('btnClear').disabled = S.ans[i] < 0;
+  updatePalette(); updateStats();
+}
+function choose(k){ S.ans[S.cur]=k; save(); SFX.pick(); renderQ(); }
+function go(i){ if(i<0||i>=TOTAL) return; S.cur=i; save(); renderQ(); window.scrollTo({top:0}); }
+$('btnPrev').addEventListener('click',()=>{ SFX.click(); go(S.cur-1); });
+$('btnNext').addEventListener('click',()=>{ SFX.click(); go(S.cur+1); });
+$('btnRev').addEventListener('click',()=>{ S.rev[S.cur]=!S.rev[S.cur]; save(); SFX.click(); renderQ(); });
+$('btnClear').addEventListener('click',()=>{ S.ans[S.cur]=-1; save(); SFX.click(); renderQ(); });
+
+document.addEventListener('keydown',e=>{
+  if(!S || $('screenTest').classList.contains('hidden') || !$('modalBg').classList.contains('hidden')) return;
+  if(e.target && e.target.tagName==='INPUT') return;
+  const k = e.key.toLowerCase();
+  if(e.key==='ArrowRight'){ go(S.cur+1); }
+  else if(e.key==='ArrowLeft'){ go(S.cur-1); }
+  else if(['a','b','c','d'].includes(k)){ choose('abcd'.indexOf(k)); }
+  else if(['1','2','3','4'].includes(k)){ choose(+k-1); }
+});
+
+/* ============ मोडल ============ */
+function openModal(title,body,okText,cancelText,onOk){
+  $('mTitle').textContent=title; $('mBody').innerHTML=body;
+  $('mOk').textContent=okText; $('mCancel').textContent=cancelText;
+  $('modalBg').classList.remove('hidden');
+  $('mOk').onclick=()=>{ closeModal(); onOk&&onOk(); };
+  $('mCancel').onclick=closeModal;
+}
+function closeModal(){ $('modalBg').classList.add('hidden'); }
+
+$('btnSubmit').addEventListener('click',()=>{
+  SFX.click();
+  const a = S.ans.filter(x=>x>=0).length, r = S.rev.filter(Boolean).length;
+  openModal('टेस्ट जमा करें?','<p style="margin:0">उत्तरित: <b>'+a+'</b> · अनुत्तरित: <b>'+(TOTAL-a)+'</b> · पुनर्विचार हेतु चिह्नित: <b>'+r+'</b></p><p style="margin:8px 0 0;color:var(--muted)">जमा करने के बाद उत्तर बदले नहीं जा सकेंगे।</p>','हाँ, जमा करें','वापस जाएँ',()=>finish(false));
+});
+$('btnRestart').addEventListener('click',()=>{
+  SFX.click();
+  openModal('टेस्ट पुनः आरंभ करें?','<p style="margin:0">आपके सभी उत्तर और शेष समय मिट जाएँगे तथा आप स्वागत-पृष्ठ पर लौट जाएँगे।</p>','हाँ, पुनः आरंभ करें','रद्द करें',()=>{
+    clearInterval(timerId); S=null; lsDel(KEY); startWelcome();
+  });
+});
+
+/* ============ जमा करना व परिणाम ============ */
+let RES = null;
+function finish(auto){
+  if(!S) return;
+  clearInterval(timerId);
+  const now = Date.now();
+  const taken = auto ? DURATION : Math.min(DURATION, Math.max(1, Math.round((now - S.startAt)/1000)));
+  const ans = S.ans.slice(), name = S.name;
+  S = null; lsDel(KEY);
+  closeModal();
+  buildResult(name, ans, taken);
+  SFX.done();
+  if(auto) toast('⏰ समय समाप्त — टेस्ट स्वतः जमा हो गया।');
+}
+function buildResult(name,ans,taken){
+  const sec = SECTIONS.map(()=>({n:0,c:0,w:0,s:0}));
+  const status = [];
+  QS.forEach((q,i)=>{
+    const g = sec[q.sec]; g.n++;
+    if(ans[i]<0){ g.s++; status.push('s'); }
+    else if(ans[i]===q.a){ g.c++; status.push('c'); }
+    else { g.w++; status.push('w'); }
+  });
+  const C = status.filter(x=>x==='c').length, W = status.filter(x=>x==='w').length, Sk = status.filter(x=>x==='s').length;
+  RES = {name:name, ans:ans, status:status, sec:sec, C:C, W:W, S:Sk, taken:taken};
+
+  $('rName').textContent = name;
+  $('rScore').textContent = C;
+  $('rAcc').textContent = (C+W>0 ? Math.round(C/(C+W)*100) : 0) + '%';
+  $('rTime').textContent = Math.floor(taken/60)+' मि. '+pad(taken%60)+' से.';
+  $('rC').textContent=C; $('rW').textContent=W; $('rS').textContent=Sk;
+
+  let rows='';
+  sec.forEach((g,i)=>{
+    const att=g.c+g.w, acc = att>0?Math.round(g.c/att*100):0, got=Math.round(g.c/g.n*100);
+    const col = got>=70?'var(--ok)':got>=40?'var(--warn)':'var(--bad)';
+    rows += '<tr><td>'+(i+1)+'. '+esc(SECTIONS[i].n)+'</td><td>'+g.n+'</td><td>'+g.c+'</td><td>'+g.w+'</td><td>'+g.s+'</td><td><b>'+g.c+' / '+g.n+'</b></td><td>'+acc+'%</td><td><div class="mini"><i style="width:'+got+'%;background:'+col+'"></i></div></td></tr>';
+  });
+  $('secBody').innerHTML = rows;
+
+  buildFeedback();
+  const fb = document.querySelectorAll('.fbtn');
+  fb[0].textContent='सभी प्रश्न (All '+TOTAL+')';
+  fb[1].textContent='केवल गलत ('+W+')';
+  fb[2].textContent='छोड़े गए ('+Sk+')';
+  setFilter('all');
+  showScreen('screenResult');
+}
+function buildFeedback(){
+  const r = RES, pct = r.C/TOTAL*100;
+  let lead;
+  if(pct>=85) lead='उत्कृष्ट प्रदर्शन! कठिन स्तर पर भी आपकी पकड़ मज़बूत है। अब गलतियों को शून्य करने तथा गति बनाए रखने पर ध्यान दीजिए।';
+  else if(pct>=65) lead='अच्छा प्रदर्शन है, परंतु कठिन प्रश्नों में अपवाद व भेद-जाल के कारण कुछ अंक कट रहे हैं। थोड़ी और सूक्ष्म तैयारी से आप शीर्ष स्तर पर पहुँच सकते हैं।';
+  else if(pct>=40) lead='आपकी नींव ठीक है, पर कई भेद-आधारित प्रश्न अब भी अटक रहे हैं। नीचे बताए कमज़ोर खंडों पर प्रतिदिन लक्षित अभ्यास आवश्यक है।';
+  else lead='यह अभ्यास-पत्र जान-बूझकर कठिन है, इसलिए निराश न हों; किंतु ईमानदारी से कहें तो बुनियादी व्याकरण-नियमों की पुनरावृत्ति तुरंत शुरू करनी होगी।';
+  const items = r.sec.map((g,i)=>({i:i,n:g.n,p:g.c/g.n*100,w:g.n}));
+  const weak = items.filter(x=>x.p<60).sort((a,b)=>b.w-a.w || a.p-b.p).slice(0,4);
+  const strong = items.filter(x=>x.p>=80);
+  let h = '<p>'+lead+'</p>';
+  if(r.S>=10) h += '<p>⚠ आपने <b>'+r.S+'</b> प्रश्न छोड़ दिए। वास्तविक परीक्षा में ऋणात्मक अंकन नहीं है, इसलिए अनुमान से भी उत्तर अवश्य अंकित कीजिए।</p>';
+  else if(r.S>0) h += '<p>आपने '+r.S+' प्रश्न छोड़े हैं; ऋणात्मक अंकन न होने से कोई प्रश्न खाली न छोड़ें।</p>';
+  if(weak.length){
+    h += '<p><b>पुनरावृत्ति-प्राथमिकता (अधिक भार वाले कमज़ोर खंड पहले):</b></p><ul>';
+    weak.forEach(x=>{ h += '<li><b>'+esc(SECTIONS[x.i].n)+'</b> ('+r.sec[x.i].c+'/'+x.n+'): '+esc(SECTIONS[x.i].tip)+'</li>'; });
+    h += '</ul>';
+  } else h += '<p>कोई भी खंड 60% से नीचे नहीं है — यह उत्तम संतुलन है।</p>';
+  if(strong.length) h += '<p>✅ <b>सशक्त खंड:</b> '+strong.map(x=>esc(SECTIONS[x.i].n)).join('; ')+'।</p>';
+  h += '<p>📒 <b>अगला कदम:</b> समीक्षा-खंड में केवल गलत प्रश्नों को छाँटिए, प्रत्येक की व्याख्या अपनी कॉपी में लिखिए और 48 घंटे बाद बिना देखे पुनः हल कीजिए।</p>';
+  $('feedback').innerHTML = h;
+}
+
+/* ============ समीक्षा ============ */
+function setFilter(f){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('active',b.dataset.f===f));
+  const list = $('reviewList'); let h=''; let cnt=0, shownPassage=false;
+  QS.forEach((q,i)=>{
+    const st = RES.status[i];
+    if(f==='wrong' && st!=='w') return;
+    if(f==='skip' && st!=='s') return;
+    cnt++;
+    const ua = RES.ans[i];
+    const label = st==='c'?'सही':st==='w'?'गलत':'छोड़ा गया';
+    h += '<div class="rcard '+st+'"><div class="rhead"><span>प्रश्न '+(i+1)+'</span><span class="tag">'+esc(SECTIONS[q.sec].n)+'</span><span class="st '+st+'">'+label+'</span></div>';
+    if(q.p) h += '<details class="pass"><summary>गद्यांश देखें</summary><div class="passage" style="margin-top:8px">'+PASSAGE+'</div></details>';
+    h += '<p class="qtext" style="font-size:1.04rem">'+q.q+'</p>';
+    q.o.forEach((t,k)=>{
+      let cls = '', mark='';
+      if(k===q.a){ cls=' right'; mark=' ✔'; }
+      else if(k===ua){ cls=' wrong'; mark=' ✘'; }
+      h += '<div class="ropt'+cls+'"><b>'+LTR[k]+')</b><span>'+t+mark+'</span></div>';
+    });
+    h += '<div class="ans-line">आपका उत्तर: <b>'+(ua>=0?LTR[ua]+') '+q.o[ua]:'— (छोड़ा गया)')+'</b><br>सही उत्तर: <b style="color:var(--ok)">'+LTR[q.a]+') '+q.o[q.a]+'</b></div>';
+    h += '<div class="expl"><b>व्याख्या:</b> '+q.e+'</div></div>';
+  });
+  if(!cnt) h = '<p style="text-align:center;color:var(--muted);padding:20px 0">इस श्रेणी में कोई प्रश्न नहीं है। 🎉</p>';
+  list.innerHTML = h;
+}
+document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{ SFX.click(); setFilter(b.dataset.f); }));
+$('btnPrint').addEventListener('click',()=>window.print());
+$('btnAgain').addEventListener('click',()=>{ SFX.click(); RES=null; startWelcome(); });
+
+/* ============ प्रारंभ : सत्र-पुनर्प्राप्ति ============ */
+(function init(){
+  const st = loadState();
+  if(st){
+    S = st;
+    if(!S.name) S.name = lsGet(KEY_NAME) || 'परीक्षार्थी';
+    if(typeof S.cur!=='number' || S.cur<0 || S.cur>=TOTAL) S.cur = 0;
+    if(S.endAt <= Date.now()){ enterTest(); return; }
+    enterTest();
+    toast('↻ आपका पिछला सत्र सुरक्षित रूप से पुनः आरंभ हुआ।');
+  } else {
+    startWelcome();
+  }
+})();
+
+})();
+</script>
+</body>
+</html>
