@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>कबड्डी अखाड़ा — ज़िला स्तर तैयारियों का टेस्ट!</title>
+<meta name="theme-color" content="#050a18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+:root{
+  --bg:#050a18;--bg2:#0a1330;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.1);--line:rgba(255,255,255,.14);
+  --txt:#e8eefc;--mut:#9fb0d3;--org:#ff7a1a;--yel:#ffd23f;--grn:#22c55e;--red:#ef4444;--cyan:#22d3ee;--pur:#a855f7;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Hind','Noto Sans Devanagari','Mangal',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;min-height:100vh;overflow-x:hidden}
+body.noscroll{overflow:hidden}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+.disp{font-family:'Teko','Hind',sans-serif;letter-spacing:.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.wrap{max-width:980px;margin:0 auto;padding:12px 12px 40px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;border:1px solid var(--line);background:var(--panel2);transition:transform .12s,filter .15s,background .15s;user-select:none}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none;transform:none}
+.btn-pri{background:linear-gradient(135deg,#ff7a1a,#ff3d3d);border-color:transparent;color:#fff;box-shadow:0 6px 24px rgba(255,90,30,.4)}
+.btn-grn{background:linear-gradient(135deg,#16a34a,#22c55e);border-color:transparent;color:#fff}
+.btn-danger{background:linear-gradient(135deg,#dc2626,#ef4444);border-color:transparent;color:#fff}
+.btn-ghost{background:rgba(255,255,255,.07)}
+.btn.sm{padding:6px 11px;font-size:.85rem;border-radius:10px}
+.btn.big{padding:15px 22px;font-size:1.15rem;width:100%}
+.btn.on{background:rgba(255,210,63,.18);border-color:var(--yel);color:var(--yel)}
+
+/* ---------- INTRO / STADIUM ---------- */
+.stage{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:18px 14px 150px;background:radial-gradient(ellipse at 50% 0%,#14265c 0%,#070e26 55%,#03060f 100%)}
+.beams{position:absolute;inset:0;pointer-events:none}
+.beam{position:absolute;top:-20px;width:46vmax;height:105vh;left:0;background:linear-gradient(to bottom,rgba(255,244,190,.62),rgba(255,244,190,.12) 55%,rgba(255,244,190,0));clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);transform-origin:50% 0;mix-blend-mode:screen;animation:sweep 7s ease-in-out infinite alternate;opacity:.75}
+.beam.b1{left:-14vmax;--a:-22deg;--b:14deg}
+.beam.b2{left:12vw;--a:-10deg;--b:24deg;animation-duration:9s;animation-delay:-3s}
+.beam.b3{left:40vw;--a:-26deg;--b:8deg;animation-duration:8s;animation-delay:-5s}
+.beam.b4{right:-14vmax;left:auto;--a:-12deg;--b:22deg;animation-duration:10s;animation-delay:-1s}
+@keyframes sweep{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.lamps{position:absolute;top:0;left:0;right:0;height:26px;display:flex;justify-content:space-around;pointer-events:none}
+.lamps i{width:60px;height:14px;border-radius:0 0 40px 40px;background:#fff7cc;box-shadow:0 0 40px 18px rgba(255,240,160,.7);animation:flick 3s infinite}
+.lamps i:nth-child(2){animation-delay:-.7s}.lamps i:nth-child(3){animation-delay:-1.4s}.lamps i:nth-child(4){animation-delay:-2.1s}
+@keyframes flick{0%,100%{opacity:1}45%{opacity:.82}50%{opacity:1}}
+.arena{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);width:min(1000px,155vw);perspective:760px;pointer-events:none;opacity:.7}
+.arena .mat{transform:rotateX(58deg);transform-origin:50% 100%}
+.arena svg{width:100%;height:auto;display:block;overflow:visible}
+.dl{fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s ease forwards;filter:drop-shadow(0 0 3px #7dd3fc)}
+.dl.bn{stroke:#fbbf24}.dl.lb{stroke:#a5b4fc;stroke-width:.9}
+@keyframes draw{to{stroke-dashoffset:0}}
+.crowd{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;pointer-events:none}
+.intro-content{position:relative;z-index:3;width:100%;max-width:520px;text-align:center}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.5px;color:var(--yel);background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.35);padding:3px 12px;border-radius:99px;margin-bottom:6px}
+.title{font-family:'Teko','Hind',sans-serif;font-weight:700;font-size:clamp(3.4rem,15vw,6.4rem);line-height:1;background:linear-gradient(180deg,#fff 10%,#ffd23f 55%,#ff7a1a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(255,160,40,.35);animation:pop 1s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 4px 14px rgba(255,120,20,.5))}
+.subtitle{font-size:clamp(1.05rem,4.4vw,1.5rem);font-weight:600;color:#cfe3ff;margin:2px 0 14px;animation:pop 1s .25s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.85)}to{opacity:1;transform:none}}
+.checkin{padding:18px;text-align:left;background:rgba(8,14,36,.72);animation:pop 1s .5s cubic-bezier(.2,1.4,.4,1) both}
+.checkin h2{font-size:1.15rem;margin-bottom:10px}
+.checkin label{display:block;font-size:.88rem;color:var(--mut);margin-bottom:10px;font-weight:500}
+.checkin input{display:block;width:100%;margin-top:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);outline:none;font-size:1rem}
+.checkin input:focus{border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,210,63,.2)}
+.checkin .btn+.btn{margin-top:9px;width:100%}
+.err{color:#fca5a5;font-size:.88rem;margin:-2px 0 8px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;list-style:none}
+.facts li{font-size:.78rem;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:2px 10px;border-radius:99px;color:#cdd9f5}
+.sfx-fixed{position:fixed;top:10px;right:10px;z-index:70}
+
+/* ---------- TEST ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(5,10,24,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px 12px calc(8px)}
+.tb-in{max-width:980px;margin:0 auto}
+.tb-row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 150px}
+.who-ico{font-size:1.6rem}
+.who-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.who-team{font-size:.75rem;color:var(--mut)}
+.clock{display:flex;flex-direction:column;align-items:center;background:#02050f;border:2px solid #243b7a;border-radius:12px;padding:0 16px;box-shadow:inset 0 0 18px rgba(34,211,238,.15)}
+.clock-lab{font-size:.62rem;letter-spacing:1px;color:var(--mut);line-height:1.1;margin-top:3px}
+.clock b{font-family:'Teko',sans-serif;font-size:2.1rem;line-height:1;color:#7dffb2;text-shadow:0 0 12px rgba(80,255,150,.7);font-weight:600;letter-spacing:2px}
+.clock.warn b{color:var(--yel);text-shadow:0 0 12px rgba(255,210,63,.7)}
+.clock.crit{border-color:var(--red);animation:pulse 1s infinite}
+.clock.crit b{color:#ff6b6b;text-shadow:0 0 14px rgba(255,80,80,.9)}
+@keyframes pulse{50%{box-shadow:0 0 22px rgba(239,68,68,.8)}}
+.tb-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:1 1 150px}
+.tb-row2{display:flex;gap:12px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.prog{flex:1 1 220px}
+.prog-lab{font-size:.78rem;color:var(--mut);display:flex;justify-content:space-between}
+.prog-lab b{color:var(--yel);font-family:'Teko',sans-serif;font-size:1.1rem;line-height:1}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;position:relative;margin-top:2px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#22c55e,#ffd23f);border-radius:99px;transition:width .35s}
+.score{display:flex;gap:6px}
+.sb{background:#02050f;border:1px solid #243b7a;border-radius:10px;padding:1px 10px;text-align:center;min-width:70px}
+.sb b{display:block;font-family:'Teko',sans-serif;font-size:1.5rem;line-height:1.1;font-weight:600}
+.sb span{font-size:.65rem;color:var(--mut);display:block;margin-top:-3px}
+.sb.att b{color:#7dffb2}.sb.un b{color:#ff9f9f}.sb.rev b{color:#d8b4fe}
+.banner{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(90deg,rgba(255,122,26,.18),rgba(255,210,63,.1));border:1px solid rgba(255,170,60,.45);border-radius:14px;padding:10px 12px;margin:12px 0;font-size:.92rem}
+.banner button{margin-left:auto;font-size:1.1rem;padding:0 6px;color:var(--mut)}
+.qcard{padding:16px;margin-top:6px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.qno{font-family:'Teko',sans-serif;font-size:1.5rem;color:var(--yel);line-height:1}
+.qno b{font-size:1.9rem}
+.badge{font-size:.76rem;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.08)}
+.b3d{background:linear-gradient(90deg,rgba(168,85,247,.3),rgba(34,211,238,.3));border-color:#a78bfa}
+.bmark{background:rgba(168,85,247,.25);border-color:var(--pur);color:#e9d5ff}
+#qText{font-size:clamp(1.05rem,3.6vw,1.3rem);font-weight:600;line-height:1.6;margin-bottom:12px}
+.q3d{margin-bottom:14px;background:rgba(0,0,0,.25);border:1px solid rgba(167,139,250,.45);border-radius:16px;padding:8px}
+.cv-wrap{position:relative;border-radius:12px;overflow:hidden}
+canvas.cv{display:block;width:100%;height:clamp(290px,62vw,470px);touch-action:none;cursor:grab;border-radius:12px}
+canvas.cv:active{cursor:grabbing}
+.cv-hint{position:absolute;left:8px;bottom:6px;font-size:.7rem;color:#93a6cf;background:rgba(5,10,24,.7);padding:1px 8px;border-radius:8px;pointer-events:none}
+.cv-ctrl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cap{font-size:.88rem;color:#d3ddf6;margin-top:8px;padding:6px 10px;border-left:3px solid var(--pur);background:rgba(168,85,247,.1);border-radius:0 8px 8px 0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.05);transition:.15s;font-size:1.02rem;width:100%}
+.opt:hover{border-color:#5b82ff;background:rgba(91,130,255,.12)}
+.olet{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:'Teko',sans-serif;font-size:1.3rem;background:rgba(255,255,255,.12);font-weight:600}
+.opt.sel{border-color:var(--grn);background:rgba(34,197,94,.16)}
+.opt.sel .olet{background:var(--grn);color:#04210f}
+.ctrls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+@media(min-width:700px){.ctrls{grid-template-columns:repeat(4,1fr)}}
+.palette{padding:14px;margin-top:6px}
+.palette h3{font-size:1rem;margin-bottom:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
+.pb{position:relative;height:42px;border-radius:10px;font-family:'Teko',sans-serif;font-size:1.25rem;font-weight:600;background:#222c4a;border:2px solid transparent;color:#cdd7f2}
+.pb.vis{background:#7f1d1d;color:#ffd5d5}
+.pb.ans{background:#15803d;color:#fff}
+.pb.mrk{background:#7e22ce;color:#fff}
+.pb.mrk.ans::after{content:'';position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#4ade80;border:1px solid #052e16}
+.pb.cur{border-color:var(--yel);box-shadow:0 0 0 2px rgba(255,210,63,.5)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:.76rem;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.submit-row{margin-top:14px}
+
+/* ---------- RESULT ---------- */
+.res-head{padding:18px;margin-top:6px;background:linear-gradient(160deg,rgba(255,122,26,.16),rgba(34,211,238,.08))}
+.res-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.res-top h1{font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.2}
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:700px){.res-grid{grid-template-columns:repeat(4,1fr)}}
+.rbox{background:#02050f;border:1px solid #243b7a;border-radius:14px;padding:10px;text-align:center}
+.rbox b{display:block;font-family:'Teko',sans-serif;font-size:2.6rem;line-height:1;color:var(--yel);font-weight:600}
+.rbox span{font-size:.8rem;color:var(--mut)}
+.rbox small{display:block;font-size:.7rem;color:#7f93bd}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:3px 12px;border-radius:99px;font-size:.85rem;font-weight:600}
+.chip.g{background:rgba(34,197,94,.2);color:#86efac}.chip.r{background:rgba(239,68,68,.2);color:#fca5a5}.chip.y{background:rgba(255,210,63,.2);color:#fde68a}
+.verdict{margin-top:14px;padding:14px;border-radius:14px;background:rgba(0,0,0,.25);border-left:4px solid var(--org)}
+.verdict h3{font-size:1.3rem;margin-bottom:4px}
+.res-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sec{padding:16px;margin-top:14px}
+.sec h2{font-size:1.2rem;margin-bottom:10px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);font-size:.92rem}
+th{color:var(--mut);font-weight:600;font-size:.8rem}
+td:first-child,th:first-child{text-align:left}
+.pbar{height:8px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden;min-width:70px}
+.pbar i{display:block;height:100%;border-radius:9px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rv{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.04)}
+.rv.ok{border-left:5px solid var(--grn)}.rv.bad{border-left:5px solid var(--red)}.rv.skip{border-left:5px solid var(--yel)}
+.rv-h{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.rv-q{font-weight:600;margin-bottom:8px}
+.rv-o{padding:7px 10px;border-radius:10px;margin-bottom:5px;font-size:.95rem;background:rgba(255,255,255,.05);border:1px solid transparent}
+.rv-o.c{background:rgba(34,197,94,.18);border-color:#22c55e}
+.rv-o.w{background:rgba(239,68,68,.18);border-color:#ef4444}
+.rv-e{margin-top:8px;padding:9px 12px;border-radius:10px;background:rgba(34,211,238,.09);border:1px dashed rgba(34,211,238,.5);font-size:.93rem}
+.rv-meta{font-size:.88rem;margin-top:8px;color:#d3ddf6}
+
+/* ---------- MODALS ---------- */
+.lab{position:fixed;inset:0;z-index:80;background:rgba(3,6,16,.96);overflow-y:auto;display:none}
+.lab.open{display:block}
+.lab-in{max-width:980px;margin:0 auto;padding:12px 12px 40px}
+.lab-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.lab-h h2{font-size:1.25rem}
+.zchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.infobox{padding:12px 14px;border-radius:14px;background:rgba(255,210,63,.08);border:1px solid rgba(255,210,63,.4);font-size:.95rem;min-height:70px}
+.infobox b{color:var(--yel)}
+.scn{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.dlg{position:fixed;inset:0;z-index:100;background:rgba(2,4,12,.8);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.open{display:flex}
+.dlg-box{max-width:440px;width:100%;padding:20px;background:#0c1530;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.dlg-box h3{font-size:1.25rem;margin-bottom:8px}
+.dlg-box .row{display:flex;gap:8px;margin-top:16px}
+.dlg-box .row .btn{flex:1}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stat3 div{background:#02050f;border:1px solid #243b7a;border-radius:10px;text-align:center;padding:6px}
+.stat3 b{display:block;font-family:'Teko',sans-serif;font-size:1.7rem;line-height:1.1}
+.stat3 span{font-size:.72rem;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#111c3d;border:1px solid var(--yel);color:#fff;padding:9px 16px;border-radius:12px;z-index:120;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;font-size:.92rem}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){.beam,.lamps i,.title,.subtitle,.checkin{animation:none!important}.dl{animation-duration:.01s!important}}
+@media print{.topbar,.res-actions,.filters,.sfx-toggle,.sfx-fixed{display:none!important}body{background:#fff;color:#000}.card,.rv{background:#fff!important;color:#000;border-color:#999}.rbox b,.verdict h3{color:#000}.rv-e{background:#eef}.rv{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<!-- =============== INTRO =============== -->
+<section id="screenIntro" class="screen stage">
+  <button class="btn btn-ghost sm sfx-toggle sfx-fixed" type="button" aria-label="ध्वनि चालू या बंद करें"></button>
+  <div class="beams"><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i><i class="beam b4"></i></div>
+  <div class="lamps"><i></i><i></i><i></i><i></i></div>
+  <div class="arena" aria-hidden="true"><div class="mat">
+    <svg viewBox="-12 -12 154 124">
+      <rect x="-12" y="-12" width="154" height="124" fill="rgba(20,90,150,.28)"/>
+      <rect x="0" y="0" width="65" height="100" fill="rgba(30,80,160,.45)"/>
+      <rect x="65" y="0" width="65" height="100" fill="rgba(20,130,90,.45)"/>
+      <path class="dl" pathLength="1" d="M0 0H130V100H0Z" style="animation-delay:.2s"/>
+      <path class="dl" pathLength="1" d="M65 0V100" style="animation-delay:.9s"/>
+      <path class="dl lb" pathLength="1" d="M0 10H130" style="animation-delay:1.2s"/>
+      <path class="dl lb" pathLength="1" d="M0 90H130" style="animation-delay:1.3s"/>
+      <path class="dl" pathLength="1" d="M27.5 0V100" style="animation-delay:1.6s"/>
+      <path class="dl" pathLength="1" d="M102.5 0V100" style="animation-delay:1.7s"/>
+      <path class="dl bn" pathLength="1" d="M17.5 0V100" style="animation-delay:2s"/>
+      <path class="dl bn" pathLength="1" d="M112.5 0V100" style="animation-delay:2.1s"/>
+      <g fill="#38bdf8" stroke="#fff" stroke-width=".8">
+        <circle cx="8" cy="18" r="3.2"/><circle cx="8" cy="82" r="3.2"/><circle cx="8" cy="42" r="3.2"/><circle cx="8" cy="58" r="3.2"/>
+        <circle cx="34" cy="22" r="3.2"/><circle cx="34" cy="78" r="3.2"/><circle cx="40" cy="50" r="3.2"/>
+      </g>
+      <circle r="3.8" fill="#ef4444" stroke="#fff" stroke-width="1">
+        <animateMotion dur="6s" repeatCount="indefinite" path="M115 50 C90 12 58 28 46 50 S88 90 115 50"/>
+      </circle>
+    </svg>
+  </div></div>
+  <canvas id="crowd" class="crowd"></canvas>
+
+  <div class="intro-content">
+    <div class="eyebrow">🏆 डिस्ट्रिक्ट-लेवल कबड्डी चैंपियनशिप · रूल्स मॉक टेस्ट</div>
+    <h1 class="title">कबड्डी अखाड़ा</h1>
+    <p class="subtitle">— ज़िला स्तर तैयारियों का टेस्ट! —</p>
+    <div class="checkin card">
+      <h2>🎽 खिलाड़ी चेक-इन</h2>
+      <form id="checkinForm" autocomplete="off" novalidate>
+        <label>खिलाड़ी का नाम (Player Name) *
+          <input id="inName" type="text" maxlength="40" placeholder="जैसे: राहुल कुमार">
+        </label>
+        <label>टीम / जर्सी नंबर (Optional)
+          <input id="inTeam" type="text" maxlength="30" placeholder="जैसे: जय हनुमान क्लब · जर्सी 7">
+        </label>
+        <p id="formErr" class="err hidden">⚠️ कृपया खिलाड़ी का नाम लिखें।</p>
+        <button class="btn btn-pri big" type="submit">🏁 मैच टेस्ट शुरू करें</button>
+        <button class="btn btn-ghost" type="button" id="btnLabIntro">🧊 पहले 3D कोर्ट लैब देखें</button>
+      </form>
+      <ul class="facts">
+        <li>📝 40 प्रश्न (A–D)</li><li>⏱️ 20 मिनट</li><li>✅ सही = +1 अंक</li><li>🚫 नेगेटिव मार्किंग नहीं</li><li>💾 प्रगति अपने-आप सुरक्षित</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =============== TEST =============== -->
+<section id="screenTest" class="screen hidden">
+  <header class="topbar"><div class="tb-in">
+    <div class="tb-row">
+      <div class="who"><span class="who-ico">🏅</span><div><div id="tbName" class="who-name"></div><div id="tbTeam" class="who-team"></div></div></div>
+      <div class="clock" id="clock"><span class="clock-lab">⏱ मैच टाइमर</span><b id="clockVal">20:00</b></div>
+      <div class="tb-act">
+        <button class="btn btn-ghost sm sfx-toggle" type="button" aria-label="ध्वनि"></button>
+        <button class="btn btn-ghost sm" type="button" id="btnLab">🧊 3D लैब</button>
+        <button class="btn btn-danger sm" type="button" id="btnSubmitTop">समाप्त ✔</button>
+      </div>
+    </div>
+    <div class="tb-row2">
+      <div class="prog">
+        <div class="prog-lab"><span>🏃 रेड <b id="progNow">1</b> / 40</span><span id="progPct">3%</span></div>
+        <div class="bar"><i id="progFill"></i></div>
+      </div>
+      <div class="score">
+        <div class="sb att"><b id="cAtt">0</b><span>प्रयास किए</span></div>
+        <div class="sb un"><b id="cUn">40</b><span>छोड़े / शेष</span></div>
+        <div class="sb rev"><b id="cRev">0</b><span>पुनर्विचार</span></div>
+      </div>
+    </div>
+  </div></header>
+
+  <main class="wrap">
+    <div class="banner" id="banner">
+      <span>📋</span>
+      <div><b>मैच से पहले निर्देश:</b> हर रूलिंग ध्यान से पढ़ें, 3D कोर्ट वाले प्रश्नों में रेखाएँ व खिलाड़ियों की गिनती ज़रूर जाँचें, और जो ग़लती हो उसे अपनी डायरी में नोट करें। (⌨️ कीबोर्ड: ← → , A–D, M)</div>
+      <button type="button" id="bannerClose" aria-label="बंद करें">✕</button>
+    </div>
+
+    <article class="qcard card">
+      <div class="qhead">
+        <span class="qno">प्रश्न <b id="qNo">1</b></span>
+        <span id="qTopic" class="badge"></span>
+        <span id="q3dTag" class="badge b3d hidden">🧊 3D कोर्ट स्थिति</span>
+        <span id="qMarkTag" class="badge bmark hidden">🚩 पुनर्विचार</span>
+      </div>
+      <h2 id="qText"></h2>
+      <div id="q3dBox" class="q3d hidden">
+        <div class="cv-wrap"><canvas id="qCanvas" class="cv"></canvas><div class="cv-hint">✋ घुमाएँ · 🔍 ज़ूम (पिंच/स्क्रॉल)</div></div>
+        <div class="cv-ctrl" data-for="q">
+          <button type="button" class="btn btn-ghost sm" data-act="top">⬇️ टॉप व्यू</button>
+          <button type="button" class="btn btn-ghost sm" data-act="raider">🏃 रेडर व्यू</button>
+          <button type="button" class="btn btn-ghost sm" data-act="over">🏟️ कोर्ट ओवरव्यू</button>
+          <button type="button" class="btn btn-ghost sm" data-act="labels">🏷️ लेबल</button>
+        </div>
+        <p id="q3dCap" class="cap"></p>
+      </div>
+      <div id="opts" class="opts"></div>
+    </article>
+
+    <div class="ctrls">
+      <button class="btn btn-ghost" type="button" id="btnPrev">◀ पिछला</button>
+      <button class="btn btn-ghost" type="button" id="btnMark">🚩 पुनर्विचार</button>
+      <button class="btn btn-ghost" type="button" id="btnClear">🧹 उत्तर हटाएँ</button>
+      <button class="btn btn-pri" type="button" id="btnNext">अगला ▶</button>
+    </div>
+
+    <section class="palette card">
+      <h3><span>🎯 प्रश्न पैलेट (1–40) — टैप करके सीधे जाएँ</span></h3>
+      <div class="pgrid" id="pgrid"></div>
+      <div class="legend">
+        <span><i style="background:#222c4a"></i>अनदेखा</span>
+        <span><i style="background:#7f1d1d"></i>देखा, उत्तर नहीं</span>
+        <span><i style="background:#15803d"></i>उत्तर दिया</span>
+        <span><i style="background:#7e22ce"></i>पुनर्विचार</span>
+        <span><i style="background:#7e22ce;border:2px solid #4ade80"></i>उत्तर + पुनर्विचार</span>
+      </div>
+      <div class="submit-row"><button class="btn btn-grn big" type="button" id="btnSubmit">✅ टेस्ट जमा करें (Final Whistle)</button></div>
+    </section>
+  </main>
+</section>
+
+<!-- =============== RESULT =============== -->
+<section id="screenResult" class="screen hidden">
+  <div class="wrap">
+    <header class="res-head card">
+      <div class="res-top">
+        <div>
+          <span class="eyebrow">🏁 पोस्ट-मैच स्कोरकार्ड</span>
+          <h1 id="rName"></h1>
+          <div id="rTeam" style="color:var(--mut)"></div>
+        </div>
+        <button class="btn btn-ghost sm sfx-toggle" type="button" aria-label="ध्वनि"></button>
+      </div>
+      <div class="res-grid">
+        <div class="rbox"><b id="rScore">0</b><span>कुल स्कोर (Score / 40)</span></div>
+        <div class="rbox"><b id="rAcc">0%</b><span>सटीकता (Accuracy)</span><small>प्रयास किए गए प्रश्नों में</small></div>
+        <div class="rbox"><b id="rTime">00:00</b><span>लिया गया समय</span><small id="rTimeTxt"></small></div>
+        <div class="rbox"><b id="rAtt">0</b><span>प्रयास किए / 40</span></div>
+      </div>
+      <div class="chips"><span class="chip g" id="chOk"></span><span class="chip r" id="chBad"></span><span class="chip y" id="chSkip"></span></div>
+      <div class="verdict"><h3 id="rTitle"></h3><p id="rMsg"></p><p id="rWeak" style="margin-top:6px"></p></div>
+      <div class="res-actions">
+        <button class="btn btn-pri" type="button" id="btnRetry">🔄 फिर से मैच खेलें</button>
+        <button class="btn btn-ghost" type="button" id="btnLabRes">🧊 3D कोर्ट लैब</button>
+        <button class="btn btn-ghost" type="button" id="btnPrint">🖨️ डायरी हेतु प्रिंट / PDF</button>
+      </div>
+    </header>
+
+    <section class="sec card">
+      <h2>📊 विषय-वार रूल ब्रेकडाउन</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>विषय (Topic)</th><th>कुल</th><th>सही</th><th>ग़लत</th><th>छोड़े</th><th>सटीकता</th></tr></thead>
+        <tbody id="topicBody"></tbody>
+      </table></div>
+    </section>
+
+    <section class="sec card">
+      <h2>🔍 पूर्ण 40-प्रश्न समीक्षा</h2>
+      <div class="filters" id="filters">
+        <button class="btn btn-ghost sm on" data-f="all" type="button"></button>
+        <button class="btn btn-ghost sm" data-f="wrong" type="button"></button>
+        <button class="btn btn-ghost sm" data-f="skip" type="button"></button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </div>
+</section>
+
+<!-- =============== 3D LAB MODAL =============== -->
+<div id="lab" class="lab" role="dialog" aria-modal="true">
+  <div class="lab-in">
+    <div class="lab-h">
+      <h2>🧊 3D कबड्डी कोर्ट व मैच-सिचुएशन लैब</h2>
+      <button class="btn btn-danger sm" type="button" id="labClose">✕ बंद करें</button>
+    </div>
+    <p id="labNote" class="hidden" style="color:var(--yel);font-size:.85rem;margin-bottom:8px">⏱ ध्यान दें: लैब खुले रहने पर भी आपका मैच-टाइमर चलता रहेगा।</p>
+    <div class="cv-wrap"><canvas id="labCanvas" class="cv"></canvas><div class="cv-hint">✋ घुमाएँ · 🔍 ज़ूम · 🏷️ लेबल पर टैप करें</div></div>
+    <div class="cv-ctrl" data-for="lab">
+      <button type="button" class="btn btn-ghost sm" data-act="top">⬇️ टॉप व्यू</button>
+      <button type="button" class="btn btn-ghost sm" data-act="raider">🏃 रेडर व्यू</button>
+      <button type="button" class="btn btn-ghost sm" data-act="over">🏟️ कोर्ट ओवरव्यू</button>
+      <button type="button" class="btn btn-ghost sm on" data-act="labels">🏷️ लेबल</button>
+    </div>
+    <div class="zchips" id="zchips"></div>
+    <div class="infobox" id="labInfo"><b>👆 किसी भी रेखा/क्षेत्र के लेबल या नीचे के बटन पर टैप करें</b> — सरल हिंदी में उसका नियम यहाँ दिखेगा।</div>
+    <h3 style="margin-top:14px">🎬 मैच-सिचुएशन चुनें</h3>
+    <div class="scn" id="scnBtns"></div>
+  </div>
+</div>
+
+<!-- =============== CONFIRM DIALOG =============== -->
+<div id="dlg" class="dlg" role="dialog" aria-modal="true">
+  <div class="dlg-box">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <div class="row"><button class="btn btn-ghost" type="button" id="dlgNo"></button><button class="btn btn-pri" type="button" id="dlgYes"></button></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   CONSTANTS & DATA
+===================================================================== */
+const KEY='kabaddi_district_mock_v1';
+const SFX_KEY=KEY+'_sfx';
+const TOTAL_SECONDS=20*60;
+const N=40;
+
+const TOPICS={
+  L:{name:'कोर्ट की रेखाएँ व क्षेत्र',en:'Lines & Court',color:'#22d3ee'},
+  R:{name:'रेड व कैंट',en:'Raid & Cant',color:'#fb923c'},
+  B:{name:'बोनस व सुपर टैकल',en:'Bonus & Super Tackle',color:'#facc15'},
+  D:{name:'डू-ऑर-डाय रेड',en:'Do-or-Die',color:'#f87171'},
+  V:{name:'आउट, रिवाइवल, लोना व सब्सटीट्यूशन',en:'Revival / Lona',color:'#4ade80'},
+  F:{name:'फाउल, सिग्नल व विवादित स्थितियाँ',en:'Fouls & Signals',color:'#c084fc'}
+};
+
+const ZONES={
+  mid:{n:'मिड-लाइन',a:[[0,-5.9]],
+    info:'<b>मिड-लाइन (Mid Line)</b> — कोर्ट को दो बराबर हिस्सों (6.5 मी × 10 मी) में बाँटती है। रेड तब शुरू मानी जाती है जब रेडर कैंट बोलते हुए विपक्षी हिस्से में जाता है। रेड पूरी होने से पहले डिफेंडर रेडर के हिस्से की ज़मीन नहीं छू सकते (छूने पर वह डिफेंडर आउट)।'},
+  baulk:{n:'बाउक लाइन',a:[[-3.75,-5.9]],
+    info:'<b>बाउक लाइन (Baulk Line)</b> — हर हिस्से में मिड-लाइन से 3.75 मी (पुरुष) / 3 मी (महिला) पर। बिना टच/संघर्ष के रेडर को रेड में कम-से-कम एक बार यह रेखा पार करनी ही होती है, वरना वह आउट माना जाता है।'},
+  bonus:{n:'बोनस लाइन',a:[[-4.75,5.9]],
+    info:'<b>बोनस लाइन (Bonus Line)</b> — बाउक लाइन से 1 मी आगे, यानी मिड-लाइन से 4.75 मी (पुरुष)। केवल तब सक्रिय जब डिफेंडिंग टीम के 6 या 7 खिलाड़ी कोर्ट पर हों। टच से पहले एक पैर पार ज़मीन पर और पीछे का पैर हवा में रखकर सुरक्षित लौटने पर 1 बोनस पॉइंट।'},
+  lobby:{n:'लॉबी',a:[[2.6,4.5],[-2.2,-4.5]],
+    info:'<b>लॉबी (Lobby)</b> — दोनों साइड-लाइन के भीतर 1 मी चौड़ी पट्टियाँ। सामान्यतः यह कोर्ट से बाहर मानी जाती है; रेडर और डिफेंडर के बीच टच/संघर्ष होते ही यह खेल-क्षेत्र बन जाती है। बिना टच/संघर्ष के लॉबी में पैर पड़ा तो खिलाड़ी आउट।'},
+  end:{n:'एंड लाइन',a:[[-6.5,2.7]],
+    info:'<b>एंड लाइन (End Line)</b> — कोर्ट की लंबाई (13 मी) के दोनों सिरों की अंतिम रेखा। इसके बाहर ज़मीन छूने वाला खिलाड़ी (संघर्ष की स्थिति को छोड़कर) आउट हो जाता है।'},
+  sitting:{n:'सिटिंग ब्लॉक',a:[[-7.5,0]],
+    info:'<b>सिटिंग ब्लॉक (Lona / Revival Zone)</b> — एंड लाइन के पीछे वह जगह जहाँ आउट हुए खिलाड़ी बैठते हैं। टीम के अंक बनने पर इन्हें आउट होने के क्रम में रिवाइव किया जाता है; ऑल-आउट (लोना) पर पूरी टीम लौटती है और विपक्षी को 2 अतिरिक्त अंक मिलते हैं।'}
+};
+const ZR={
+  mid:[[-0.2,0.2,-5.1,5.1]],
+  baulk:[[-3.87,-3.63,-5,5],[3.63,3.87,-5,5]],
+  bonus:[[-4.87,-4.63,-5,5],[4.63,4.87,-5,5]],
+  lobby:[[-6.5,6.5,4,5],[-6.5,6.5,-5,-4]],
+  end:[[-6.65,-6.35,-5.1,5.1],[6.35,6.65,-5.1,5.1]],
+  sitting:[[-8.3,-6.7,-2.6,2.6],[6.7,8.3,-2.6,2.6]]
+};
+
+/* ---- defender formations (x<0 is the defenders' half, raider attacks from x>0) ---- */
+const DEFA=[[-5.9,-3.6],[-5.9,3.6],[-5.9,-1.2],[-5.9,1.2],[-4.9,-2.4],[-4.9,2.4],[-4.9,0]];
+const DEFB=[[-5.9,-3.6],[-5.9,3.6],[-5.9,-1.5],[-5.9,1.5],[-3.2,-3.2],[-3.2,3.2],[-2.2,0]];
+const FEET_BONUS=[{x:-5.3,z:0.35,y:0,t:'पैर ज़मीन पर',c:'g'},{x:-4.4,z:-0.35,y:0.55,t:'पैर हवा में',c:'o'}];
+
+const SC={
+  baulk:{cam:'over',hl:['baulk'],raider:{x:2.2,z:0},def:DEFA,
+    cap:'पीले रंग से चमकती रेखा (दोनों हिस्सों में) देखें। रेडर (लाल) अपने हिस्से में तैयार है; डिफेंडर्स (नीले) सामने खड़े हैं।'},
+  bonusLegal:{cam:'over',hl:['bonus'],raider:{x:-4.85,z:0},def:DEFB,marks:FEET_BONUS,
+    cap:'कोर्ट पर 7 डिफेंडर्स हैं। रेडर का एक पैर बोनस लाइन के पार ज़मीन पर और पीछे वाला पैर हवा में है। अभी तक किसी डिफेंडर को छुआ नहीं गया है।'},
+  midCross:{cam:'top',hl:['mid'],raider:{x:-2.4,z:0.2},
+    def:[[-5.9,-3.6],[-5.9,3.6],[-5.9,-1.2],[-4.4,1.4],[-3.0,-3.2],[-3.0,3.2],[0.75,1.2]],ring:[6],
+    marks:[{x:0.75,z:1.2,y:0,t:'डिफेंडर का पैर',c:'o'}],
+    cap:'रेडर अभी डिफेंडर्स के हिस्से में है और रेड जारी है। पीले घेरे वाले डिफेंडर का पैर मिड-लाइन पार कर रेडर के हिस्से की ज़मीन पर है।'},
+  lobbyNoTouch:{cam:'top',hl:['lobby'],raider:{x:-3.0,z:4.5},def:DEFA,
+    marks:[{x:-3.0,z:4.5,y:0,t:'पैर लॉबी में',c:'o'}],
+    cap:'रेडर का पैर लॉबी की पट्टी में पड़ा है। किसी डिफेंडर से अभी तक कोई टच या संघर्ष नहीं हुआ है।'},
+  bonusFive:{cam:'over',hl:['bonus'],raider:{x:-4.85,z:0},
+    def:[[-5.9,-3.6],[-5.9,3.6],[-5.9,0],[-3.0,-3.2],[-3.0,3.2]],out:2,marks:FEET_BONUS,
+    cap:'कोर्ट पर केवल 5 डिफेंडर्स हैं (2 सिटिंग ब्लॉक में बैठे हैं)। रेडर का एक पैर बोनस लाइन के पार ज़मीन पर, पीछे वाला हवा में है।'},
+  lona:{cam:'over',raider:{x:-3.4,z:0.3},def:[[-5.2,-1.0],[-4.4,1.5]],ring:[0,1],out:5,
+    cap:'डिफेंडिंग टीम के कोर्ट पर सिर्फ़ 2 खिलाड़ी बचे हैं और 5 खिलाड़ी सिटिंग ब्लॉक में हैं। पीले घेरे वाले दोनों डिफेंडर्स को रेडर ने छू लिया है।'},
+  dodBonus:{cam:'over',hl:['bonus'],raider:{x:-4.85,z:0},def:DEFB,marks:FEET_BONUS,
+    cap:'यह डू-ऑर-डाय रेड है। कोर्ट पर 7 डिफेंडर्स हैं। रेडर ने किसी को छुए बिना बोनस लाइन वैध ढंग से पार की (एक पैर पार ज़मीन पर, दूसरा हवा में)।'},
+  sitting:{cam:'top',hl:['sitting'],raider:{x:2.0,z:0},def:[[-5.5,-3.0],[-5.5,3.0],[-3.5,-1.0],[-3.5,1.0]],out:3,
+    cap:'पीले रंग से चमकता क्षेत्र एंड लाइन के बाहर है। वहाँ कुछ खिलाड़ी बैठे दिखाई दे रहे हैं।'},
+  bonusTouch:{cam:'over',hl:['bonus'],raider:{x:-5.2,z:0},
+    def:[[-5.9,-3.6],[-5.9,3.6],[-5.9,-1.2],[-5.9,1.2],[-3.2,-3.2],[-3.2,3.2]],ring:[2,3],out:1,
+    marks:[{x:-5.5,z:0.3,y:0,t:'पैर बोनस लाइन के पार',c:'g'}],
+    cap:'कोर्ट पर 6 डिफेंडर्स हैं (1 आउट)। रेडर ने टच से पहले बोनस लाइन वैध ढंग से पार की, फिर पीले घेरे वाले 2 डिफेंडर्स को छुआ।'},
+  noBaulk:{cam:'over',hl:['baulk'],raider:{x:-2.4,z:0.3},def:DEFA,
+    marks:[{x:-2.4,z:0.3,y:0,t:'पैर बाउक लाइन से पहले',c:'o'}],
+    cap:'रेडर के दोनों पैर मिड-लाइन और बाउक लाइन के बीच हैं। उसने किसी डिफेंडर को छुआ नहीं, कोई संघर्ष नहीं हुआ और अब वह अपने हिस्से में लौट आया है।'}
+};
+
+const SCN=[
+  {n:'🏃 सामान्य रेड',scene:{cam:'over',raider:{x:1.8,z:0.5},def:DEFB,cap:''},
+   desc:'<b>सामान्य रेड:</b> रेडर (लाल) कैंट बोलते हुए विपक्षी हिस्से में जाता है। 30 सेकंड में उसे अंक बनाकर या बिना आउट हुए लौटना होता है। 7 डिफेंडर्स (नीले) कोर्ट पर हैं, इसलिए बोनस लाइन सक्रिय है।'},
+  {n:'⭐ बोनस सिचुएशन',scene:SC.bonusLegal,
+   desc:'<b>बोनस:</b> 6/7 डिफेंडर्स होने पर रेडर टच से पहले बोनस लाइन के पार एक पैर ज़मीन पर रखे और पीछे का पैर हवा में रखे, फिर सुरक्षित लौटे — 1 बोनस पॉइंट (किसी को रिवाइव नहीं करता)।'},
+  {n:'🚧 लॉबी बिना टच',scene:SC.lobbyNoTouch,
+   desc:'<b>लॉबी:</b> बिना टच/संघर्ष के रेडर का पैर लॉबी में पड़ा, तो वह आउट और डिफेंडर्स को 1 अंक। टच/संघर्ष शुरू होने के बाद लॉबी खेल-क्षेत्र का हिस्सा बन जाती है।'},
+  {n:'🛡️ सुपर टैकल',scene:{cam:'over',raider:{x:-3.2,z:0.4},def:[[-3.9,-0.3],[-4.4,1.3],[-5.6,-1.4]],ring:[0,1,2],out:4,cap:''},
+   desc:'<b>सुपर टैकल:</b> कोर्ट पर 3 या कम डिफेंडर्स हों और वे रेडर को पकड़ लें, तो डिफेंडिंग टीम को 2 अंक (1 टैकल + 1 अतिरिक्त)। यहाँ 3 डिफेंडर्स हैं और 4 सिटिंग ब्लॉक में हैं।'},
+  {n:'💥 लोना (ऑल-आउट)',scene:SC.lona,
+   desc:'<b>लोना:</b> यहाँ डिफेंडिंग टीम के केवल 2 खिलाड़ी बचे हैं। रेडर दोनों को छूकर सुरक्षित लौटे तो 2 टच पॉइंट + 2 अतिरिक्त लोना अंक = 4 अंक, और आउट हुई टीम के सभी खिलाड़ी वापस आ जाते हैं।'}
+];
+
+/* ---------------------------------------------------------------------
+   40 QUESTIONS (t = topic, q = question, o = options, a = correct index,
+   e = explanation, s = optional 3D scene)
+--------------------------------------------------------------------- */
+const QUESTIONS=[
+/*1*/{t:'L',s:SC.baulk,q:'3D कोर्ट में पीले रंग से चमकती रेखा को ध्यान से देखिए। यह कौन-सी रेखा है और पुरुष (सीनियर) वर्ग में मिड-लाइन से इसकी दूरी कितनी होती है?',
+ o:['बाउक लाइन — 2.75 मी','बाउक लाइन — 3.75 मी','बोनस लाइन — 3.75 मी','बोनस लाइन — 4.75 मी'],a:1,
+ e:'मिड-लाइन के समानांतर पहली रेखा बाउक लाइन है। पुरुष वर्ग में यह मिड-लाइन से 3.75 मी पर होती है (महिला वर्ग में 3 मी)। बोनस लाइन इससे 1 मी और आगे, यानी 4.75 मी पर होती है।'},
+/*2*/{t:'R',q:'एक रेड (Raid) पूरी करने के लिए रेडर को अधिकतम कितना समय मिलता है?',
+ o:['30 सेकंड','20 सेकंड','45 सेकंड','60 सेकंड'],a:0,
+ e:'रेड की समय-सीमा 30 सेकंड है। इसी अवधि में रेडर को कैंट बनाए रखते हुए अंक लेकर या सुरक्षित बचकर अपने हिस्से में लौटना होता है।'},
+/*3*/{t:'B',s:SC.bonusLegal,q:'3D दृश्य देखिए: कोर्ट पर 7 डिफेंडर्स हैं। रेडर ने टच से पहले बोनस लाइन वैध ढंग से पार की (एक पैर पार ज़मीन पर, पीछे का पैर हवा में) और बिना किसी को छुए कैंट के साथ सुरक्षित अपने हिस्से में लौट आया। नतीजा क्या होगा?',
+ o:['कोई अंक नहीं, क्योंकि रेडर ने किसी को छुआ नहीं','2 अंक (1 बोनस + 1 सुपर रेड अंक)','रेडर टीम को 1 बोनस पॉइंट; कोई खिलाड़ी रिवाइव नहीं होगा','डिफेंडर्स को 1 अंक'],a:2,
+ e:'6 या उससे अधिक डिफेंडर्स होने पर बोनस लाइन सक्रिय रहती है। वैध क्रॉसिंग और सुरक्षित वापसी पर रेडर टीम को 1 बोनस पॉइंट मिलता है। बोनस पॉइंट से कोई आउट खिलाड़ी रिवाइव नहीं होता।'},
+/*4*/{t:'V',q:'आउट हुए खिलाड़ियों को रिवाइव (वापस) करने का सही क्रम क्या है?',
+ o:['जो सबसे बाद में आउट हुआ, वह पहले','कप्तान जिसे चाहे उसे पहले','रेफरी जिसे चाहे उसे पहले','जो सबसे पहले आउट हुआ, वही सबसे पहले (उसी क्रम में)'],a:3,
+ e:'रिवाइवल “पहले आउट, पहले इन” क्रम में होता है। कप्तान या रेफरी की पसंद से क्रम नहीं बदलता।'},
+/*5*/{t:'D',q:'किसी टीम की लगातार कितनी खाली रेड (Empty Raid) के बाद उसकी अगली रेड डू-ऑर-डाय रेड बन जाती है?',
+ o:['लगातार 1 खाली रेड के बाद','लगातार 2 खाली रेड के बाद','लगातार 3 खाली रेड के बाद','लगातार 4 खाली रेड के बाद'],a:1,
+ e:'दो लगातार खाली रेड के बाद उसी टीम की तीसरी रेड डू-ऑर-डाय होती है, जिसमें रेडर को कम-से-कम 1 अंक (टच या बोनस) लेना ही होता है।'},
+/*6*/{t:'F',s:SC.midCross,q:'3D दृश्य: रेड चल रही है और रेडर डिफेंडर्स के हिस्से में है। पीले घेरे वाले डिफेंडर का पैर मिड-लाइन पार कर रेडर के हिस्से की ज़मीन छू रहा है। रेफरी का निर्णय क्या होगा?',
+ o:['वह डिफेंडर आउट; रेडर की टीम को 1 अंक','रेडर आउट; डिफेंडर्स को 1 अंक','कुछ नहीं, रेडर को पकड़ने के लिए यह वैध है','रेडर की टीम को टेक्निकल पॉइंट और रेड दोबारा'],a:0,
+ e:'रेड पूरी होने से पहले डिफेंडर रेडर के हिस्से की ज़मीन नहीं छू सकता। ऐसा करने वाला डिफेंडर आउट होता है और रेडर की टीम को अंक मिलता है।'},
+/*7*/{t:'L',q:'पुरुष (सीनियर) वर्ग के कबड्डी कोर्ट का मानक आकार कितना होता है?',
+ o:['12 मी × 8 मी','15 मी × 10 मी','14 मी × 9 मी','13 मी × 10 मी'],a:3,
+ e:'पुरुष वर्ग का कोर्ट 13 मी × 10 मी का होता है। मिड-लाइन इसे 6.5 मी × 10 मी के दो बराबर हिस्सों में बाँटती है। महिला/जूनियर वर्ग में कोर्ट छोटा (12 मी × 8 मी) होता है।'},
+/*8*/{t:'R',q:'कैंट (“कबड्डी-कबड्डी” बोलना) के बारे में सही नियम कौन-सा है?',
+ o:['रेडर बीच-बीच में साँस ले सकता है','कैंट केवल लौटते समय बोलना ज़रूरी है','एक ही साँस में, लगातार और साफ़ आवाज़ में; विपक्षी हिस्से को छूने से पहले शुरू होना चाहिए','मन-ही-मन कैंट बोलना भी मान्य है'],a:2,
+ e:'कैंट एक ही साँस में, लगातार और स्पष्ट सुनाई देने वाली आवाज़ में बोलना होता है और उसे रेडर के विपक्षी हिस्से में प्रवेश से पहले शुरू होना चाहिए। साँस टूटने (कैंट टूटने) पर रेडर आउट हो जाता है।'},
+/*9*/{t:'B',q:'कोर्ट पर केवल 3 डिफेंडर बचे हैं और उन्होंने रेडर को सफलतापूर्वक पकड़ (टैकल) लिया। डिफेंडिंग टीम को कितने अंक मिलेंगे?',
+ o:['1 अंक','2 अंक (सुपर टैकल)','3 अंक','0 अंक, क्योंकि लोना नहीं हुआ'],a:1,
+ e:'3 या उससे कम डिफेंडर्स द्वारा किया गया सफल टैकल सुपर टैकल है — कुल 2 अंक (1 टैकल पॉइंट + 1 अतिरिक्त)। सुपर टैकल का अतिरिक्त अंक किसी अतिरिक्त खिलाड़ी को रिवाइव नहीं कराता।'},
+/*10*/{t:'V',q:'रेडर ने 3 डिफेंडर्स को छुआ और कैंट के साथ सुरक्षित अपने हिस्से में लौट आया। रेडर की टीम के 3 खिलाड़ी पहले से आउट बैठे थे। इसके बाद क्या होगा?',
+ o:['3 अंक मिलेंगे; रेडर टीम के 3 खिलाड़ी आउट होने के क्रम में रिवाइव होंगे और 3 डिफेंडर आउट होंगे','केवल 1 खिलाड़ी रिवाइव होगा','अंक मिलेंगे पर कोई रिवाइवल नहीं होगा','सभी 7 खिलाड़ी रिवाइव होंगे'],a:0,
+ e:'हर टच/टैकल अंक पर टीम का एक आउट खिलाड़ी रिवाइव होता है, पहले-आउट-पहले-इन क्रम में। 3 टच पॉइंट = 3 अंक और 3 रिवाइवल; छुए गए 3 डिफेंडर सिटिंग ब्लॉक में जाते हैं।'},
+/*11*/{t:'L',s:SC.lobbyNoTouch,q:'3D दृश्य: रेडर ने किसी डिफेंडर को छुए बिना (और बिना किसी संघर्ष के) लॉबी की पट्टी में पैर रख दिया है। सही निर्णय क्या है?',
+ o:['कुछ नहीं, लॉबी हर समय खेल का हिस्सा होती है','रेडर को बोनस पॉइंट मिलेगा','रेडर आउट; डिफेंडर्स को 1 अंक','टेक्निकल पॉइंट देकर रेड दोबारा कराई जाएगी'],a:2,
+ e:'लॉबी तभी कोर्ट का हिस्सा बनती है जब रेडर और डिफेंडर के बीच टच/संघर्ष हो। उससे पहले लॉबी में पैर रखना सीमा से बाहर जाने जैसा है — रेडर आउट और विपक्षी को 1 अंक।'},
+/*12*/{t:'D',q:'डू-ऑर-डाय रेड में रेडर बाउक लाइन पार करके कैंट के साथ लौट आया, पर न किसी को छुआ और न बोनस लिया। नतीजा क्या होगा?',
+ o:['रेडर आउट, पर किसी को कोई अंक नहीं','रेडर बच जाता है और उसे दोबारा रेड मिलेगी','रेडर आउट; रेडर की टीम को 1 अंक','रेडर आउट; डिफेंडिंग टीम को 1 अंक और उसका एक आउट खिलाड़ी रिवाइव'],a:3,
+ e:'डू-ऑर-डाय रेड में अंक न बनने पर रेडर आउट माना जाता है, डिफेंडिंग टीम को 1 अंक मिलता है और उनका एक खिलाड़ी रिवाइव होता है।'},
+/*13*/{t:'F',q:'रेडर को पकड़ने की कोशिश में पहले से आउट घोषित डिफेंडर भी रेडर को पकड़ लेता है। रेफरी का निर्णय क्या होगा?',
+ o:['रेडर आउट और डिफेंडर्स को 1 अंक','रेडर आउट नहीं (NOT OUT); नियम तोड़ने वाला डिफेंडर आउट','रेडर और वह डिफेंडर, दोनों आउट','रेड खाली मानी जाएगी'],a:1,
+ e:'आउट हो चुका खिलाड़ी रेडर को पकड़ने में हिस्सा नहीं ले सकता। ऐसे में रेडर को आउट नहीं दिया जाता और दखल देने वाला डिफेंडर आउट घोषित होता है।'},
+/*14*/{t:'R',q:'रेड के दौरान विपक्षी हिस्से में रेडर का कैंट टूट गया (साँस टूट गई)। सही निर्णय कौन-सा है?',
+ o:['रेडर आउट; विपक्षी टीम को 1 अंक','रेड रद्द करके दोबारा कराई जाएगी','रेडर को चेतावनी देकर रेड जारी रहेगी','रेडर की टीम को 1 टेक्निकल पॉइंट'],a:0,
+ e:'विपक्षी हिस्से में कैंट टूटते ही रेडर आउट होता है और डिफेंडिंग टीम को 1 अंक मिलता है।'},
+/*15*/{t:'L',q:'लॉबी (साइड की 1 मी चौड़ी पट्टी) कोर्ट का हिस्सा कब मानी जाती है?',
+ o:['हर समय','केवल जब बोनस लाइन सक्रिय हो','केवल हाफ-टाइम के बाद','जब रेडर और डिफेंडर के बीच टच/संघर्ष हो जाए'],a:3,
+ e:'लॉबी सामान्यतः सीमा से बाहर होती है। रेडर-डिफेंडर के बीच टच/संघर्ष शुरू होते ही लॉबी खेल-क्षेत्र में शामिल हो जाती है।'},
+/*16*/{t:'B',s:SC.bonusFive,q:'3D दृश्य: डिफेंडिंग टीम के केवल 5 खिलाड़ी कोर्ट पर हैं। रेडर ने बोनस लाइन के पार एक पैर ज़मीन पर रखा और पीछे का पैर हवा में रखा, फिर सुरक्षित लौट आया। बोनस पॉइंट का क्या होगा?',
+ o:['1 बोनस पॉइंट मिलेगा','2 बोनस पॉइंट मिलेंगे, क्योंकि डिफेंडर कम हैं','कोई बोनस पॉइंट नहीं; बोनस लाइन तब सक्रिय नहीं होती जब डिफेंडर 6 से कम हों','रेडर आउट माना जाएगा'],a:2,
+ e:'बोनस लाइन तभी सक्रिय रहती है जब डिफेंडिंग टीम के 6 या 7 खिलाड़ी कोर्ट पर हों। 5 डिफेंडर्स होने पर इसे पार करने से कोई अंक नहीं मिलता।'},
+/*17*/{t:'V',s:SC.lona,q:'3D दृश्य: डिफेंडिंग टीम के कोर्ट पर सिर्फ़ 2 खिलाड़ी बचे हैं (5 सिटिंग ब्लॉक में हैं)। रेडर ने दोनों को छुआ और कैंट के साथ सुरक्षित अपने हिस्से में लौट आया। रेडर टीम को कुल कितने अंक मिलेंगे?',
+ o:['2 अंक','4 अंक (2 टच + 2 लोना)','3 अंक','5 अंक'],a:1,
+ e:'2 टच पॉइंट मिले और पूरी टीम ऑल-आउट हो गई, इसलिए 2 अतिरिक्त लोना अंक जुड़ते हैं: 2 + 2 = 4 अंक।'},
+/*18*/{t:'R',q:'रेडर ने 2 डिफेंडर्स को छुआ और कैंट बनाए रखते हुए मिड-लाइन पार कर सुरक्षित अपने हिस्से में लौट आया। (कोई बोनस नहीं लिया।) परिणाम क्या होगा?',
+ o:['2 अंक; दोनों छुए गए डिफेंडर आउट','1 अंक; केवल एक डिफेंडर आउट','2 अंक तभी जब बोनस भी लिया हो','0 अंक; रेड खाली मानी जाएगी'],a:0,
+ e:'रेडर जितने डिफेंडर्स को छूकर सुरक्षित लौटता है, उतने डिफेंडर आउट होते हैं और उतने ही अंक रेडर टीम को मिलते हैं।'},
+/*19*/{t:'L',q:'महिला (वुमेन) वर्ग में बाउक लाइन और बोनस लाइन मिड-लाइन से क्रमशः कितनी दूरी पर होती हैं?',
+ o:['3 मी और 4 मी','3.75 मी और 4.75 मी','2.5 मी और 3.5 मी','3 मी और 5 मी'],a:0,
+ e:'महिला/जूनियर गर्ल्स वर्ग में बाउक लाइन मिड-लाइन से 3 मी पर होती है और बोनस लाइन उससे 1 मी आगे, यानी 4 मी पर। पुरुष वर्ग में ये दूरियाँ 3.75 मी और 4.75 मी हैं।'},
+/*20*/{t:'D',s:SC.dodBonus,q:'टीम की लगातार 2 खाली रेड हो चुकी हैं, इसलिए यह डू-ऑर-डाय रेड है। 3D दृश्य के अनुसार रेडर ने बिना किसी को छुए 7 डिफेंडर्स के सामने बोनस लाइन वैध ढंग से पार की और सुरक्षित लौट आया। निर्णय क्या होगा?',
+ o:['रेडर आउट, क्योंकि उसने किसी को छुआ नहीं','रेड दोबारा कराई जाएगी','रेडर सुरक्षित; बोनस पॉइंट भी अंक है, इसलिए डू-ऑर-डाय रेड सफल','रेडर सुरक्षित, पर कोई अंक नहीं मिलेगा'],a:2,
+ e:'डू-ऑर-डाय रेड में रेडर को कम-से-कम एक अंक लेना होता है और बोनस पॉइंट भी अंक की गिनती में आता है। इसलिए रेडर आउट नहीं होगा और टीम को 1 अंक मिलेगा।'},
+/*21*/{t:'F',q:'एक डिफेंडर रेडर को रोकने के लिए उसके बाल या जर्सी खींचता है। रेफरी का सही निर्णय क्या है?',
+ o:['रेडर आउट; डिफेंडर्स को 1 अंक','रेडर टीम को सीधे 2 अंक','रेड खाली मानी जाएगी, कोई कार्रवाई नहीं','रेडर आउट नहीं माना जाएगा; यह डिफेंडर का फाउल है (चेतावनी/कार्ड संभव)'],a:3,
+ e:'बाल या कपड़े खींचकर रेडर को रोकना अवैध है। ऐसे पकड़ से रेडर को आउट नहीं दिया जाता और दोषी खिलाड़ी को चेतावनी/कार्ड दिया जा सकता है।'},
+/*22*/{t:'L',s:SC.sitting,q:'3D दृश्य में एंड लाइन के पीछे पीले रंग से चमकता क्षेत्र कौन-सा है और वहाँ कौन बैठता है?',
+ o:['लॉबी — रेडर के लौटने का रास्ता','बोनस ज़ोन — यहाँ रेडर अतिरिक्त अंक लेता है','कोच व अधिकारियों का तकनीकी क्षेत्र','सिटिंग ब्लॉक — आउट हुए खिलाड़ी यहाँ बैठते हैं और रिवाइव/लोना पर लौटते हैं'],a:3,
+ e:'एंड लाइन के पीछे का यह क्षेत्र सिटिंग ब्लॉक है, जहाँ आउट खिलाड़ी बैठते हैं। अंक बनने पर इन्हें आउट होने के क्रम में वापस बुलाया जाता है और लोना पर पूरी टीम लौटती है।'},
+/*23*/{t:'R',q:'रेडर ने 1 डिफेंडर को छुआ, पर डिफेंडर्स ने उसे अपने हिस्से में रोक लिया और वह अपने हिस्से में नहीं लौट सका (सफल टैकल)। क्या होगा?',
+ o:['रेडर टीम को 1 अंक; छुआ गया डिफेंडर आउट','रेडर आउट; डिफेंडर्स को 1 अंक; छुआ गया डिफेंडर आउट नहीं होता','दोनों टीमों को 1-1 अंक','रेड खाली; कुछ नहीं'],a:1,
+ e:'रेडर के टच का अंक तभी गिना जाता है जब वह सुरक्षित लौटे। पकड़े जाने पर रेडर आउट होता है, डिफेंडिंग टीम को टैकल पॉइंट मिलता है और छुआ गया डिफेंडर आउट नहीं होता।'},
+/*24*/{t:'V',q:'लोना (ऑल-आउट) होने के बाद आउट हुई टीम के कितने खिलाड़ी रिवाइव होकर कोर्ट पर लौटते हैं?',
+ o:['केवल 2 खिलाड़ी','केवल 3 खिलाड़ी','सभी 7 खिलाड़ी','कोई नहीं; टीम बिना खिलाड़ियों के खेलेगी'],a:2,
+ e:'ऑल-आउट पर विपक्षी को 2 अतिरिक्त अंक मिलते हैं और आउट हुई टीम के सभी खिलाड़ी वापस आकर खेल दोबारा शुरू करते हैं।'},
+/*25*/{t:'B',s:SC.bonusTouch,q:'3D दृश्य: कोर्ट पर 6 डिफेंडर्स हैं। रेडर ने टच से पहले बोनस लाइन वैध ढंग से पार की, फिर पीले घेरे वाले 2 डिफेंडर्स को छुआ और सुरक्षित लौट आया। रेडर टीम को कुल कितने अंक मिलेंगे?',
+ o:['2 अंक','1 अंक','4 अंक','3 अंक (1 बोनस + 2 टच) — यह सुपर रेड है'],a:3,
+ e:'बोनस (1) + 2 टच पॉइंट = 3 अंक। एक ही रेड में 3 या अधिक अंक मिलने पर उसे सुपर रेड कहते हैं। बोनस पॉइंट से रिवाइवल नहीं होता, पर 2 टच पॉइंट पर 2 रिवाइवल होंगे।'},
+/*26*/{t:'L',q:'रेडर ने बाउक लाइन “पार” की है, यह किस स्थिति में माना जाएगा?',
+ o:['रेडर के दोनों पैर मिड-लाइन और बाउक लाइन के बीच हों','एक पैर बाउक लाइन के पार ज़मीन पर हो और दूसरा हवा में (मिड-लाइन–बाउक लाइन के बीच ज़मीन पर कोई अंग न हो)','रेडर केवल हाथ से बाउक लाइन को छू ले','रेडर केवल पंजे से बाउक लाइन पर खड़ा हो'],a:1,
+ e:'बाउक लाइन तभी पार मानी जाती है जब रेडर के पैर लाइन के पार ज़मीन पर हों (या एक पार और दूसरा हवा में) और मिड-लाइन–बाउक लाइन के बीच ज़मीन से कोई अंग न छू रहा हो।'},
+/*27*/{t:'D',q:'किसी टीम की पहली रेड खाली गई। दूसरी रेड में उसके रेडर ने 1 टच पॉइंट लिया। उस टीम की तीसरी रेड कैसी होगी?',
+ o:['सामान्य रेड; खाली रेड की गिनती दोबारा शुरू','डू-ऑर-डाय रेड','विपक्षी को टेक्निकल पॉइंट','अपने-आप खाली मानी जाएगी'],a:0,
+ e:'डू-ऑर-डाय तभी बनती है जब टीम की लगातार दो खाली रेड हों। बीच में अंक बनने से क्रम टूट जाता है और खाली रेड की गिनती फिर से शुरू होती है।'},
+/*28*/{t:'V',q:'नीचे दिए अंकों में से कौन-से अंक किसी आउट खिलाड़ी को रिवाइव नहीं कराते?',
+ o:['टच पॉइंट','बोनस पॉइंट व टेक्निकल पॉइंट','टैकल पॉइंट','सभी अंक रिवाइव कराते हैं'],a:1,
+ e:'रिवाइवल केवल टच पॉइंट और टैकल पॉइंट (किसी विपक्षी को आउट करने) पर होता है। बोनस पॉइंट और टेक्निकल/पेनल्टी पॉइंट से कोई खिलाड़ी रिवाइव नहीं होता।'},
+/*29*/{t:'F',q:'एक टीम की रेड समाप्त होने के बाद दूसरी टीम निर्धारित 5 सेकंड में अपना रेडर नहीं भेजती। रेफरी क्या देगा?',
+ o:['रेडर टीम को चेतावनी','दूसरी टीम का एक खिलाड़ी आउट','विपक्षी टीम को 1 टेक्निकल पॉइंट','सीधे लोना'],a:2,
+ e:'रेड पूरी होने के बाद अगली टीम को 5 सेकंड के भीतर रेडर भेजना होता है। देरी पर विपक्षी टीम को 1 टेक्निकल पॉइंट मिलता है।'},
+/*30*/{t:'R',q:'निम्नलिखित में से कौन-सी स्थिति “खाली रेड (Empty Raid)” कहलाती है?',
+ o:['रेडर आउट होकर लौटे','रेडर ने केवल बोनस पॉइंट लिया','रेडर बाउक लाइन से पहले ही लौट आए','रेडर ने बाउक लाइन पार की और बिना अंक बनाए/गँवाए कैंट के साथ लौट आया'],a:3,
+ e:'खाली रेड वह है जिसमें रेडर बाउक लाइन पार करके बिना कोई अंक लिए और बिना आउट हुए सुरक्षित लौट आता है। बाउक लाइन पार किए बिना (और बिना टच) लौटने पर रेडर आउट माना जाता है।'},
+/*31*/{t:'B',q:'कोर्ट पर डिफेंडिंग टीम के 4 खिलाड़ी हैं और उन्होंने रेडर को सफलतापूर्वक पकड़ लिया। उन्हें कितने अंक मिलेंगे?',
+ o:['1 अंक — सुपर टैकल लागू नहीं (डिफेंडर 4 हैं)','2 अंक — सुपर टैकल','0 अंक','अंक तभी मिलेंगे जब लोना हो'],a:0,
+ e:'सुपर टैकल केवल तब होता है जब डिफेंडर 3 या कम हों। 4 डिफेंडर्स के सफल टैकल पर सामान्य 1 अंक ही मिलता है।'},
+/*32*/{t:'L',s:SC.noBaulk,q:'3D दृश्य: रेडर के दोनों पैर मिड-लाइन और बाउक लाइन के बीच हैं। उसने किसी डिफेंडर को छुआ नहीं, कोई संघर्ष नहीं हुआ और वह वापस अपने हिस्से में आ गया। निर्णय क्या होगा?',
+ o:['खाली रेड; कोई अंक नहीं','रेडर आउट; डिफेंडर्स को 1 अंक','रेड रद्द कर दोबारा कराई जाएगी','रेडर को सिर्फ़ चेतावनी'],a:1,
+ e:'बिना टच/संघर्ष के रेडर को कम-से-कम एक बार बाउक लाइन पार करनी ही होती है। ऐसा न करने पर रेडर आउट और डिफेंडिंग टीम को 1 अंक मिलता है।'},
+/*33*/{t:'V',q:'एक कबड्डी टीम में कुल कितने खिलाड़ी होते हैं (कोर्ट पर खेलने वाले + सब्सटीट्यूट)?',
+ o:['7 खिलाड़ी कोर्ट पर + 3 सब्सटीट्यूट','6 खिलाड़ी कोर्ट पर + 4 सब्सटीट्यूट','7 खिलाड़ी कोर्ट पर + 5 सब्सटीट्यूट = कुल 12','8 खिलाड़ी कोर्ट पर + 4 सब्सटीट्यूट'],a:2,
+ e:'एक टीम में 7 खिलाड़ी कोर्ट पर खेलते हैं और 5 सब्सटीट्यूट होते हैं, यानी कुल 12 खिलाड़ी।'},
+/*34*/{t:'F',q:'रेफरी किसी खिलाड़ी को येलो कार्ड दिखाता है। इसका क्या अर्थ है?',
+ o:['केवल मौखिक चेतावनी','खिलाड़ी पूरे टूर्नामेंट से बाहर','टीम को लोना','खिलाड़ी 2 मिनट के लिए निलंबित (विपक्षी को 1 टेक्निकल पॉइंट)'],a:3,
+ e:'ग्रीन कार्ड चेतावनी है; येलो कार्ड पर खिलाड़ी 2 मिनट के लिए निलंबित होता है और विपक्षी टीम को 1 टेक्निकल पॉइंट मिलता है; रेड कार्ड पर खिलाड़ी मैच से बाहर होता है।'},
+/*35*/{t:'D',q:'डू-ऑर-डाय रेड में रेडर 30 सेकंड की समय-सीमा से अधिक समय ले लेता है। क्या होगा?',
+ o:['रेड खाली मानी जाएगी और अगली रेड सामान्य होगी','रेफरी चेतावनी देकर रेड जारी रखेगा','रेडर आउट; डिफेंडिंग टीम को 1 अंक','रेडर टीम को टेक्निकल पॉइंट'],a:2,
+ e:'डू-ऑर-डाय रेड में अंक न बना पाने या 30 सेकंड से अधिक समय लेने पर रेडर आउट माना जाता है और विपक्षी टीम को 1 अंक मिलता है।'},
+/*36*/{t:'R',q:'संघर्ष (Struggle) के दौरान किसी खिलाड़ी के शरीर का एक हिस्सा बाहर की ज़मीन को छू जाता है, जबकि उसका दूसरा हिस्सा कोर्ट के अंदर की ज़मीन से जुड़ा है। निर्णय क्या होगा?',
+ o:['वह खिलाड़ी आउट नहीं; संघर्ष में कोर्ट से संपर्क बना है','वह तुरंत आउट','रेड रद्द होगी','विपक्षी को टेक्निकल पॉइंट'],a:0,
+ e:'संघर्ष के दौरान लॉबी भी खेल-क्षेत्र होती है और यदि खिलाड़ी का शरीर कोर्ट से संपर्क बनाए रखता है तो शरीर का कोई हिस्सा बाहर छू जाने पर भी वह आउट नहीं माना जाता।'},
+/*37*/{t:'L',q:'कबड्डी कोर्ट में लॉबी की पट्टी की चौड़ाई कितनी होती है?',
+ o:['0.5 मी','1.5 मी','2 मी','1 मी'],a:3,
+ e:'दोनों लंबी साइड-लाइन के भीतर 1 मी चौड़ी पट्टियाँ लॉबी कहलाती हैं, जो टच/संघर्ष होने पर खेल-क्षेत्र का हिस्सा बन जाती हैं।'},
+/*38*/{t:'V',q:'सब्सटीट्यूशन (खिलाड़ी बदलना) कब किया जा सकता है?',
+ o:['रेड के चलते समय कभी भी','जब खेल रुका हो — टाइम-आउट या हाफ-टाइम में — रेफरी की अनुमति से','केवल मैच के अंतिम 5 मिनट में','केवल तब जब कोई खिलाड़ी चोटिल हो'],a:1,
+ e:'सब्सटीट्यूशन खेल रुकने पर, जैसे टाइम-आउट या हाफ-टाइम में, रेफरी की अनुमति से किया जाता है। चलती रेड के दौरान खिलाड़ी बदलना नियमविरुद्ध है।'},
+/*39*/{t:'B',q:'कोर्ट पर 7 डिफेंडर्स हैं। रेडर ने पहले एक डिफेंडर को छुआ, उसके बाद बोनस लाइन पार की और सुरक्षित लौट आया। रेडर टीम को कितने अंक मिलेंगे?',
+ o:['1 अंक (केवल टच पॉइंट); टच के बाद बोनस नहीं मिलता','2 अंक (1 टच + 1 बोनस)','0 अंक','1 अंक, पर वह बोनस पॉइंट होगा'],a:0,
+ e:'बोनस पॉइंट तभी मिलता है जब बोनस लाइन टच या संघर्ष से पहले पार की गई हो। यहाँ टच के बाद पार की गई, इसलिए केवल 1 टच पॉइंट मिलेगा।'},
+/*40*/{t:'F',q:'हर टीम को प्रत्येक हाफ में कितने टाइम-आउट मिलते हैं और हर टाइम-आउट कितने समय का होता है?',
+ o:['1 टाइम-आउट, 60 सेकंड','3 टाइम-आउट, 30 सेकंड','2 टाइम-आउट, 30 सेकंड','2 टाइम-आउट, 2 मिनट'],a:2,
+ e:'हर टीम को प्रत्येक हाफ में 30-30 सेकंड के 2 टाइम-आउट मिलते हैं। टाइम-आउट के समय सब्सटीट्यूशन भी किया जा सकता है।'}
+];
+if(QUESTIONS.length!==N){console.error('प्रश्न संख्या 40 नहीं है:',QUESTIONS.length);}
+
+/* =====================================================================
+   HELPERS
+===================================================================== */
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return pad(Math.floor(s/60))+':'+pad(s%60);};
+const LET=['A','B','C','D'];
+let toastT=0;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800);}
+function ask(title,html,yes,no){
+  return new Promise(res=>{
+    $('dlgTitle').textContent=title;$('dlgBody').innerHTML=html;$('dlgYes').textContent=yes;$('dlgNo').textContent=no;
+    const d=$('dlg');d.classList.add('open');
+    const done=v=>{d.classList.remove('open');$('dlgYes').onclick=null;$('dlgNo').onclick=null;res(v);};
+    $('dlgYes').onclick=()=>done(true);$('dlgNo').onclick=()=>done(false);
+  });
+}
+
+/* =====================================================================
+   SFX  (Web Audio API — fully offline, no files)
+===================================================================== */
+const SFX={
+  ctx:null,master:null,enabled:true,noise:null,pending:false,played:false,
+  init(){
+    if(this.ctx)return true;
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{
+      this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=this.enabled?0.85:0;
+      const comp=this.ctx.createDynamicsCompressor();this.master.connect(comp);comp.connect(this.ctx.destination);
+      const len=this.ctx.sampleRate*2,b=this.ctx.createBuffer(1,len,this.ctx.sampleRate),d=b.getChannelData(0);
+      for(let i=0;i<len;i++)d[i]=Math.random()*2-1;this.noise=b;
+    }catch(e){this.ctx=null;return false;}
+    return true;
+  },
+  unlock(){
+    if(!this.init())return Promise.resolve(false);
+    if(this.ctx.state==='running')return Promise.resolve(true);
+    return this.ctx.resume().then(()=>this.ctx.state==='running').catch(()=>false);
+  },
+  setEnabled(v){
+    this.enabled=v;
+    try{localStorage.setItem(SFX_KEY,v?'1':'0');}catch(e){}
+    if(this.master)this.master.gain.setTargetAtTime(v?0.85:0,this.ctx.currentTime,0.03);
+    updateSfxButtons();
+  },
+  _noiseSrc(loop){const s=this.ctx.createBufferSource();s.buffer=this.noise;s.loop=!!loop;return s;},
+  _whistle(t,dur,f){
+    const c=this.ctx;
+    const o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),g=c.createGain();
+    o.type='sine';o.frequency.value=f;lfo.type='sine';lfo.frequency.value=36;lg.gain.value=170;
+    lfo.connect(lg);lg.connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.24,t+0.03);g.gain.setValueAtTime(0.24,t+Math.max(0.04,dur-0.06));g.gain.linearRampToValueAtTime(0,t+dur);
+    o.connect(g);g.connect(this.master);
+    const n=this._noiseSrc(true),hp=c.createBiquadFilter(),ng=c.createGain();
+    hp.type='highpass';hp.frequency.value=3600;ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(0.06,t+0.03);ng.gain.linearRampToValueAtTime(0,t+dur);
+    n.connect(hp);hp.connect(ng);ng.connect(this.master);
+    o.start(t);lfo.start(t);n.start(t);o.stop(t+dur+0.05);lfo.stop(t+dur+0.05);n.stop(t+dur+0.05);
+  },
+  _crowd(t,dur,peak){
+    const c=this.ctx,n=this._noiseSrc(true),bp=c.createBiquadFilter(),lp=c.createBiquadFilter(),g=c.createGain();
+    bp.type='bandpass';bp.frequency.value=720;bp.Q.value=0.6;lp.type='lowpass';lp.frequency.value=2400;
+    g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+dur*0.4);g.gain.linearRampToValueAtTime(0.0001,t+dur);
+    n.connect(bp);bp.connect(lp);lp.connect(g);g.connect(this.master);n.start(t);n.stop(t+dur+0.1);
+    for(let i=0;i<16;i++){
+      const tt=t+Math.random()*dur*0.9,s=this._noiseSrc(false),h=c.createBiquadFilter(),cg=c.createGain();
+      h.type='highpass';h.frequency.value=1400+Math.random()*1500;
+      cg.gain.setValueAtTime(0.0001,tt);cg.gain.exponentialRampToValueAtTime(0.07+Math.random()*0.05,tt+0.005);cg.gain.exponentialRampToValueAtTime(0.0001,tt+0.07);
+      s.connect(h);h.connect(cg);cg.connect(this.master);s.start(tt,Math.random()*1.5);s.stop(tt+0.09);
+    }
+  },
+  _chime(t){
+    const c=this.ctx;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{
+      const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),tt=t+i*0.12;
+      o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;
+      g.gain.setValueAtTime(0.0001,tt);g.gain.exponentialRampToValueAtTime(0.16,tt+0.02);g.gain.exponentialRampToValueAtTime(0.0001,tt+1.1);
+      o.connect(g);o2.connect(g);g.connect(this.master);o.start(tt);o2.start(tt);o.stop(tt+1.2);o2.stop(tt+1.2);
+    });
+  },
+  _tone(type,f1,f2,dur,vol){
+    const c=this.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(this.master);o.start(t);o.stop(t+dur+0.02);
+  },
+  play(name){
+    if(!this.enabled)return;
+    this.unlock().then(ok=>{if(!ok)return;const t=this.ctx.currentTime+0.02;
+      if(name==='opening'){this._crowd(t,3.4,0.2);this._whistle(t+0.2,0.16,2900);this._whistle(t+0.45,0.16,2900);this._whistle(t+0.72,0.75,3000);this._chime(t+1.6);}
+      else if(name==='tick'){this._tone('triangle',700,980,0.06,0.09);}
+      else if(name==='soft'){this._tone('sine',440,520,0.05,0.07);}
+      else if(name==='beep'){this._tone('square',880,880,0.09,0.07);}
+      else if(name==='whistle'){this._whistle(t,0.5,2900);}
+      else if(name==='finish'){this._whistle(t,0.25,2900);this._whistle(t+0.35,0.9,3000);this._crowd(t+0.3,3.6,0.24);this._chime(t+1.4);}
+    });
+  },
+  autoOpen(){
+    // try on open; if the browser blocks autoplay, play on the very first tap/key
+    if(!this.enabled||this.played)return;
+    this.init();
+    if(this.ctx&&this.ctx.state==='running'){this.played=true;this.play('opening');}
+    else{this.pending=true;}
+  },
+  gesture(){
+    if(this.pending&&this.enabled&&!this.played&&!$('screenIntro').classList.contains('hidden')){this.pending=false;this.played=true;this.play('opening');}
+  }
+};
+try{SFX.enabled=localStorage.getItem(SFX_KEY)!=='0';}catch(e){}
+function updateSfxButtons(){document.querySelectorAll('.sfx-toggle').forEach(b=>{b.textContent=SFX.enabled?'🔊 SFX चालू':'🔇 SFX बंद';b.classList.toggle('on',SFX.enabled);});}
+document.querySelectorAll('.sfx-toggle').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();
+  const was=SFX.enabled;SFX.pending=false;
+  SFX.init();SFX.setEnabled(!was);
+  if(!was){SFX.played=true;SFX.play('whistle');}
+}));
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>SFX.gesture(),{passive:true}));
+
+/* =====================================================================
+   3D COURT ENGINE  (lightweight perspective canvas renderer, no libraries)
+===================================================================== */
+class Court3D{
+  constructor(canvas,opts){
+    this.c=canvas;this.ctx=canvas.getContext('2d');this.opts=opts||{};
+    this.labels=!!this.opts.labels;this.scene=null;this.sel=null;this.hits=[];
+    this.w=320;this.h=300;this.dpr=1;this.userMoved=false;this.goal=null;this.presetName='over';
+    this.cam={yaw:-0.62,pitch:0.66,d:20,tx:0,tz:0};
+    this.bind();this.resize();this.preset('over',true);
+  }
+  resize(){
+    const r=this.c.getBoundingClientRect();
+    if(!r.width||!r.height)return false;
+    const changed=Math.abs(this.w-r.width)>1||Math.abs(this.h-r.height)>1;
+    this.dpr=Math.min(window.devicePixelRatio||1,2);this.w=r.width;this.h=r.height;
+    const W=Math.round(r.width*this.dpr),H=Math.round(r.height*this.dpr);
+    if(this.c.width!==W||this.c.height!==H){this.c.width=W;this.c.height=H;}
+    if(changed&&!this.userMoved)this._apply(this.goalFor(this.presetName));
+    return true;
+  }
+  goalFor(name){
+    const a=this.w/this.h,k=0.364;let g;
+    if(name==='top'){
+      g=a>=1.05?{yaw:Math.PI/2,pitch:1.53,hw:9.6,hh:6.3}:{yaw:0,pitch:1.53,hw:6.3,hh:9.6};
+      g.tx=0;g.tz=0;g.d=Math.max(g.hw/(k*a),g.hh/k)*1.05;
+    }else if(name==='raider'){
+      g={yaw:0,pitch:0.5,tx:-1.5,tz:0};g.d=Math.max(7/(k*a),6/k)*1.25;
+    }else{
+      g={yaw:-0.62,pitch:0.66,tx:0,tz:0};g.d=Math.max(9.4/(k*a),7.4/k)*1.02;
+    }
+    return g;
+  }
+  _apply(g){const c=this.cam;c.yaw=g.yaw;c.pitch=g.pitch;c.d=g.d;c.tx=g.tx;c.tz=g.tz;}
+  preset(name,immediate){
+    this.presetName=name;this.userMoved=false;
+    const g=this.goalFor(name);
+    if(immediate){this.goal=null;this._apply(g);}else{this.goal=g;}
+    if(this.opts.onPreset)this.opts.onPreset(name);
+  }
+  setScene(sc){this.scene=sc||null;this.sel=null;this.preset((sc&&sc.cam)||'over',true);}
+  bind(){
+    const c=this.c,pts=new Map();let moved=0,pd=0;
+    const dist=()=>{const a=[...pts.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);};
+    c.addEventListener('pointerdown',e=>{
+      try{c.setPointerCapture(e.pointerId);}catch(_){}
+      pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;this.goal=null;
+      if(pts.size===2)pd=dist();
+    });
+    c.addEventListener('pointermove',e=>{
+      const p=pts.get(e.pointerId);if(!p)return;
+      const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+      if(pts.size===1){
+        moved+=Math.abs(dx)+Math.abs(dy);
+        if(moved>6){this.userMoved=true;this.cam.yaw-=dx*0.0075;this.cam.pitch=Math.min(1.53,Math.max(0.12,this.cam.pitch+dy*0.006));}
+      }else if(pts.size===2){
+        const nd=dist();if(pd>0){this.cam.d=Math.min(48,Math.max(7,this.cam.d*pd/nd));this.userMoved=true;}pd=nd;moved=99;
+      }
+    });
+    const up=e=>{
+      const had=pts.has(e.pointerId);
+      if(had&&pts.size===1&&moved<=6&&e.type==='pointerup'){this._click(e.clientX,e.clientY);}
+      pts.delete(e.pointerId);
+    };
+    c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+    c.addEventListener('wheel',e=>{e.preventDefault();this.goal=null;this.userMoved=true;this.cam.d=Math.min(48,Math.max(7,this.cam.d*Math.exp(e.deltaY*0.0012)));},{passive:false});
+    if(window.ResizeObserver){new ResizeObserver(()=>this.resize()).observe(c);}
+  }
+  _click(cx,cy){
+    const r=this.c.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;
+    for(let i=this.hits.length-1;i>=0;i--){
+      const h=this.hits[i];
+      if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){
+        this.sel=(this.sel===h.id)?null:h.id;
+        if(this.opts.onZone)this.opts.onZone(this.sel,h.id);
+        return;
+      }
+    }
+  }
+  setLabels(v){this.labels=v;}
+  render(t){
+    if(!this.resize())return;
+    const ctx=this.ctx,w=this.w,h=this.h,cam=this.cam;
+    if(this.goal){
+      const g=this.goal;let dy=((g.yaw-cam.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+      cam.yaw+=dy*0.14;cam.pitch+=(g.pitch-cam.pitch)*0.14;cam.d+=(g.d-cam.d)*0.14;cam.tx+=(g.tx-cam.tx)*0.14;cam.tz+=(g.tz-cam.tz)*0.14;
+      if(Math.abs(dy)+Math.abs(g.pitch-cam.pitch)+Math.abs(g.d-cam.d)<0.01){this._apply(g);this.goal=null;}
+    }
+    ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
+    const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0b1536');bg.addColorStop(1,'#050a18');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+
+    const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+    const ex=cam.tx+cam.d*cp*Math.cos(cam.yaw),ey=cam.d*sp,ez=cam.tz+cam.d*cp*Math.sin(cam.yaw);
+    let fx=cam.tx-ex,fy=-ey,fz=cam.tz-ez;const fl=Math.hypot(fx,fy,fz);fx/=fl;fy/=fl;fz/=fl;
+    let rx=-fz,rz=fx;const rl=Math.hypot(rx,rz)||1;rx/=rl;rz/=rl;
+    const ux=-rz*fy,uy=rz*fx-rx*fz,uz=rx*fy;
+    const focal=(h/2)/0.364,cx=w/2,cy=h/2;
+    const P=(x,y,z)=>{
+      const dx=x-ex,dy=y-ey,dz=z-ez;
+      const xc=dx*rx+dz*rz,yc=dx*ux+dy*uy+dz*uz,zc=dx*fx+dy*fy+dz*fz;
+      const s=focal/Math.max(zc,0.5);
+      return [cx+xc*s,cy-yc*s,zc,s];
+    };
+    const NEAR=0.4;
+    const V=(x,y,z)=>{const dx=x-ex,dy=y-ey,dz=z-ez;return [dx*rx+dz*rz,dx*ux+dy*uy+dz*uz,dx*fx+dy*fy+dz*fz];};
+    const poly=(wp,fill,stroke,lw)=>{
+      const vs=wp.map(p=>V(p[0],p[1],p[2])),out=[];
+      for(let i=0;i<vs.length;i++){
+        const a=vs[i],b=vs[(i+1)%vs.length],ain=a[2]>=NEAR,bin=b[2]>=NEAR;
+        if(ain)out.push(a);
+        if(ain!==bin){const k=(NEAR-a[2])/(b[2]-a[2]);out.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,NEAR]);}
+      }
+      if(out.length<3)return;
+      ctx.beginPath();
+      out.forEach((v,i)=>{const s=focal/v[2],X=cx+v[0]*s,Y=cy-v[1]*s;if(i)ctx.lineTo(X,Y);else ctx.moveTo(X,Y);});
+      ctx.closePath();
+      if(fill){ctx.fillStyle=fill;ctx.fill();}
+      if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke();}
+    };
+    const rect=(x1,x2,z1,z2,y,fill,stroke,lw)=>{const yy=y||0;poly([[x1,yy,z1],[x2,yy,z1],[x2,yy,z2],[x1,yy,z2]],fill,stroke,lw);};
+    const pill=(txt,x,y,bg,fg,font,reg)=>{
+      ctx.font=font||'600 12px Hind,sans-serif';
+      const tw=ctx.measureText(txt).width+14,th=20;
+      x=Math.min(w-tw/2-2,Math.max(tw/2+2,x));y=Math.min(h-th/2-2,Math.max(th/2+2,y));
+      const L=x-tw/2,T=y-th/2,R=6;
+      ctx.beginPath();ctx.moveTo(L+R,T);ctx.arcTo(L+tw,T,L+tw,T+th,R);ctx.arcTo(L+tw,T+th,L,T+th,R);ctx.arcTo(L,T+th,L,T,R);ctx.arcTo(L,T,L+tw,T,R);ctx.closePath();
+      ctx.fillStyle=bg;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y+1);
+      if(reg)this.hits.push({id:reg,x:L,y:T,w:tw,h:th});
+    };
+
+    /* ---- floor ---- */
+    rect(-11,11,-7.4,7.4,0,'#0a1228');
+    rect(-7.2,7.2,-5.8,5.8,0,'#112347');
+    rect(-6.5,0,-5,5,0,'#1c5a9c');
+    rect(0,6.5,-5,5,0,'#17795f');
+    rect(-6.5,6.5,4,5,0,'rgba(0,0,0,.28)');
+    rect(-6.5,6.5,-5,-4,0,'rgba(0,0,0,.28)');
+    rect(-8.3,-6.7,-2.6,2.6,0,'#3a2a66','rgba(255,255,255,.45)',1);
+    rect(6.7,8.3,-2.6,2.6,0,'#3a2a66','rgba(255,255,255,.45)',1);
+
+    /* ---- highlights ---- */
+    const hl=new Set((this.scene&&this.scene.hl)||[]);if(this.sel)hl.add(this.sel);
+    const pulse=0.4+0.25*Math.sin(t/260);
+    hl.forEach(id=>{(ZR[id]||[]).forEach(r=>{
+      rect(r[0],r[1],r[2],r[3],0.01,'rgba(255,215,60,'+pulse.toFixed(2)+')','rgba(255,235,120,.95)',1.6);
+    });});
+
+    /* ---- lines ---- */
+    const L=(x1,x2,z1,z2,col)=>rect(x1,x2,z1,z2,0.02,col||'#fff');
+    L(-6.55,6.55,-5.06,-4.94);L(-6.55,6.55,4.94,5.06);L(-6.56,-6.44,-5.06,5.06);L(6.44,6.56,-5.06,5.06);
+    L(-0.07,0.07,-5,5);
+    L(-3.81,-3.69,-5,5);L(3.69,3.81,-5,5);
+    L(-4.81,-4.69,-5,5,'#fbbf24');L(4.69,4.81,-5,5,'#fbbf24');
+    for(let x=-6.4;x<6.4;x+=0.7){L(x,x+0.35,-4.03,-3.97,'rgba(255,255,255,.75)');L(x,x+0.35,3.97,4.03,'rgba(255,255,255,.75)');}
+
+    /* ---- entities (depth-sorted) ---- */
+    const ents=[];const sc=this.scene;
+    const addPlayer=(p)=>{const q=P(p.x,0,p.z);ents.push({z:q[2],f:()=>drawPlayer(p)});};
+    const drawPlayer=(p)=>{
+      const a=P(p.x,0,p.z),b=P(p.x,0.3,p.z),c2=P(p.x,1.45,p.z),hd=P(p.x,1.8,p.z),s=a[3];
+      ctx.globalAlpha=p.alpha||1;
+      ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(a[0],a[1],0.55*s,0.55*s*Math.max(0.28,sp),0,0,6.2832);ctx.fill();
+      if(p.ring){
+        ctx.strokeStyle='rgba(255,225,70,'+(0.7+0.3*Math.sin(t/200)).toFixed(2)+')';ctx.lineWidth=Math.max(2,0.09*s);
+        ctx.beginPath();ctx.ellipse(a[0],a[1],0.85*s,0.85*s*Math.max(0.28,sp),0,0,6.2832);ctx.stroke();
+      }
+      ctx.lineCap='round';
+      ctx.strokeStyle='#050a18';ctx.lineWidth=0.78*s+3;ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(c2[0],c2[1]);ctx.stroke();
+      ctx.strokeStyle=p.color;ctx.lineWidth=0.78*s;ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(c2[0],c2[1]);ctx.stroke();
+      ctx.fillStyle='#ffe0bd';ctx.strokeStyle='#050a18';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(hd[0],hd[1],0.27*s,0,6.2832);ctx.fill();ctx.stroke();
+      ctx.globalAlpha=1;
+      if(p.tag)pill(p.tag,hd[0],hd[1]-0.55*s-6,'rgba(220,38,38,.95)','#fff','700 11px Hind,sans-serif');
+    };
+    if(sc){
+      (sc.def||[]).forEach((d,i)=>addPlayer({x:d[0],z:d[1],color:'#38bdf8',ring:(sc.ring||[]).indexOf(i)>=0}));
+      if(sc.raider)addPlayer({x:sc.raider.x,z:sc.raider.z,color:'#ef4444',tag:'रेडर'});
+      for(let i=0;i<(sc.out||0);i++)addPlayer({x:-7.5,z:-2+i*1.0,color:'#64748b',alpha:0.9});
+      (sc.marks||[]).forEach(m=>{
+        const q=P(m.x,m.y||0,m.z);
+        ents.push({z:q[2]-0.2,f:()=>{
+          const g=P(m.x,0,m.z),col=m.c==='g'?'#4ade80':'#fb923c';
+          if(m.y>0){ctx.setLineDash([3,3]);ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(g[0],g[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.setLineDash([]);}
+          ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(g[0],g[1],0.22*g[3],0.22*g[3]*Math.max(0.3,sp),0,0,6.2832);ctx.fill();
+          ctx.fillStyle=col;ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(q[0],q[1],Math.max(4,0.17*q[3]),0,6.2832);ctx.fill();ctx.stroke();
+          ctx.font='600 11px Hind,sans-serif';const tw=ctx.measureText(m.t).width;
+          pill(m.t,q[0]+tw/2+16,q[1]-(m.y>0?4:12),'rgba(5,10,24,.88)',col,'600 11px Hind,sans-serif');
+        }});
+      });
+    }
+    ents.sort((a,b)=>b.z-a.z).forEach(e=>e.f());
+
+    /* ---- zone labels ---- */
+    this.hits=[];
+    if(this.labels){
+      Object.keys(ZONES).forEach(id=>{
+        ZONES[id].a.forEach(an=>{
+          const q=P(an[0],0.03,an[1]);
+          if(q[2]<=0.6)return;
+          const act=(this.sel===id);
+          pill(ZONES[id].n,q[0],q[1],act?'rgba(255,210,63,.95)':'rgba(8,14,36,.88)',act?'#1a1200':'#fff','600 12px Hind,sans-serif',id);
+        });
+      });
+    }
+    // direction hint
+    const dh=P(3.2,0.03,0);const dd=P(-3.2,0.03,0);
+    if(this.labels){ctx.font='600 11px Hind,sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(180,255,220,.8)';ctx.fillText('रेडर का हिस्सा',dh[0],dh[1]);ctx.fillStyle='rgba(170,215,255,.85)';ctx.fillText('डिफेंडर्स का हिस्सा',dd[0],dd[1]);}
+  }
+}
+
+const courts=[];
+(function loop(t){
+  if(!document.hidden){courts.forEach(c=>{if(c.c.getClientRects().length)c.render(t);});}
+  requestAnimationFrame(loop);
+})(0);
+
+function bindCtrl(court,key){
+  const box=document.querySelector('.cv-ctrl[data-for="'+key+'"]');if(!box)return;
+  const btns=box.querySelectorAll('button');
+  court.opts.onPreset=name=>{btns.forEach(b=>{if(['top','raider','over'].includes(b.dataset.act))b.classList.toggle('on',b.dataset.act===name);});};
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    const a=b.dataset.act;
+    if(a==='labels'){court.setLabels(!court.labels);b.classList.toggle('on',court.labels);}
+    else court.preset(a,false);
+    SFX.play('soft');
+  }));
+  court.opts.onPreset(court.presetName);
+  box.querySelector('[data-act="labels"]').classList.toggle('on',court.labels);
+}
+
+/* ---- the two 3D viewers ---- */
+const qc=new Court3D($('qCanvas'),{labels:false,onZone:(sel,id)=>{toast('📍 '+ZONES[id].n);}});
+const lab=new Court3D($('labCanvas'),{labels:true,onZone:(sel,id)=>{showZone(id);}});
+courts.push(qc,lab);
+bindCtrl(qc,'q');bindCtrl(lab,'lab');
+
+/* =====================================================================
+   3D LAB UI
+===================================================================== */
+(function buildLab(){
+  const zc=$('zchips');
+  Object.keys(ZONES).forEach(id=>{
+    const b=document.createElement('button');b.type='button';b.className='btn btn-ghost sm';b.dataset.z=id;b.textContent='📍 '+ZONES[id].n;
+    b.addEventListener('click',()=>{lab.sel=id;showZone(id);SFX.play('soft');});zc.appendChild(b);
+  });
+  const sb=$('scnBtns');
+  SCN.forEach((s,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='btn btn-ghost sm';b.dataset.i=i;b.textContent=s.n;
+    b.addEventListener('click',()=>setScn(i));sb.appendChild(b);
+  });
+})();
+function showZone(id){
+  if(!id){return;}
+  $('labInfo').innerHTML=ZONES[id].info;
+  document.querySelectorAll('#zchips button').forEach(b=>b.classList.toggle('on',b.dataset.z===lab.sel));
+}
+function setScn(i){
+  lab.setScene(SCN[i].scene);lab.sel=null;
+  document.querySelectorAll('#scnBtns button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  document.querySelectorAll('#zchips button').forEach(b=>b.classList.remove('on'));
+  $('labInfo').innerHTML=SCN[i].desc+(SCN[i].scene.cap?'<br><span style="color:#cfe0ff">'+SCN[i].scene.cap+'</span>':'');
+}
+function openLab(){
+  $('lab').classList.add('open');document.body.classList.add('noscroll');
+  $('labNote').classList.toggle('hidden',!(S&&S.started&&!S.finished));
+  setTimeout(()=>{lab.resize();setScn(0);$('lab').scrollTop=0;},30);
+}
+function closeLab(){$('lab').classList.remove('open');document.body.classList.remove('noscroll');}
+$('labClose').addEventListener('click',closeLab);
+
+/* =====================================================================
+   STATE  (localStorage)
+===================================================================== */
+let S=null;
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));return(j&&j.v===1)?j:null;}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function freshState(name,team){
+  return{v:1,name:name||'',team:team||'',started:false,finished:false,cur:0,remaining:TOTAL_SECONDS,
+    answers:new Array(N).fill(-1),marked:new Array(N).fill(false),visited:new Array(N).fill(false),bannerHidden:false,timeTaken:0};
+}
+function valid(s){return s&&Array.isArray(s.answers)&&s.answers.length===N&&Array.isArray(s.marked)&&s.marked.length===N&&Array.isArray(s.visited)&&s.visited.length===N;}
+
+/* =====================================================================
+   SCREENS
+===================================================================== */
+let screen='intro';
+function show(name){
+  screen=name;
+  $('screenIntro').classList.toggle('hidden',name!=='intro');
+  $('screenTest').classList.toggle('hidden',name!=='test');
+  $('screenResult').classList.toggle('hidden',name!=='result');
+  window.scrollTo(0,0);
+  if(name==='intro')startCrowd();
+}
+
+/* ---- crowd canvas on intro ---- */
+let crowdRAF=0;
+function startCrowd(){
+  if(crowdRAF)return;
+  const cv=$('crowd'),cx=cv.getContext('2d');let heads=[],W=0,H=0,flashes=[];
+  function lay(){
+    const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);heads=[];
+    for(let row=0;row<6;row++){
+      const y=H*0.22+row*(H*0.13),size=6+row*1.5;
+      for(let x=-8+(row%2)*9;x<W+10;x+=size*2.4){heads.push({x:x+Math.random()*4,y,s:size,h:Math.floor(Math.random()*360),ph:Math.random()*6.28});}
+    }
+  }
+  lay();window.addEventListener('resize',lay);
+  function frame(t){
+    if($('screenIntro').classList.contains('hidden')){crowdRAF=0;return;}
+    cx.clearRect(0,0,W,H);
+    const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(3,6,15,0)');g.addColorStop(1,'rgba(3,6,15,.95)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    heads.forEach(p=>{
+      const bob=Math.sin(t/330+p.ph)*2.2;
+      cx.fillStyle='hsl('+p.h+',40%,22%)';cx.beginPath();cx.arc(p.x,p.y+bob+p.s*1.3,p.s*1.25,Math.PI,0);cx.fill();
+      cx.fillStyle='hsl(28,45%,'+(38+(p.h%20))+'%)';cx.beginPath();cx.arc(p.x,p.y+bob,p.s*0.7,0,6.2832);cx.fill();
+    });
+    if(Math.random()<0.28&&heads.length){const p=heads[(Math.random()*heads.length)|0];flashes.push({x:p.x,y:p.y-6,l:9});}
+    flashes=flashes.filter(f=>f.l-->0);
+    flashes.forEach(f=>{const a=f.l/9;cx.fillStyle='rgba(255,255,255,'+a+')';cx.beginPath();cx.arc(f.x,f.y,2+a*5,0,6.2832);cx.fill();
+      cx.strokeStyle='rgba(255,255,255,'+a*0.8+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(f.x-9*a,f.y);cx.lineTo(f.x+9*a,f.y);cx.moveTo(f.x,f.y-9*a);cx.lineTo(f.x,f.y+9*a);cx.stroke();});
+    crowdRAF=requestAnimationFrame(frame);
+  }
+  crowdRAF=requestAnimationFrame(frame);
+}
+
+/* ---- check-in ---- */
+$('checkinForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('inName').value.trim(),team=$('inTeam').value.trim();
+  if(name.length<2){
+    $('formErr').classList.remove('hidden');const f=$('checkinForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('inName').focus();return;
+  }
+  $('formErr').classList.add('hidden');
+  SFX.pending=false;SFX.played=true;SFX.play('whistle');
+  S=freshState(name,team);S.started=true;save();
+  beginTest(true);
+});
+['inName','inTeam'].forEach(id=>$(id).addEventListener('input',()=>{
+  if(S&&S.started)return;
+  if(!S)S=freshState('','');
+  S.name=$('inName').value;S.team=$('inTeam').value;save();
+  $('formErr').classList.add('hidden');
+}));
+$('btnLabIntro').addEventListener('click',()=>{SFX.play('soft');openLab();});
+$('btnLab').addEventListener('click',()=>{SFX.play('soft');openLab();});
+$('btnLabRes').addEventListener('click',()=>{SFX.play('soft');openLab();});
+
+/* =====================================================================
+   TEST ENGINE
+===================================================================== */
+let timerId=0,lastTick=0,lastSec=-1,guarded=false;
+function beginTest(fresh){
+  show('test');
+  $('tbName').textContent=S.name;$('tbTeam').textContent=S.team?('🎽 '+S.team):'🎽 टीम: —';
+  $('banner').classList.toggle('hidden',!!S.bannerHidden);
+  buildPalette();renderAll();
+  guardOn();startTimer();
+  if(!fresh)toast('💾 आपकी पिछली प्रगति बहाल कर दी गई — प्रश्न '+(S.cur+1)+', बचा समय '+fmt(S.remaining));
+}
+function guardOn(){if(guarded)return;guarded=true;try{history.pushState({g:1},'');}catch(e){}}
+window.addEventListener('popstate',()=>{
+  if(S&&S.started&&!S.finished){try{history.pushState({g:1},'');}catch(e){}toast('↩️ टेस्ट के दौरान “वापस” बंद है — आपकी प्रगति सुरक्षित है।');}
+});
+
+function startTimer(){
+  stopTimer();lastTick=Date.now();lastSec=Math.ceil(S.remaining);updateClock();
+  timerId=setInterval(tick,250);
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=0;}}
+function tick(){
+  if(!S||!S.started||S.finished){stopTimer();return;}
+  const now=Date.now(),d=(now-lastTick)/1000;lastTick=now;
+  S.remaining=Math.max(0,S.remaining-Math.max(0,d));
+  const sec=Math.ceil(S.remaining);
+  if(sec!==lastSec){
+    lastSec=sec;save();updateClock();
+    if(sec===60||(sec<=10&&sec>0))SFX.play('beep');
+  }
+  if(S.remaining<=0){toast('⏰ समय समाप्त! आपके उत्तर अपने-आप जमा किए जा रहे हैं।');finish(true);}
+}
+function updateClock(){
+  $('clockVal').textContent=fmt(S.remaining);
+  const c=$('clock'),r=S.remaining;
+  c.classList.toggle('warn',r<=300&&r>120);c.classList.toggle('crit',r<=120);
+}
+
+function counts(){
+  let att=0,rev=0;for(let i=0;i<N;i++){if(S.answers[i]>=0)att++;if(S.marked[i])rev++;}
+  return{att,un:N-att,rev};
+}
+function buildPalette(){
+  const g=$('pgrid');g.innerHTML='';
+  for(let i=0;i<N;i++){
+    const b=document.createElement('button');b.type='button';b.className='pb';b.textContent=i+1;b.dataset.i=i;b.setAttribute('aria-label','प्रश्न '+(i+1));
+    b.addEventListener('click',()=>{go(i);});g.appendChild(b);
+  }
+}
+function renderPalette(){
+  const bs=$('pgrid').children;
+  for(let i=0;i<N;i++){
+    const b=bs[i];let cl='pb';
+    if(S.visited[i]&&S.answers[i]<0)cl+=' vis';
+    if(S.answers[i]>=0)cl+=' ans';
+    if(S.marked[i])cl+=' mrk';
+    if(i===S.cur)cl+=' cur';
+    b.className=cl;
+  }
+}
+function renderCounters(){
+  const c=counts();$('cAtt').textContent=c.att;$('cUn').textContent=c.un;$('cRev').textContent=c.rev;
+  $('progNow').textContent=S.cur+1;const pct=Math.round((S.cur+1)/N*100);
+  $('progPct').textContent=pct+'%';$('progFill').style.width=pct+'%';
+}
+function renderQuestion(){
+  const i=S.cur,q=QUESTIONS[i];S.visited[i]=true;
+  $('qNo').textContent=(i+1)+' / '+N;
+  const tp=TOPICS[q.t];const tb=$('qTopic');tb.textContent=tp.name;tb.style.borderColor=tp.color;tb.style.color=tp.color;
+  $('q3dTag').classList.toggle('hidden',!q.s);
+  $('qMarkTag').classList.toggle('hidden',!S.marked[i]);
+  $('qText').textContent=q.q;
+  const box=$('q3dBox');
+  if(q.s){
+    box.classList.remove('hidden');
+    $('q3dCap').innerHTML='🧊 <b>स्थिति:</b> '+q.s.cap;
+    qc.labels=false;
+    box.querySelector('[data-act="labels"]').classList.remove('on');
+    requestAnimationFrame(()=>{qc.resize();qc.setScene(q.s);});
+  }else{box.classList.add('hidden');}
+  const o=$('opts');o.innerHTML='';
+  q.o.forEach((txt,k)=>{
+    const b=document.createElement('button');b.type='button';b.className='opt'+(S.answers[i]===k?' sel':'');
+    b.innerHTML='<span class="olet">'+LET[k]+'</span><span>'+txt+'</span>';
+    b.addEventListener('click',()=>choose(k));o.appendChild(b);
+  });
+  $('btnPrev').disabled=(i===0);
+  $('btnNext').textContent=(i===N-1)?'समाप्त करें ✔':'अगला ▶';
+  $('btnMark').textContent=S.marked[i]?'🚩 निशान हटाएँ':'🚩 पुनर्विचार';
+  $('btnMark').classList.toggle('on',!!S.marked[i]);
+  $('btnClear').disabled=(S.answers[i]<0);
+}
+function renderAll(){renderQuestion();renderPalette();renderCounters();}
+function go(i){
+  if(i<0||i>=N)return;S.cur=i;save();SFX.play('soft');renderAll();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(k){
+  S.answers[S.cur]=k;save();SFX.play('tick');
+  document.querySelectorAll('#opts .opt').forEach((b,j)=>b.classList.toggle('sel',j===k));
+  $('btnClear').disabled=false;renderPalette();renderCounters();
+}
+function next(){
+  if(S.cur===N-1){openSubmit();return;}go(S.cur+1);
+}
+function toggleMark(){
+  S.marked[S.cur]=!S.marked[S.cur];save();SFX.play('soft');
+  $('qMarkTag').classList.toggle('hidden',!S.marked[S.cur]);
+  $('btnMark').textContent=S.marked[S.cur]?'🚩 निशान हटाएँ':'🚩 पुनर्विचार';
+  $('btnMark').classList.toggle('on',!!S.marked[S.cur]);
+  renderPalette();renderCounters();
+}
+function clearAns(){
+  S.answers[S.cur]=-1;save();SFX.play('soft');
+  document.querySelectorAll('#opts .opt').forEach(b=>b.classList.remove('sel'));
+  $('btnClear').disabled=true;renderPalette();renderCounters();
+}
+$('btnPrev').addEventListener('click',()=>go(S.cur-1));
+$('btnNext').addEventListener('click',next);
+$('btnMark').addEventListener('click',toggleMark);
+$('btnClear').addEventListener('click',clearAns);
+$('btnSubmit').addEventListener('click',openSubmit);
+$('btnSubmitTop').addEventListener('click',openSubmit);
+$('bannerClose').addEventListener('click',()=>{$('banner').classList.add('hidden');S.bannerHidden=true;save();});
+
+async function openSubmit(){
+  const c=counts();
+  const html='<p style="color:var(--mut);font-size:.92rem">फ़ाइनल व्हिसल से पहले एक बार जाँच लें। जमा करने के बाद उत्तर बदले नहीं जा सकते।</p>'+
+    '<div class="stat3"><div><b style="color:#7dffb2">'+c.att+'</b><span>प्रयास किए</span></div><div><b style="color:#ff9f9f">'+c.un+'</b><span>छोड़े गए</span></div><div><b style="color:#d8b4fe">'+c.rev+'</b><span>पुनर्विचार</span></div></div>'+
+    '<p style="margin-top:8px;font-size:.88rem">⏱ बचा हुआ समय: <b>'+fmt(S.remaining)+'</b></p>';
+  const ok=await ask('🏁 टेस्ट जमा करें?',html,'✅ हाँ, जमा करें','↩️ वापस जाएँ');
+  if(ok)finish(false);
+}
+function finish(auto){
+  if(S.finished)return;
+  stopTimer();closeLab();
+  S.finished=true;S.timeTaken=Math.min(TOTAL_SECONDS,Math.round(TOTAL_SECONDS-S.remaining));
+  if($('dlg').classList.contains('open')){$('dlg').classList.remove('open');}
+  save();SFX.play('finish');
+  renderResult();show('result');
+}
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if($('lab').classList.contains('open'))closeLab();return;}
+  if(screen!=='test'||!S||S.finished)return;
+  if($('lab').classList.contains('open')||$('dlg').classList.contains('open'))return;
+  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowright')next();
+  else if(k==='arrowleft'&&S.cur>0)go(S.cur-1);
+  else if(k==='m')toggleMark();
+  else if('1234'.includes(k)&&k.length===1)choose(+k-1);
+  else if('abcd'.includes(k)&&k.length===1)choose('abcd'.indexOf(k));
+});
+
+/* =====================================================================
+   RESULT
+===================================================================== */
+function computeResult(){
+  let correct=0,wrong=0,skip=0;const tp={};
+  Object.keys(TOPICS).forEach(k=>tp[k]={total:0,c:0,w:0,s:0});
+  QUESTIONS.forEach((q,i)=>{
+    const a=S.answers[i];tp[q.t].total++;
+    if(a<0){skip++;tp[q.t].s++;}
+    else if(a===q.a){correct++;tp[q.t].c++;}
+    else{wrong++;tp[q.t].w++;}
+  });
+  const att=correct+wrong;
+  return{correct,wrong,skip,att,acc:att?Math.round(correct/att*100):0,tp};
+}
+function renderResult(){
+  const R=computeResult();
+  $('rName').textContent='🏅 '+S.name;$('rTeam').textContent=S.team?('टीम / जर्सी: '+S.team):'';
+  $('rScore').textContent=R.correct+' / '+N;
+  $('rAcc').textContent=R.acc+'%';
+  $('rTime').textContent=fmt(S.timeTaken);
+  const m=Math.floor(S.timeTaken/60),s=S.timeTaken%60;
+  $('rTimeTxt').textContent=m+' मिनट '+s+' सेकंड (कुल 20 मिनट में से)';
+  $('rAtt').textContent=R.att;
+  $('chOk').textContent='✅ सही: '+R.correct;$('chBad').textContent='❌ ग़लत: '+R.wrong;$('chSkip').textContent='⏭️ छोड़े गए: '+R.skip;
+  const sc=R.correct;let title,msg;
+  if(sc>=36){title='🏆 चैंपियन रेफरी-रेडी!';msg='शानदार! नियमों पर आपकी पकड़ रेफरी-स्तर की है। चैंपियनशिप में बोनस लाइन, सुपर टैकल और डू-ऑर-डाय जैसी स्थितियों में आप टीम का सही मार्गदर्शन कर सकते हैं। फिर भी अपनी छोटी-सी ग़लती भी डायरी में नोट करके दोहरा लें।';}
+  else if(sc>=30){title='🔥 स्टार रेडर — लगभग मैच-रेडी!';msg='बहुत बढ़िया प्रदर्शन! कुछ ही रूलिंग्स पक्की करनी बाकी हैं। नीचे की समीक्षा में ग़लत उत्तरों के कारण पढ़ें और 3D लैब में उन रेखाओं/स्थितियों को एक बार फिर घुमाकर देखें।';}
+  else if(sc>=22){title='👍 मज़बूत डिफेंडर — अभ्यास जारी रखें';msg='अच्छी शुरुआत है, आधार मज़बूत है। कमज़ोर विषयों (नीचे सुझाए गए) के नियम दोबारा पढ़ें, 3D लैब में स्थितियाँ देखें और एक बार फिर मॉक टेस्ट दें।';}
+  else if(sc>=14){title='⚠️ उभरता खिलाड़ी — रूल्स पर और मेहनत';msg='मैदान की मेहनत के साथ नियमों की पढ़ाई भी ज़रूरी है। हर ग़लत उत्तर की व्याख्या ध्यान से पढ़ें, डायरी में नोट बनाएँ और 3D लैब से रेखाओं व गिनती वाली स्थितियाँ समझें।';}
+  else{title='📘 नया रंगरूट — घबराइए नहीं, शुरुआत यहीं से!';msg='हर बड़ा खिलाड़ी यहीं से शुरू होता है। पहले रेखाएँ, रेड-कैंट और बोनस/सुपर टैकल के बेसिक नियम पढ़ें, फिर समीक्षा देखकर दोबारा टेस्ट दें। लगातार अभ्यास से स्कोर ज़रूर बढ़ेगा!';}
+  $('rTitle').textContent=title;$('rMsg').textContent=msg;
+  const weak=Object.keys(TOPICS).filter(k=>R.tp[k].total&&(R.tp[k].c/R.tp[k].total)<0.6).map(k=>TOPICS[k].name);
+  $('rWeak').innerHTML=weak.length?('🎯 <b>इन विषयों पर ध्यान दें:</b> '+weak.join(' • ')):'🌟 सभी विषयों में आपकी पकड़ 60% या उससे बेहतर है — शाबाश!';
+  // topic table
+  const tb=$('topicBody');tb.innerHTML='';
+  Object.keys(TOPICS).forEach(k=>{
+    const t=R.tp[k],p=t.total?Math.round(t.c/t.total*100):0,col=p>=75?'#22c55e':(p>=50?'#facc15':'#ef4444');
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><b style="color:'+TOPICS[k].color+'">'+TOPICS[k].name+'</b><div style="font-size:.72rem;color:var(--mut)">'+TOPICS[k].en+'</div></td><td>'+t.total+'</td><td style="color:#86efac">'+t.c+'</td><td style="color:#fca5a5">'+t.w+'</td><td style="color:#fde68a">'+t.s+'</td><td><div style="font-size:.8rem;margin-bottom:2px">'+p+'%</div><div class="pbar"><i style="width:'+p+'%;background:'+col+'"></i></div></td>';
+    tb.appendChild(tr);
+  });
+  // filter labels
+  const fb=$('filters').children;
+  fb[0].textContent='सभी (All) · '+N;fb[1].textContent='गलत (Incorrect) · '+R.wrong;fb[2].textContent='छोड़े गए (Unattempted) · '+R.skip;
+  setFilter('all');
+}
+function setFilter(f){
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  const list=$('reviewList');let html='',shown=0;
+  QUESTIONS.forEach((q,i)=>{
+    const a=S.answers[i],st=a<0?'skip':(a===q.a?'ok':'bad');
+    if(f==='wrong'&&st!=='bad')return;
+    if(f==='skip'&&st!=='skip')return;
+    shown++;
+    const chip=st==='ok'?'<span class="chip g">✅ सही</span>':(st==='bad'?'<span class="chip r">❌ ग़लत</span>':'<span class="chip y">⏭️ छोड़ा गया</span>');
+    let opts='';
+    q.o.forEach((t,k)=>{
+      let cl='rv-o',mk='';
+      if(k===q.a){cl+=' c';mk=' ✔ सही उत्तर';}
+      if(k===a&&a!==q.a){cl+=' w';mk=' ✖ आपका उत्तर';}
+      if(k===a&&a===q.a){mk=' ✔ आपका उत्तर (सही)';}
+      opts+='<div class="'+cl+'"><b>'+LET[k]+'.</b> '+t+'<b style="float:right;font-size:.8rem">'+mk+'</b></div>';
+    });
+    html+='<div class="rv '+st+'"><div class="rv-h"><b style="font-family:Teko;font-size:1.3rem;color:var(--yel)">प्रश्न '+(i+1)+'</b><span class="badge" style="color:'+TOPICS[q.t].color+';border-color:'+TOPICS[q.t].color+'">'+TOPICS[q.t].name+'</span>'+(q.s?'<span class="badge b3d">🧊 3D कोर्ट स्थिति</span>':'')+chip+'</div>'+
+      '<div class="rv-q">'+q.q+'</div>'+(q.s?'<div class="cap" style="margin:0 0 8px">🧊 <b>स्थिति:</b> '+q.s.cap+'</div>':'')+opts+
+      '<div class="rv-meta">आपका उत्तर: <b>'+(a<0?'— (छोड़ा गया)':LET[a])+'</b> &nbsp;|&nbsp; सही उत्तर: <b style="color:#86efac">'+LET[q.a]+'</b></div>'+
+      '<div class="rv-e">👨‍⚖️ <b>रेफरी/रूल व्याख्या:</b> '+q.e+'</div></div>';
+  });
+  list.innerHTML=shown?html:'<div class="rv ok" style="text-align:center">🎉 इस फ़िल्टर में कोई प्रश्न नहीं है — बहुत बढ़िया!</div>';
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){SFX.play('soft');setFilter(b.dataset.f);}});
+$('btnPrint').addEventListener('click',()=>window.print());
+$('btnRetry').addEventListener('click',async()=>{
+  const ok=await ask('🔄 नया मैच शुरू करें?','<p style="color:var(--mut)">पिछला स्कोरकार्ड मिट जाएगा और टाइमर 20:00 से शुरू होगा। क्या आप तैयार हैं?</p>','🏁 हाँ, नया मैच','↩️ रद्द करें');
+  if(!ok)return;
+  const nm=S.name,tm=S.team;S=freshState(nm,tm);save();
+  $('inName').value=nm;$('inTeam').value=tm;
+  SFX.played=false;SFX.pending=false;
+  show('intro');
+  SFX.autoOpen();
+});
+
+/* =====================================================================
+   BOOT
+===================================================================== */
+(function boot(){
+  updateSfxButtons();
+  const saved=load();
+  if(saved&&valid(saved)){S=saved;}else{S=null;}
+  if(S&&S.started&&!S.finished){
+    beginTest(false);
+  }else if(S&&S.started&&S.finished){
+    renderResult();show('result');
+  }else{
+    if(S){$('inName').value=S.name||'';$('inTeam').value=S.team||'';}
+    show('intro');SFX.autoOpen();
+  }
+})();
+window.addEventListener('beforeunload',()=>{if(S&&S.started&&!S.finished)save();});
+})();
+</script>
+</body>
+</html>
