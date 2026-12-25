@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JNVST 2027 Class 9 • Clause Analysis Mock Test (50 MCQs)</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --card:#ffffff; --ink:#1f2933; --mute:#66727f; --line:#e2e6e0;
+  --accent:#0f766e; --accent-d:#115e59; --accent-l:#e6f4f1;
+  --ok:#15803d; --ok-l:#e8f6ec; --bad:#b91c1c; --bad-l:#fdecec;
+  --warn:#b45309; --warn-l:#fff5e0; --mark:#7c3aed; --mark-l:#f1eafe;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+.hi{font-family:'Noto Sans Devanagari','Inter',system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+.screen{display:none}
+.screen.active{display:block}
+
+/* Header */
+.site-head{background:#fff;border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:700;font-size:15px;letter-spacing:.1px;color:var(--accent-d)}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:11.5px}
+.btn-sfx{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.btn-sfx:hover{background:var(--accent-l)}
+
+/* Cards & buttons */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:background .15s,border-color .15s,transform .05s}
+.btn:hover{background:#f3f6f4}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-d)}
+.btn-mark{color:var(--mark);border-color:#d9c9fb;background:var(--mark-l)}
+.btn-mark.on{background:var(--mark);color:#fff;border-color:var(--mark)}
+.btn-danger{color:var(--bad);border-color:#f3c6c6;background:#fff}
+.btn-danger:hover{background:var(--bad-l)}
+.btn-lg{padding:14px 22px;font-size:16px;border-radius:14px}
+
+/* Welcome */
+.welcome{padding:28px 0 40px}
+.hero-title{font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.2;color:var(--accent-d);margin:4px 0 6px}
+.hero-sub{color:var(--mute);font-size:15px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{background:var(--accent-l);color:var(--accent-d);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.quote{background:var(--warn-l);border-left:4px solid #e0a43a;padding:12px 14px;border-radius:10px;font-size:15px;margin:14px 0}
+.field label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}
+.field input{width:100%;padding:13px 14px;border:1.5px solid #cfd6cf;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;outline:none}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+.err{color:var(--bad);font-size:13px;margin-top:6px;min-height:18px}
+.rules{margin:14px 0 0;padding-left:18px;color:var(--mute);font-size:13.5px}
+.rules li{margin:3px 0}
+
+/* Test top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar .wrap{padding-top:8px;padding-bottom:8px}
+.tb-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tb-name{font-weight:700;font-size:14px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-name small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;padding:4px 14px;border-radius:12px;background:var(--accent-l);color:var(--accent-d);letter-spacing:.5px}
+.timer.low{background:var(--warn-l);color:var(--warn)}
+.timer.crit{background:var(--bad-l);color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.progress{height:7px;background:#e8ece7;border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.progress>div{height:100%;background:linear-gradient(90deg,#14b8a6,#0f766e);width:0;transition:width .3s}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute)}
+.stats b{color:var(--ink)}
+.restart-link{background:none;border:none;color:var(--mute);font-size:12px;text-decoration:underline;padding:0;margin-left:auto}
+
+.banner{background:#eef6ff;border:1px solid #cfe3fb;color:#1e3a5f;border-radius:12px;padding:10px 14px;font-size:13px;margin:14px 0 12px}
+
+/* Question */
+.q-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.q-no{font-weight:800;color:var(--accent-d);font-size:14px}
+.topic-tag{background:#f0f2ee;color:#46515c;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:600}
+.q-stem{font-size:clamp(17px,2.6vw,20px);font-weight:600;line-height:1.6;margin:4px 0 16px}
+.ul{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--accent);font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;padding:12px 14px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font-size:16px;color:var(--ink);transition:border-color .15s,background .15s}
+.opt:hover{border-color:#9ccfc8;background:#f7fbfa}
+.opt .L{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:#eef1ed;color:#46515c}
+.opt.sel{border-color:var(--accent);background:var(--accent-l)}
+.opt.sel .L{background:var(--accent);color:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.controls .spacer{flex:1}
+.ctl-sub{display:block;font-weight:500;font-size:11px;opacity:.8}
+.btn.stack{flex-direction:column;gap:0;line-height:1.25;padding:8px 14px}
+
+/* Palette */
+.palette-card{margin:16px 0 28px}
+.palette-title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:700;font-size:14px;margin-bottom:10px}
+.palette{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.pal{position:relative;aspect-ratio:1/1;min-height:34px;border-radius:9px;border:1.5px solid #d5dad3;background:#f3f5f2;color:#46515c;font-weight:700;font-size:13px;padding:0}
+.pal.ans{background:var(--ok);border-color:var(--ok);color:#fff}
+.pal.mk{background:var(--mark-l);border-color:var(--mark);color:var(--mark)}
+.pal.ans.mk{background:var(--ok);color:#fff;border-color:var(--mark)}
+.pal.mk::after{content:'';position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--mark)}
+.pal.ans.mk::after{background:#fff}
+.pal.cur{outline:3px solid #f59e0b;outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1.5px solid #ccd2ca}
+.submit-row{display:flex;justify-content:center;margin-top:16px}
+
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,30,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 8px;font-size:18px}
+.modal .body{font-size:14.5px;color:#34404b;margin-bottom:16px}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+/* Result */
+.res{padding:20px 0 50px}
+.score-hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.score-big{font-size:54px;font-weight:800;color:var(--accent-d);line-height:1}
+.score-big small{font-size:22px;color:var(--mute);font-weight:600}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfb}
+.stat .v{font-size:22px;font-weight:800}
+.stat .k{font-size:12px;color:var(--mute)}
+.stat.ok .v{color:var(--ok)} .stat.bad .v{color:var(--bad)} .stat.skip .v{color:var(--warn)}
+h2.sec{font-size:18px;margin:26px 0 10px;color:var(--accent-d)}
+.tbl-wrap{overflow-x:auto}
+table.tp{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.tp th{background:#f0f4f1;text-align:left;padding:9px 10px;font-size:12.5px;color:#46515c;border-bottom:1px solid var(--line)}
+table.tp td{padding:9px 10px;border-bottom:1px solid #eef0ec;vertical-align:middle}
+.bar{height:8px;background:#e8ece7;border-radius:99px;overflow:hidden;min-width:80px}
+.bar>div{height:100%;border-radius:99px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.feedback p{margin:6px 0}
+.fb-box{border-left:4px solid var(--accent);background:var(--accent-l);padding:12px 14px;border-radius:10px;margin:10px 0}
+.fb-box.weak{border-color:#e0a43a;background:var(--warn-l)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.flt{border:1.5px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:#46515c}
+.flt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rv{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px;margin-bottom:14px;border-left-width:5px}
+.rv.c{border-left-color:var(--ok)} .rv.w{border-left-color:var(--bad)} .rv.u{border-left-color:#e0a43a}
+.rv-head{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:8px}
+.st{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.st.c{background:var(--ok-l);color:var(--ok)} .st.w{background:var(--bad-l);color:var(--bad)} .st.u{background:var(--warn-l);color:var(--warn)}
+.rv .q-stem{font-size:16.5px;margin-bottom:10px}
+.rv .ul{background:#fff1b8;text-decoration:none;padding:1px 5px;border-radius:5px;border-bottom:2px solid #e0a43a}
+.ro{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:14.5px}
+.ro .L{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#eef1ed;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ro.right{background:var(--ok-l);border-color:#9bd3ac}
+.ro.wrong{background:var(--bad-l);border-color:#efb3b3}
+.ro .tag{margin-left:auto;font-size:11.5px;font-weight:700;white-space:nowrap;padding-left:8px}
+.keypart{background:#fff8e0;border:1px dashed #e0a43a;border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+.expl{background:#f6f8f6;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+.expl .en{margin-bottom:6px}
+.badge{padding:2px 10px;border-radius:8px;font-size:11.5px;font-weight:700}
+.b-noun{background:#e0efff;color:#1d4ed8}
+.b-adj{background:#dcf5ec;color:#047857}
+.b-adv{background:#fff0d6;color:#b45309}
+.b-prin{background:#e5e7ff;color:#4338ca}
+.b-sub{background:#fde4ea;color:#be123c}
+.b-coord{background:#f0e6ff;color:#6d28d9}
+.b-phrase{background:#eceff1;color:#455a64}
+.b-sent{background:#d9f3f8;color:#0e7490}
+.b-trap{background:#ffe1d6;color:#c2410c}
+.empty{text-align:center;color:var(--mute);padding:26px}
+.auto-note{background:var(--warn-l);border:1px solid #f0d49a;color:#7a4a0b;padding:10px 14px;border-radius:10px;margin-bottom:12px;font-size:14px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:10px 0 26px}
+
+@media (max-width:560px){
+  .palette{grid-template-columns:repeat(10,1fr);gap:4px}
+  .pal{font-size:11px;min-height:28px;border-radius:7px}
+  .card{padding:16px}
+  .timer{font-size:19px;padding:3px 10px}
+  .controls .btn{flex:1 1 calc(50% - 8px)}
+  .controls .spacer{display:none}
+}
+@media print{.site-head,.topbar,.filters,.btn{display:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">JNVST 2027 • Class 9 English Grammar<small class="hi">उपवाक्य विश्लेषण (Clause Analysis) • Mock Test</small></div>
+    <button id="sfxBtn" class="btn-sfx" type="button" aria-label="Toggle sound effects">🔊 SFX On</button>
+  </div>
+</header>
+
+<!-- WELCOME -->
+<main id="welcome" class="screen">
+  <div class="wrap welcome">
+    <div class="card">
+      <div class="hi" style="color:var(--accent);font-weight:700;font-size:14px">स्वागत है / Welcome</div>
+      <h1 class="hero-title">Clause Analysis Mock Test<br><span class="hi" style="font-size:.7em;font-weight:700">उपवाक्य विश्लेषण – 50 प्रश्न</span></h1>
+      <p class="hero-sub hi">JNVST कक्षा 9 (फ़रवरी 2027) की तैयारी करने वाले हर विद्यार्थी के लिए।</p>
+      <div class="quote hi">
+        <b>शाबाश, भविष्य के नवोदयन! 🌟</b> हर सही उत्तर आपको सपने के क़रीब ले जाता है। शांत मन से पढ़िए, सोचिए और उत्तर दीजिए।<br>
+        <span style="color:#6b4a12">Stay calm, read carefully, and trust your preparation — every question is a step towards your Navodaya seat.</span>
+      </div>
+      <div class="chips">
+        <span class="chip">50 MCQs</span>
+        <span class="chip">⏱ 25 Minutes / 25 मिनट</span>
+        <span class="chip">Moderate → Hard</span>
+        <span class="chip">+1 each • No negative marking</span>
+      </div>
+      <div class="field">
+        <label for="nameInput">अपना नाम लिखें / Enter Your Name</label>
+        <input id="nameInput" type="text" maxlength="40" autocomplete="name" placeholder="e.g. Aarav Kumar">
+        <div id="nameErr" class="err hi" role="alert"></div>
+      </div>
+      <button id="startBtn" class="btn btn-primary btn-lg" type="button" style="width:100%">Start Mock Test (टेस्ट शुरू करें) ▶</button>
+      <ul class="rules hi">
+        <li>हर प्रश्न में 4 विकल्प (A–D) हैं। Each question has 4 options (A–D).</li>
+        <li>प्रश्नों के बीच कूदने के लिए नीचे दिए Question Palette का उपयोग करें। Use the palette to jump between questions.</li>
+        <li>गलती से पेज रिफ्रेश हो जाए तो टेस्ट वहीं से जारी रहेगा। Your progress is auto-saved on this device.</li>
+        <li>समय समाप्त होने पर टेस्ट अपने-आप जमा हो जाएगा। The test auto-submits when time ends.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<!-- TEST -->
+<main id="test" class="screen">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="tb-row">
+        <div class="tb-name"><span id="tbName"></span><small class="hi">विद्यार्थी / Student</small></div>
+        <div id="timer" class="timer" aria-live="off">25:00</div>
+      </div>
+      <div class="progress"><div id="progBar"></div></div>
+      <div class="stats hi">
+        <span>✅ Attempted / किया: <b id="stAtt">0</b></span>
+        <span>⬜ Unattempted / शेष: <b id="stUn">50</b></span>
+        <span>🚩 Review / पुनर्विचार: <b id="stMk">0</b></span>
+        <button id="restartBtn" class="restart-link" type="button">Restart / दोबारा शुरू</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="banner hi">📝 <b>याद रखें:</b> सबमिट करने के बाद सभी स्पष्टीकरण (explanations) ध्यान से पढ़ें और कठिन नियमों व अपनी गलतियों को अपनी कॉपी में लिखें।
+      <br><span style="opacity:.85">After submitting, carefully review every explanation and note tricky rules and mistakes in your notebook.</span></div>
+
+    <div class="card" id="qCard">
+      <div class="q-meta">
+        <span class="q-no" id="qNo"></span>
+        <span class="topic-tag hi" id="qTopic"></span>
+        <span class="badge b-sub hi" id="qMarkedFlag" style="display:none;background:var(--mark-l);color:var(--mark)">🚩 पुनर्विचार / Marked</span>
+      </div>
+      <div class="q-stem" id="qStem"></div>
+      <div class="opts" id="opts"></div>
+      <div class="controls">
+        <button id="prevBtn" class="btn stack hi" type="button">◀ Previous<span class="ctl-sub">पिछला</span></button>
+        <button id="markBtn" class="btn btn-mark stack hi" type="button">🚩 Mark for Review<span class="ctl-sub">पुनर्विचार</span></button>
+        <button id="clearBtn" class="btn stack hi" type="button">✖ Clear Response<span class="ctl-sub">उत्तर हटाएँ</span></button>
+        <span class="spacer"></span>
+        <button id="nextBtn" class="btn btn-primary stack hi" type="button">Next ▶<span class="ctl-sub">अगला</span></button>
+      </div>
+    </div>
+
+    <div class="card palette-card">
+      <div class="palette-title hi"><span>Question Palette / प्रश्न सूची (1–50)</span></div>
+      <div class="palette" id="palette"></div>
+      <div class="legend hi">
+        <span><i style="background:var(--ok);border-color:var(--ok)"></i>Answered / उत्तर दिया</span>
+        <span><i style="background:#f3f5f2"></i>Not answered / शेष</span>
+        <span><i style="background:var(--mark-l);border-color:var(--mark)"></i>Marked / पुनर्विचार</span>
+        <span><i style="background:#fff;border-color:#f59e0b"></i>Current / वर्तमान</span>
+      </div>
+      <div class="submit-row">
+        <button id="submitBtn" class="btn btn-primary btn-lg hi" type="button">Submit Test (टेस्ट जमा करें) ✔</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- RESULT -->
+<main id="result" class="screen">
+  <div class="wrap res" id="resBody"></div>
+</main>
+
+<footer class="hi">JNVST 2027 Clause Analysis Mock • Made for practice / अभ्यास के लिए</footer>
+
+<div id="modalBg" class="modal-bg" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <div class="body hi" id="mBody"></div>
+    <div class="acts">
+      <button id="mCancel" class="btn hi" type="button"></button>
+      <button id="mOk" class="btn btn-primary hi" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= CONFIG ================= */
+var KEY = 'jnvst_2027_clause_analysis_50_v1';
+var NAME_KEY = KEY + '_name';
+var SFX_KEY = KEY + '_sfx';
+var RES_KEY = KEY + '_result';
+var TOTAL = 50;
+var TOTAL_SEC = 25 * 60;
+
+var TOPICS = [
+  {en:'Clause vs Phrase vs Sentence', hi:'उपवाक्य, पदबंध और वाक्य पहचान', n:6},
+  {en:'Principal vs Subordinate Clause', hi:'मुख्य बनाम आश्रित उपवाक्य', n:7},
+  {en:'Coordinate Clauses & FANBOYS', hi:'समानाधिकरण उपवाक्य व FANBOYS', n:5},
+  {en:'Noun Clauses', hi:'संज्ञा उपवाक्य', n:8},
+  {en:'Adjective / Relative Clauses', hi:'विशेषण उपवाक्य', n:8},
+  {en:'Adverb Clauses', hi:'क्रिया-विशेषण उपवाक्य', n:8},
+  {en:'Simple, Compound & Complex', hi:'सरल, संयुक्त व मिश्र वाक्य', n:4},
+  {en:'JNVST Exam Traps', hi:'परीक्षा के जाल (that/when/who/if)', n:4}
+];
+
+var TIPS = [
+  {en:'Revise the finite-verb test: a clause has its own subject + finite verb; a phrase does not (participles and infinitives are non-finite).',
+   hi:'Finite verb test दोहराएँ: उपवाक्य में अपना कर्ता + finite verb होता है; phrase में नहीं (participle व infinitive non-finite हैं)।'},
+  {en:'Ask: can it stand alone and give complete sense? Yes = principal clause; No = subordinate clause.',
+   hi:'पूछिए: क्या यह अकेले पूरा अर्थ देता है? हाँ = मुख्य उपवाक्य; नहीं = आश्रित उपवाक्य।'},
+  {en:'Memorise FANBOYS (For, And, Nor, But, Or, Yet, So) and remember that “nor” is followed by an inverted auxiliary.',
+   hi:'FANBOYS (For, And, Nor, But, Or, Yet, So) याद करें और ध्यान रखें कि “nor” के बाद सहायक क्रिया पहले आती है।'},
+  {en:'Use the “What?” test: put what/whom after the verb or preposition; the answer is the noun clause. Note its job: subject, object, complement, or object of a preposition.',
+   hi:'“What?” test लगाएँ: क्रिया/पूर्वसर्ग के बाद क्या/किसे पूछें; उत्तर संज्ञा उपवाक्य है। उसका काम पहचानें: कर्ता, कर्म, पूरक या पूर्वसर्ग का कर्म।'},
+  {en:'An adjective clause follows a noun (antecedent) and tells “which one?”. Choose who (person), whom (object), whose (possession), which (thing), that (both).',
+   hi:'विशेषण उपवाक्य संज्ञा (antecedent) के बाद आकर “कौन-सा?” बताता है। who (व्यक्ति), whom (कर्म), whose (स्वामित्व), which (वस्तु), that (दोनों)।'},
+  {en:'Decode the conjunction: when/as soon as (time), where (place), because/since (reason), so that (purpose), if/unless (condition), though (contrast), than/as (comparison), so…that (result).',
+   hi:'Conjunction का अर्थ पहचानें: when (समय), where (स्थान), because (कारण), so that (उद्देश्य), if/unless (शर्त), though (विरोध), than (तुलना), so…that (परिणाम)।'},
+  {en:'Count the subjects and finite verbs: one subject-verb set = simple (even with two verbs for one subject); two independent clauses = compound; principal + subordinate = complex.',
+   hi:'कर्ता और finite verb गिनें: एक सेट = सरल (एक कर्ता के दो verbs हों तब भी); दो स्वतंत्र उपवाक्य = संयुक्त; मुख्य + आश्रित = मिश्र।'},
+  {en:'Never judge by the word alone. Check the clause’s job: a noun clause answers “what?”, an adjective clause follows a noun, an adverb clause tells when/where/why/how.',
+   hi:'सिर्फ़ शब्द देखकर निर्णय न लें। उपवाक्य का काम देखें: संज्ञा उपवाक्य “क्या?” का उत्तर देता है, विशेषण उपवाक्य संज्ञा के बाद आता है, क्रिया-विशेषण उपवाक्य कब/कहाँ/क्यों बताता है।'}
+];
+
+var BADGES = {
+  noun:['Noun Clause','संज्ञा उपवाक्य'], adj:['Adjective Clause','विशेषण उपवाक्य'],
+  adv:['Adverb Clause','क्रिया-विशेषण उपवाक्य'], prin:['Principal Clause','मुख्य उपवाक्य'],
+  sub:['Subordinate Clause','आश्रित उपवाक्य'], coord:['Coordinate Clause','समानाधिकरण उपवाक्य'],
+  phrase:['Phrase / Clause','पदबंध / उपवाक्य'], sent:['Sentence Type','वाक्य-भेद'], trap:['Exam Trap','परीक्षा का जाल']
+};
+
+/* ================= QUESTION BANK =================
+   [[ ]] marks the targeted part (underlined in test, highlighted in review).
+   t = topic index, c = badge key, a = correct option index (0-3) */
+var Q = [
+/* ---- Topic 1: Clause vs Phrase vs Sentence (6) ---- */
+{t:0,c:'phrase',q:'Which of the following groups of words is a clause?',
+ o:['In the middle of the night','Running down the road','Because the rain had stopped','After the long meeting'],a:2,
+ hl:'Because the rain had stopped',
+ e:'A clause needs its own subject + finite verb. “Because the rain had stopped” has the subject “the rain” and the finite verb “had stopped” (a subordinate clause). The other options are phrases with no finite verb.',
+ h:'उपवाक्य में अपना कर्ता और finite verb होना ज़रूरी है। “the rain” कर्ता और “had stopped” finite verb है। बाकी विकल्प पदबंध (phrase) हैं।'},
+{t:0,c:'phrase',q:'Which group of words is a phrase, NOT a clause?',
+ o:['When the bell rang','Waiting for the school bus','Although he was tired','If you work hard'],a:1,
+ hl:'Waiting for the school bus',
+ e:'“Waiting for the school bus” has only a participle (non-finite verb) and no subject of its own, so it is a phrase. The other three each have a subject + finite verb (bell rang, he was, you work).',
+ h:'“Waiting” non-finite (participle) है और इसका अपना कर्ता नहीं है, इसलिए यह phrase है। बाकी तीनों में कर्ता + finite verb है (bell rang, he was, you work)।'},
+{t:0,c:'phrase',q:'[[Having finished his homework]], Ravi went out to play. The underlined part is:',
+ o:['an adverb clause of time','a noun clause','a principal clause','a participial phrase'],a:3,
+ e:'“Having finished” is a non-finite participle. The group has no subject and finite verb of its own, so it is a participial phrase, not a clause.',
+ h:'“Having finished” non-finite participle है। इसका अपना कर्ता और finite verb नहीं है, इसलिए यह participial phrase है, उपवाक्य नहीं।'},
+{t:0,c:'sub',q:'Which of these is a clause but NOT a complete sentence?',
+ o:['Whose bag was stolen','The girl with the red ribbon','Hoping to win a prize','Near the old temple'],a:0,
+ hl:'Whose bag was stolen',
+ e:'“Whose bag was stolen” has a subject (bag) and a finite verb (was stolen), so it is a clause. But it starts with “whose” and leaves the sense incomplete, so it cannot be a sentence. The others are phrases.',
+ h:'“Whose bag was stolen” में कर्ता (bag) और finite verb (was stolen) है, इसलिए यह उपवाक्य है; पर अर्थ अधूरा है, इसलिए पूरा वाक्य नहीं। बाकी phrase हैं।'},
+{t:0,c:'phrase',q:'How many clauses are there in this sentence? “The boy who won the race was tired because he had run very fast.”',
+ o:['One','Two','Three','Four'],a:2,
+ hl:'who won the race • because he had run very fast',
+ e:'Three finite verbs = three clauses: (1) The boy … was tired (principal), (2) who won the race (adjective clause), (3) because he had run very fast (adverb clause of reason).',
+ h:'तीन finite verbs = तीन उपवाक्य: (1) The boy … was tired (मुख्य), (2) who won the race (विशेषण उपवाक्य), (3) because he had run very fast (कारणवाचक क्रिया-विशेषण उपवाक्य)।'},
+{t:0,c:'phrase',q:'Which sentence contains a clause (not merely a phrase) after the word “before”?',
+ o:['She left before dawn.','She left before the sun rose.','She left before the end of the show.','She left before sunrise.'],a:1,
+ hl:'before the sun rose',
+ e:'“Before the sun rose” has the subject “the sun” and the finite verb “rose”, so it is an adverb clause. “Before dawn”, “before sunrise” and “before the end of the show” are prepositional phrases.',
+ h:'“Before the sun rose” में कर्ता “the sun” और finite verb “rose” है, इसलिए यह उपवाक्य है। बाकी विकल्प (before dawn/sunrise/the end of the show) prepositional phrase हैं।'},
+
+/* ---- Topic 2: Principal vs Subordinate (7) ---- */
+{t:1,c:'prin',q:'In “Although it was raining, we went for a walk”, the principal clause is:',
+ o:['Although it was raining','it was raining','we went for a walk','Although it was raining, we went'],a:2,
+ hl:'we went for a walk',
+ e:'The principal clause gives complete sense by itself: “we went for a walk”. “Although it was raining” is the subordinate clause of contrast.',
+ h:'मुख्य उपवाक्य अकेले पूरा अर्थ देता है: “we went for a walk”। “Although it was raining” विरोध बताने वाला आश्रित उपवाक्य है।'},
+{t:1,c:'sub',q:'In “I know that he is honest”, the subordinate clause is:',
+ o:['I know that','I know','is honest','that he is honest'],a:3,
+ hl:'that he is honest',
+ e:'“that he is honest” answers “I know what?” and depends on “I know”, so it is the subordinate (noun) clause.',
+ h:'“that he is honest” प्रश्न “मैं क्या जानता हूँ?” का उत्तर है और “I know” पर निर्भर है, इसलिए यही आश्रित (संज्ञा) उपवाक्य है।'},
+{t:1,c:'sub',q:'Which statement about a subordinate clause is TRUE?',
+ o:['It can always stand alone as a complete sentence.','It depends on a principal clause to complete its meaning.','It never contains a verb.','It always comes at the end of the sentence.'],a:1,
+ e:'A subordinate clause has a subject and a verb but does not give complete sense alone; it depends on a principal clause. It can appear at the beginning, middle or end.',
+ h:'आश्रित उपवाक्य में कर्ता और क्रिया होती है, पर अकेले पूरा अर्थ नहीं देता; वह मुख्य उपवाक्य पर निर्भर रहता है। यह वाक्य के आरंभ, बीच या अंत में आ सकता है।'},
+{t:1,c:'prin',q:'In which sentence is the underlined part the principal clause?',
+ o:['[[The match was cancelled]] because it rained heavily.','I will wait [[until you come]].','The book [[that you gave me]] is interesting.','She said [[that she was ill]].'],a:0,
+ e:'“The match was cancelled” gives complete sense alone, so it is the principal clause. The other underlined clauses begin with until / that / that and depend on another clause.',
+ h:'“The match was cancelled” अकेले पूरा अर्थ देता है, इसलिए मुख्य उपवाक्य है। अन्य रेखांकित उपवाक्य until/that से शुरू होकर आश्रित हैं।'},
+{t:1,c:'prin',q:'“When the teacher entered, the students stood up and the monitor greeted her.” How many principal and subordinate clauses are there?',
+ o:['1 principal, 2 subordinate','3 principal, 0 subordinate','2 principal, 1 subordinate','2 principal, 2 subordinate'],a:2,
+ hl:'the students stood up • the monitor greeted her | When the teacher entered',
+ e:'Principal: “the students stood up” and “the monitor greeted her” (joined by “and”). Subordinate: “When the teacher entered”. So: 2 principal, 1 subordinate.',
+ h:'मुख्य: “the students stood up” और “the monitor greeted her” (and से जुड़े)। आश्रित: “When the teacher entered”। अतः 2 मुख्य, 1 आश्रित।'},
+{t:1,c:'prin',q:'In “He is so weak that he cannot walk”, the principal clause is:',
+ o:['He is so weak','that he cannot walk','so weak that','he cannot walk'],a:0,
+ hl:'He is so weak',
+ e:'“He is so weak” is the principal clause. “that he cannot walk” is the subordinate clause of result that completes “so”.',
+ h:'“He is so weak” मुख्य उपवाक्य है। “that he cannot walk” परिणाम बताने वाला आश्रित उपवाक्य है जो “so” को पूरा करता है।'},
+{t:1,c:'sub',q:'Which of the following CANNOT stand alone as a sentence?',
+ o:['Birds fly in the sky.','Unless you hurry up.','The sun rises in the east.','Close the door.'],a:1,
+ hl:'Unless you hurry up',
+ e:'“Unless you hurry up” is a subordinate clause of condition and leaves the sense incomplete. “Close the door” is a complete imperative sentence (the subject “you” is understood).',
+ h:'“Unless you hurry up” शर्त वाला आश्रित उपवाक्य है और अर्थ अधूरा छोड़ता है। “Close the door” आज्ञासूचक पूरा वाक्य है (कर्ता “you” छिपा है)।'},
+
+/* ---- Topic 3: Coordinate clauses & FANBOYS (5) ---- */
+{t:2,c:'coord',q:'Which list contains ONLY coordinating conjunctions (FANBOYS)?',
+ o:['because, and, but, or','if, so, yet, or','when, and, so, yet','for, and, nor, but'],a:3,
+ e:'FANBOYS = For, And, Nor, But, Or, Yet, So. “because”, “if” and “when” are subordinating conjunctions, so the other lists are mixed.',
+ h:'FANBOYS = For, And, Nor, But, Or, Yet, So। because, if, when आश्रित (subordinating) conjunctions हैं, इसलिए बाकी सूचियाँ मिश्रित हैं।'},
+{t:2,c:'coord',q:'“She was tired, [[yet]] she continued to work.” The conjunction “yet” expresses:',
+ o:['result','contrast','addition','choice'],a:1,
+ hl:'yet',
+ e:'“Yet” joins two independent clauses and shows contrast (tired – still worked).',
+ h:'“Yet” दो स्वतंत्र उपवाक्यों को जोड़कर विरोध (contrast) दिखाता है (थकी थी – फिर भी काम करती रही)।'},
+{t:2,c:'sent',q:'Which of the following is a compound sentence?',
+ o:['He was poor but he was honest.','Although he was poor, he was honest.','He was a poor but honest man.','He said that he was poor.'],a:0,
+ hl:'He was poor but he was honest',
+ e:'“He was poor” and “he was honest” are two independent clauses joined by “but”, so the sentence is compound. B and D are complex; C is simple (only one clause).',
+ h:'दो स्वतंत्र उपवाक्य “but” से जुड़े हैं – यह संयुक्त वाक्य है। B और D मिश्र वाक्य हैं; C सरल वाक्य है (केवल एक उपवाक्य)।'},
+{t:2,c:'coord',q:'He did not study, ____ did he attend the classes.',
+ o:['but','so','and','nor'],a:3,
+ hl:'nor did he attend the classes',
+ e:'“Nor” means “and not” and is followed by an inverted auxiliary (did he). After a negative first clause, “…, nor did he …” is correct.',
+ h:'“Nor” = “और नहीं”; इसके बाद सहायक क्रिया कर्ता से पहले आती है (did he)। पहला उपवाक्य निषेधात्मक है, इसलिए “nor” सही है।'},
+{t:2,c:'coord',q:'Which of these conjunctions joins a subordinate clause to a principal clause (it is NOT a coordinating conjunction)?',
+ o:['but','so','although','yet'],a:2,
+ hl:'although',
+ e:'“Although” is a subordinating conjunction (concession). “But”, “so” and “yet” are FANBOYS coordinating conjunctions.',
+ h:'“Although” आश्रित उपवाक्य जोड़ता है (विरोध/छूट)। “but”, “so”, “yet” FANBOYS के समानाधिकरण संयोजक हैं।'},
+
+/* ---- Topic 4: Noun clauses (8) ---- */
+{t:3,c:'noun',q:'[[What he said]] surprised everyone. The underlined noun clause is used as:',
+ o:['object of the verb','complement','subject of the verb “surprised”','object of a preposition'],a:2,
+ e:'“What surprised everyone?” – “What he said.” So the noun clause is the subject of “surprised”.',
+ h:'“किसने सबको चौंकाया?” – “What he said.” इसलिए यह संज्ञा उपवाक्य “surprised” का कर्ता (subject) है।'},
+{t:3,c:'noun',q:'I do not know [[where she lives]]. The underlined noun clause is:',
+ o:['subject','object of the verb “know”','complement','an adverb of place'],a:1,
+ e:'“I do not know WHAT?” – “where she lives.” It is the object of the verb “know”.',
+ h:'“मैं क्या नहीं जानता?” – “where she lives.” यह क्रिया “know” का कर्म (object) है।'},
+{t:3,c:'noun',q:'The truth is [[that he was absent]]. The underlined noun clause is:',
+ o:['subject','object','object of a preposition','complement of the verb “is”'],a:3,
+ e:'The clause follows the linking verb “is” and completes the subject “The truth”. So it is a subject complement.',
+ h:'यह linking verb “is” के बाद आकर कर्ता “The truth” को पूरा करता है, इसलिए यह पूरक (complement) है।'},
+{t:3,c:'noun',q:'The success of the plan depends on [[how hard you work]]. The underlined clause is:',
+ o:['object of the preposition “on”','subject of “depends”','complement of “plan”','object of “work”'],a:0,
+ e:'The clause comes right after the preposition “on” and answers “depends on WHAT?”. So it is the object of the preposition.',
+ h:'यह पूर्वसर्ग “on” के ठीक बाद आया है और “depends on क्या?” का उत्तर है, इसलिए यह preposition का कर्म है।'},
+{t:3,c:'noun',q:'Which sentence contains a noun clause?',
+ o:['The man who called you is my uncle.','He ran fast so that he could catch the train.','I believe that honesty is the best policy.','This is the house where I was born.'],a:2,
+ hl:'that honesty is the best policy',
+ e:'“I believe WHAT?” – “that honesty is the best policy” (noun clause, object). A and D have adjective clauses; B has an adverb clause of purpose.',
+ h:'“मैं क्या मानता हूँ?” – “that honesty is the best policy” (संज्ञा उपवाक्य, कर्म)। A और D में विशेषण उपवाक्य हैं; B में उद्देश्यवाचक क्रिया-विशेषण उपवाक्य है।'},
+{t:3,c:'noun',q:'Which of the following does NOT contain a noun clause?',
+ o:['I wonder how he did it.','Whatever you decide is fine with me.','She asked when the train would leave.','The place where we met was beautiful.'],a:3,
+ hl:'where we met',
+ e:'“where we met” follows the noun “place” and describes it – an adjective clause. In the others the clause answers “what?” (how he did it / Whatever you decide / when the train would leave).',
+ h:'“where we met” संज्ञा “place” के बाद आकर उसका वर्णन करता है – यह विशेषण उपवाक्य है। बाकी में उपवाक्य “क्या?” का उत्तर देता है, इसलिए वे संज्ञा उपवाक्य हैं।'},
+{t:3,c:'noun',q:'I could not understand ____ he refused such a good offer.',
+ o:['whose','why','whom','which'],a:1,
+ hl:'why he refused such a good offer',
+ e:'“I could not understand WHAT?” – the reason. “Why” introduces the noun clause “why he refused such a good offer”. Whose/whom/which do not fit the meaning.',
+ h:'“मैं क्या नहीं समझ सका?” – कारण। “Why” संज्ञा उपवाक्य “why he refused such a good offer” शुरू करता है। whose/whom/which अर्थ में फिट नहीं बैठते।'},
+{t:3,c:'noun',q:'“The teacher told the students that the exam was postponed.” Which clause answers the question “The teacher told the students WHAT?”',
+ o:['that the exam was postponed','The teacher told the students','the students that the exam','told the students that'],a:0,
+ hl:'that the exam was postponed',
+ e:'The “What?” test gives the noun clause: “that the exam was postponed” (object of “told”). The other options are not clauses.',
+ h:'“What?” test से संज्ञा उपवाक्य मिलता है: “that the exam was postponed” (“told” का कर्म)। बाकी विकल्प उपवाक्य नहीं हैं।'},
+
+/* ---- Topic 5: Adjective clauses (8) ---- */
+{t:4,c:'adj',q:'The man ____ I met yesterday is a doctor.',
+ o:['which','whose','what','whom'],a:3,
+ hl:'whom I met yesterday',
+ e:'“I met whom” – the relative pronoun is the object of “met” and refers to a person, so “whom” is correct. “Which” is for things; “whose” shows possession.',
+ h:'“I met whom” – यह सर्वनाम “met” का कर्म है और व्यक्ति के लिए है, इसलिए “whom” सही है। “which” वस्तु के लिए और “whose” स्वामित्व के लिए आता है।'},
+{t:4,c:'adj',q:'The student ____ notebook was lost reported it to the teacher.',
+ o:['whose','who','whom','which'],a:0,
+ hl:'whose notebook was lost',
+ e:'“Whose” shows possession (the student’s notebook). It is followed by a noun.',
+ h:'“Whose” स्वामित्व दिखाता है (विद्यार्थी की नोटबुक) और इसके बाद संज्ञा आती है।'},
+{t:4,c:'adj',q:'This is the school [[where my father studied]]. The underlined adjective clause modifies the noun:',
+ o:['father','school','studied','is'],a:1,
+ e:'The clause “where my father studied” describes “school” (which school?), so “school” is the antecedent.',
+ h:'“where my father studied” संज्ञा “school” का वर्णन करता है (कौन-सा विद्यालय?), इसलिए “school” antecedent है।'},
+{t:4,c:'adj',q:'I remember the day [[when we first met]]. The underlined clause is:',
+ o:['a noun clause, object of “remember”','an adverb clause of time','an adjective clause modifying “day”','a principal clause'],a:2,
+ e:'“when we first met” follows the noun “day” and tells which day, so it is an adjective clause (when = relative adverb). Compare: “We left when it rained” – adverb clause.',
+ h:'“when we first met” संज्ञा “day” के बाद आकर बताता है कौन-सा दिन, इसलिए यह विशेषण उपवाक्य है। तुलना: “We left when it rained” – क्रिया-विशेषण उपवाक्य।'},
+{t:4,c:'adj',q:'Which sentence contains an adjective clause?',
+ o:['The man who broke the window was caught.','I know who broke the window.','Tell me who broke the window.','Who broke the window is still a mystery.'],a:0,
+ hl:'who broke the window',
+ e:'In A, “who broke the window” follows “man” and tells which man – an adjective clause. In B, C and D the clause answers “what?” – noun clause.',
+ h:'A में “who broke the window” “man” के बाद आकर बताता है कौन-सा आदमी – विशेषण उपवाक्य। B, C, D में उपवाक्य “क्या?” का उत्तर है – संज्ञा उपवाक्य।'},
+{t:4,c:'adj',q:'My brother, [[who lives in Pune]], is an engineer. The underlined clause is:',
+ o:['a defining adjective clause','a noun clause','an adverb clause of place','a non-defining adjective clause set off by commas'],a:3,
+ e:'It adds extra, non-essential information about “my brother” and is separated by commas, so it is a non-defining (non-restrictive) adjective clause.',
+ h:'यह “my brother” के बारे में अतिरिक्त (ग़ैर-ज़रूरी) जानकारी देता है और commas से अलग है, इसलिए यह non-defining विशेषण उपवाक्य है।'},
+{t:4,c:'adj',q:'She lost the watch, ____ was a gift from her father.',
+ o:['who','which','whom','whose'],a:1,
+ hl:'which was a gift from her father',
+ e:'The antecedent “the watch” is a thing and the clause is non-defining (after a comma), so “which” is used (“that” cannot follow a comma).',
+ h:'Antecedent “the watch” वस्तु है और उपवाक्य comma के बाद (non-defining) है, इसलिए “which” आता है (comma के बाद “that” नहीं आता)।'},
+{t:4,c:'adj',q:'In which sentence is “that” used as a relative pronoun?',
+ o:['He said that he was tired.','I am so tired that I cannot walk.','It is the best film that I have ever seen.','The fact that he lied hurt us.'],a:2,
+ hl:'that I have ever seen',
+ e:'In C, “that” = “which”, refers to “film” and is the object of “seen” – relative pronoun. In A it only introduces a noun clause, in B a result clause, and in D a noun clause in apposition to “fact”.',
+ h:'C में “that” = “which” है, “film” को बताता है और “seen” का कर्म है – यह relative pronoun है। A में संज्ञा उपवाक्य, B में परिणाम उपवाक्य और D में “fact” का समानाधिकरण संज्ञा उपवाक्य है।'},
+
+/* ---- Topic 6: Adverb clauses (8) ---- */
+{t:5,c:'adv',q:'[[As soon as the bell rang]], the children rushed out. The underlined adverb clause shows:',
+ o:['reason','condition','place','time'],a:3,
+ e:'“As soon as” tells WHEN the children rushed out – adverb clause of time.',
+ h:'“As soon as” बताता है कि बच्चे कब बाहर दौड़े – समयवाचक क्रिया-विशेषण उपवाक्य।'},
+{t:5,c:'adv',q:'You may sit [[wherever you like]]. The underlined adverb clause shows:',
+ o:['place','time','purpose','comparison'],a:0,
+ e:'“Wherever you like” tells WHERE you may sit – adverb clause of place.',
+ h:'“Wherever you like” बताता है कि आप कहाँ बैठ सकते हैं – स्थानवाचक क्रिया-विशेषण उपवाक्य।'},
+{t:5,c:'adv',q:'He could not attend school [[since he was suffering from fever]]. The underlined clause shows:',
+ o:['time','reason','condition','purpose'],a:1,
+ e:'Here “since” means “because” and the clause explains WHY he could not attend – adverb clause of reason. (“Since” can also show time, e.g. “since 2020”; always check the context.)',
+ h:'यहाँ “since” का अर्थ “because” है और उपवाक्य कारण बताता है – कारणवाचक उपवाक्य। (“Since 2020” में since समय बताता है; संदर्भ देखें।)'},
+{t:5,c:'adv',q:'She woke up early [[so that she could revise the lesson]]. The underlined clause shows:',
+ o:['purpose','result','reason','condition'],a:0,
+ e:'“So that … could” shows the AIM of waking up early – adverb clause of purpose. A result clause shows what happened afterwards (“so … that”).',
+ h:'“So that … could” जल्दी उठने का उद्देश्य बताता है – उद्देश्यवाचक उपवाक्य। परिणाम वाला उपवाक्य बाद में हुई घटना बताता है (“so … that”)।'},
+{t:5,c:'adv',q:'[[Unless you work hard]], you will not pass. The underlined clause shows:',
+ o:['contrast','reason','condition','time'],a:2,
+ e:'“Unless” means “if not”, so the clause states a condition – adverb clause of condition.',
+ h:'“Unless” = “if not”, इसलिए यह शर्त बताने वाला क्रिया-विशेषण उपवाक्य है।'},
+{t:5,c:'adv',q:'[[Though he is rich]], he is not happy. The underlined clause shows:',
+ o:['reason','condition','place','contrast'],a:3,
+ e:'“Though” introduces an idea that goes against the main clause (rich but unhappy) – adverb clause of contrast (concession).',
+ h:'“Though” मुख्य उपवाक्य के विपरीत बात बताता है (अमीर पर दुखी) – विरोध (concession) का क्रिया-विशेषण उपवाक्य।'},
+{t:5,c:'adv',q:'Rita is taller [[than her sister is]]. The underlined clause shows:',
+ o:['result','contrast','comparison','reason'],a:2,
+ e:'“Than” compares two persons (Rita and her sister) – adverb clause of comparison.',
+ h:'“Than” दो व्यक्तियों की तुलना करता है (रीता और उसकी बहन) – तुलनावाचक क्रिया-विशेषण उपवाक्य।'},
+{t:5,c:'adv',q:'It was so cold [[that we stayed indoors]]. The underlined clause shows:',
+ o:['purpose','result','reason','comparison'],a:1,
+ e:'“so … that” shows the RESULT or consequence of the cold – adverb clause of result. (Purpose uses “so that … can/could/may”.)',
+ h:'“so … that” ठंड का परिणाम बताता है – परिणामवाचक उपवाक्य। (उद्देश्य के लिए “so that … can/could/may” आता है।)'},
+
+/* ---- Topic 7: Simple, compound, complex (4) ---- */
+{t:6,c:'sent',q:'“Because the road was blocked, we took another route.” This sentence is:',
+ o:['simple','complex','compound','compound-complex'],a:1,
+ hl:'Because the road was blocked',
+ e:'One principal clause (we took another route) + one subordinate clause (Because the road was blocked) = complex sentence.',
+ h:'एक मुख्य उपवाक्य (we took another route) + एक आश्रित उपवाक्य (Because the road was blocked) = मिश्र वाक्य (complex)।'},
+{t:6,c:'sent',q:'Convert into a complex sentence: “Being ill, he could not attend the class.”',
+ o:['Because he was ill, he could not attend the class.','He was ill and he could not attend the class.','He was ill, so he could not attend the class.','In spite of being ill, he could not attend the class.'],a:0,
+ hl:'Because he was ill, he could not attend the class.',
+ e:'A complex sentence needs a principal + a subordinate clause. “Being ill” (a phrase) becomes the adverb clause “Because he was ill”. B and C are compound; D keeps a phrase and changes the meaning.',
+ h:'मिश्र वाक्य में मुख्य + आश्रित उपवाक्य चाहिए। “Being ill” (phrase) को “Because he was ill” (आश्रित उपवाक्य) बनाया गया है। B और C संयुक्त वाक्य हैं; D का अर्थ बदल जाता है।'},
+{t:6,c:'sent',q:'Change into a simple sentence: “He is rich, but he is not happy.”',
+ o:['Although he is rich, he is not happy.','Being rich, he is not happy.','He is rich and he is not happy.','In spite of being rich, he is not happy.'],a:3,
+ hl:'In spite of being rich, he is not happy.',
+ e:'A simple sentence has only one finite verb (is not). “In spite of being rich” is a phrase and keeps the contrast. A is complex, C is compound, and B loses the contrast meaning.',
+ h:'सरल वाक्य में केवल एक finite verb होती है। “In spite of being rich” phrase है और विरोध का अर्थ बनाए रखता है। A मिश्र है, C संयुक्त है, और B में विरोध का अर्थ खो जाता है।'},
+{t:6,c:'sent',q:'Which of the following is a simple sentence?',
+ o:['She sat down and began to read.','She sat down, and he began to read.','When she sat down, she began to read.','She said that she would read.'],a:0,
+ hl:'She sat down and began to read.',
+ e:'There is only one subject (“She”) with two verbs (compound predicate) – so it is a simple sentence. B has two subjects (compound), C and D have subordinate clauses (complex).',
+ h:'यहाँ एक ही कर्ता (“She”) के दो verbs हैं (compound predicate) – इसलिए यह सरल वाक्य है। B में दो कर्ता हैं (संयुक्त), C और D में आश्रित उपवाक्य हैं (मिश्र)।'},
+
+/* ---- Topic 8: JNVST exam traps (4) ---- */
+{t:7,c:'trap',q:'In which sentence is the underlined clause an ADJECTIVE clause?',
+ o:['I think [[that he is right]].','She was so happy [[that she cried]].','The song [[that she sang]] was beautiful.','It is true [[that he left early]].'],a:2,
+ e:'“that she sang” follows the noun “song” and tells which song; “that” is a relative pronoun – adjective clause. A is a noun clause (object), B an adverb clause of result, D a noun clause explaining “It”.',
+ h:'“that she sang” संज्ञा “song” के बाद आकर बताता है कौन-सा गीत; यहाँ “that” relative pronoun है – विशेषण उपवाक्य। A संज्ञा उपवाक्य (कर्म), B परिणाम उपवाक्य, D “It” को समझाने वाला संज्ञा उपवाक्य है।'},
+{t:7,c:'trap',q:'In which sentence is the “when” clause a NOUN clause?',
+ o:['We left when it began to rain.','I remember the day when we first met.','Nobody knows when the train will arrive.','Call me when you reach home.'],a:2,
+ hl:'when the train will arrive',
+ e:'“Nobody knows WHAT?” – “when the train will arrive” → noun clause. In A and D “when” gives time (adverb clause); in B the clause follows “day” (adjective clause).',
+ h:'“कोई क्या नहीं जानता?” – “when the train will arrive” → संज्ञा उपवाक्य। A और D में “when” समय बताता है (क्रिया-विशेषण उपवाक्य); B में उपवाक्य “day” के बाद है (विशेषण उपवाक्य)।'},
+{t:7,c:'trap',q:'Which underlined clause is a NOUN clause?',
+ o:['The girl [[who sings well]] is my sister.','Anyone [[who works hard]] can succeed.','He is a man [[who never tells a lie]].','I could not guess [[who had sent the gift]].'],a:3,
+ e:'“I could not guess WHAT?” – “who had sent the gift” → noun clause (object). In the other sentences “who” follows a noun/pronoun (girl, anyone, man) – adjective clauses.',
+ h:'“मैं क्या अनुमान नहीं लगा सका?” – “who had sent the gift” → संज्ञा उपवाक्य (कर्म)। अन्य वाक्यों में “who” संज्ञा/सर्वनाम (girl, anyone, man) के बाद है – विशेषण उपवाक्य।'},
+{t:7,c:'trap',q:'In which sentence is the “if” clause a NOUN clause?',
+ o:['If it rains, we shall stay at home.','She asked me if I knew the answer.','I will go if you come.','We shall succeed if we work hard.'],a:1,
+ hl:'if I knew the answer',
+ e:'Here “if” = “whether”. “She asked me WHAT?” – “if I knew the answer” → noun clause. In A, C and D “if” shows a condition (adverb clause).',
+ h:'यहाँ “if” = “whether”। “उसने मुझसे क्या पूछा?” – “if I knew the answer” → संज्ञा उपवाक्य। A, C, D में “if” शर्त बताता है (क्रिया-विशेषण उपवाक्य)।'}
+];
+
+/* ================= HELPERS ================= */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function fmtQ(s){return esc(s).replace(/\[\[(.*?)\]\]/g,'<span class="ul">$1</span>');}
+function stripMarks(s){return String(s).replace(/\[\[(.*?)\]\]/g,'$1');}
+function fmtTime(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),s=sec%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+var LET=['A','B','C','D'];
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+
+/* ================= SFX (Web Audio) ================= */
+var actx=null, sfxOn = lsGet(SFX_KEY)!=='0';
+function getCtx(){
+  if(!sfxOn) return null;
+  try{
+    if(!actx){var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; actx=new AC();}
+    if(actx.state==='suspended') actx.resume();
+    return actx;
+  }catch(e){return null;}
+}
+function tone(freq,dur,type,vol,delay,slideTo){
+  var c=getCtx(); if(!c) return;
+  var t0=c.currentTime+(delay||0);
+  var o=c.createOscillator(), g=c.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq,t0);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t0+dur);
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(vol||0.06,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0+dur+0.03);
+}
+var sfx={
+  click:function(){tone(520,0.06,'triangle',0.05);},
+  select:function(){tone(660,0.07,'sine',0.06);tone(880,0.09,'sine',0.05,0.06);},
+  nav:function(){tone(440,0.05,'triangle',0.04,0,520);},
+  mark:function(){tone(740,0.08,'square',0.025);tone(990,0.1,'square',0.02,0.07);},
+  clear:function(){tone(420,0.12,'triangle',0.05,0,260);},
+  start:function(){tone(523,0.1,'sine',0.06);tone(659,0.1,'sine',0.06,0.1);tone(784,0.16,'sine',0.06,0.2);},
+  warn:function(){tone(880,0.12,'square',0.03);tone(880,0.12,'square',0.03,0.2);},
+  submit:function(){tone(523,0.14,'sine',0.06);tone(659,0.14,'sine',0.06,0.12);tone(784,0.14,'sine',0.06,0.24);tone(1047,0.3,'sine',0.06,0.36);}
+};
+function playSfx(n){try{if(sfxOn&&sfx[n]) sfx[n]();}catch(e){}}
+function updateSfxBtn(){$('sfxBtn').textContent = sfxOn?'🔊 SFX On':'🔇 SFX Off';}
+$('sfxBtn').addEventListener('click',function(){
+  sfxOn=!sfxOn; lsSet(SFX_KEY,sfxOn?'1':'0'); updateSfxBtn();
+  if(sfxOn) playSfx('click');
+});
+updateSfxBtn();
+
+/* ================= MODAL ================= */
+var modalOk=null;
+function showModal(title,body,okText,cancelText,onOk){
+  $('mTitle').textContent=title; $('mBody').innerHTML=body;
+  $('mOk').textContent=okText; $('mCancel').textContent=cancelText;
+  $('mCancel').style.display = cancelText?'':'none';
+  modalOk=onOk; $('modalBg').classList.add('show');
+}
+function hideModal(){$('modalBg').classList.remove('show'); modalOk=null;}
+$('mOk').addEventListener('click',function(){var f=modalOk; hideModal(); playSfx('click'); if(f) f();});
+$('mCancel').addEventListener('click',function(){hideModal(); playSfx('click');});
+
+/* ================= STATE ================= */
+var S=null, timerId=null, lastTick=0, lastSaved=0, warned5=false, warned1=false;
+
+function showScreen(id){
+  ['welcome','test','result'].forEach(function(s){$(s).classList.toggle('active',s===id);});
+  window.scrollTo(0,0);
+}
+function loadSession(){
+  try{
+    var raw=lsGet(KEY); if(!raw) return null;
+    var d=JSON.parse(raw);
+    if(!d||!d.started||!Array.isArray(d.answers)||d.answers.length!==TOTAL) return null;
+    if(!Array.isArray(d.marked)||d.marked.length!==TOTAL) d.marked=new Array(TOTAL).fill(false);
+    d.cur=Math.min(Math.max(parseInt(d.cur,10)||0,0),TOTAL-1);
+    d.remaining=Math.min(Math.max(Number(d.remaining),0),TOTAL_SEC);
+    if(isNaN(d.remaining)) d.remaining=TOTAL_SEC;
+    return d;
+  }catch(e){return null;}
+}
+function saveSession(){if(S) lsSet(KEY,JSON.stringify(S));}
+
+/* ================= START / RESUME ================= */
+function startTest(){
+  var name=$('nameInput').value.trim().replace(/\s+/g,' ');
+  if(!name){
+    $('nameErr').textContent='कृपया अपना नाम लिखें। / Please enter your name to begin.';
+    $('nameInput').focus(); return;
+  }
+  $('nameErr').textContent='';
+  lsSet(NAME_KEY,name); lsDel(RES_KEY);
+  S={name:name,started:true,answers:new Array(TOTAL).fill(null),marked:new Array(TOTAL).fill(false),cur:0,remaining:TOTAL_SEC};
+  saveSession(); playSfx('start');
+  enterTest();
+}
+function enterTest(){
+  showScreen('test');
+  $('tbName').textContent=S.name;
+  warned5=S.remaining<=300; warned1=S.remaining<=60;
+  render(); startTimer();
+}
+function startTimer(){
+  clearInterval(timerId);
+  lastTick=Date.now(); lastSaved=lastTick;
+  updateTimer();
+  timerId=setInterval(tick,250);
+}
+function tick(){
+  if(!S) return;
+  var now=Date.now(), d=(now-lastTick)/1000; lastTick=now;
+  if(d<0||d>3600) d=0;
+  S.remaining-=d;
+  if(S.remaining<=0){S.remaining=0; updateTimer(); finish(true); return;}
+  if(now-lastSaved>=1000){saveSession(); lastSaved=now;}
+  updateTimer();
+  if(!warned5&&S.remaining<=300){warned5=true; playSfx('warn');}
+  if(!warned1&&S.remaining<=60){warned1=true; playSfx('warn');}
+}
+function updateTimer(){
+  var el=$('timer'); el.textContent=fmtTime(Math.ceil(S.remaining));
+  el.classList.toggle('low',S.remaining<=300&&S.remaining>60);
+  el.classList.toggle('crit',S.remaining<=60);
+}
+
+/* ================= RENDER TEST ================= */
+function counts(){
+  var att=0,mk=0;
+  for(var i=0;i<TOTAL;i++){if(S.answers[i]!==null) att++; if(S.marked[i]) mk++;}
+  return {att:att,un:TOTAL-att,mk:mk};
+}
+function render(){
+  var q=Q[S.cur], i=S.cur, c=counts();
+  $('qNo').textContent='Q '+(i+1)+' / '+TOTAL;
+  $('qTopic').textContent=TOPICS[q.t].en+' • '+TOPICS[q.t].hi;
+  $('qStem').innerHTML=fmtQ(q.q);
+  $('qMarkedFlag').style.display=S.marked[i]?'':'none';
+  var h='';
+  for(var k=0;k<4;k++){
+    h+='<button type="button" class="opt'+(S.answers[i]===k?' sel':'')+'" data-k="'+k+'" aria-pressed="'+(S.answers[i]===k)+'"><span class="L">'+LET[k]+'</span><span>'+fmtQ(q.o[k])+'</span></button>';
+  }
+  $('opts').innerHTML=h;
+  $('prevBtn').disabled=(i===0);
+  $('nextBtn').disabled=(i===TOTAL-1);
+  $('markBtn').classList.toggle('on',!!S.marked[i]);
+  $('clearBtn').disabled=(S.answers[i]===null);
+  $('stAtt').textContent=c.att; $('stUn').textContent=c.un; $('stMk').textContent=c.mk;
+  $('progBar').style.width=(c.att/TOTAL*100)+'%';
+  var p='';
+  for(var j=0;j<TOTAL;j++){
+    var cl='pal'+(S.answers[j]!==null?' ans':'')+(S.marked[j]?' mk':'')+(j===S.cur?' cur':'');
+    p+='<button type="button" class="'+cl+'" data-j="'+j+'" aria-label="Question '+(j+1)+'">'+(j+1)+'</button>';
+  }
+  $('palette').innerHTML=p;
+}
+function go(n){
+  if(n<0||n>=TOTAL||n===S.cur) return;
+  S.cur=n; saveSession(); render(); playSfx('nav');
+  var card=$('qCard'); var top=card.getBoundingClientRect().top+window.scrollY-110;
+  window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+}
+
+$('opts').addEventListener('click',function(e){
+  var b=e.target.closest('.opt'); if(!b||!S) return;
+  S.answers[S.cur]=parseInt(b.getAttribute('data-k'),10);
+  saveSession(); render(); playSfx('select');
+});
+$('palette').addEventListener('click',function(e){
+  var b=e.target.closest('.pal'); if(!b||!S) return;
+  go(parseInt(b.getAttribute('data-j'),10));
+});
+$('prevBtn').addEventListener('click',function(){go(S.cur-1);});
+$('nextBtn').addEventListener('click',function(){go(S.cur+1);});
+$('markBtn').addEventListener('click',function(){
+  S.marked[S.cur]=!S.marked[S.cur]; saveSession(); render(); playSfx('mark');
+});
+$('clearBtn').addEventListener('click',function(){
+  if(S.answers[S.cur]===null) return;
+  S.answers[S.cur]=null; saveSession(); render(); playSfx('clear');
+});
+$('submitBtn').addEventListener('click',function(){
+  playSfx('click');
+  var c=counts();
+  showModal('Submit the test? / टेस्ट जमा करें?',
+    'आपने <b>'+c.att+'</b> प्रश्न हल किए हैं, <b>'+c.un+'</b> शेष हैं और <b>'+c.mk+'</b> पुनर्विचार के लिए चिह्नित हैं।<br><span style="color:#66727f">You attempted '+c.att+', left '+c.un+' unattempted, and marked '+c.mk+' for review. Submit now?</span>',
+    'Yes, Submit / हाँ, जमा करें','Go Back / वापस जाएँ',function(){finish(false);});
+});
+$('restartBtn').addEventListener('click',function(){
+  playSfx('click');
+  showModal('Restart test? / टेस्ट दोबारा शुरू करें?',
+    'आपके सभी उत्तर और बचा हुआ समय मिट जाएँगे।<br><span style="color:#66727f">All your answers and remaining time will be erased.</span>',
+    'Yes, Restart / हाँ','Cancel / रद्द करें',function(){restartAll();});
+});
+document.addEventListener('keydown',function(e){
+  if(!$('test').classList.contains('active')||!S) return;
+  if($('modalBg').classList.contains('show')) return;
+  var tg=e.target&&e.target.tagName; if(tg==='INPUT'||tg==='TEXTAREA') return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  var k=e.key.toLowerCase();
+  if(k==='arrowright'){go(S.cur+1);}
+  else if(k==='arrowleft'){go(S.cur-1);}
+  else if('abcd'.indexOf(k)>-1&&k.length===1){S.answers[S.cur]='abcd'.indexOf(k);saveSession();render();playSfx('select');}
+  else if(k==='m'){S.marked[S.cur]=!S.marked[S.cur];saveSession();render();playSfx('mark');}
+});
+
+/* ================= FINISH ================= */
+function finish(auto){
+  clearInterval(timerId); timerId=null;
+  if(!S) return;
+  var taken=Math.round(TOTAL_SEC-Math.max(0,S.remaining));
+  if(auto) taken=TOTAL_SEC;
+  var res={name:S.name,answers:S.answers.slice(),taken:taken,auto:!!auto,date:new Date().toISOString()};
+  lsSet(RES_KEY,JSON.stringify(res));
+  lsDel(KEY); S=null;
+  hideModal(); playSfx('submit');
+  showResult(res);
+}
+function restartAll(){
+  clearInterval(timerId); timerId=null; S=null;
+  lsDel(KEY); lsDel(RES_KEY);
+  $('nameInput').value=lsGet(NAME_KEY)||'';
+  showScreen('welcome');
+}
+
+/* ================= RESULT ================= */
+var curRes=null, curFilter='all';
+function analyse(res){
+  var correct=0,wrong=0,un=0;
+  var ts=TOPICS.map(function(t){return {total:0,correct:0,att:0};});
+  for(var i=0;i<TOTAL;i++){
+    var q=Q[i], a=res.answers[i], T=ts[q.t];
+    T.total++;
+    if(a===null||a===undefined){un++;}
+    else{T.att++; if(a===q.a){correct++;T.correct++;} else wrong++;}
+  }
+  return {correct:correct,wrong:wrong,un:un,att:correct+wrong,ts:ts};
+}
+function showResult(res){
+  curRes=res; curFilter='all';
+  var an=analyse(res);
+  var acc=an.att?Math.round(an.correct/an.att*1000)/10:0;
+  var pctTotal=Math.round(an.correct/TOTAL*100);
+
+  var h='';
+  if(res.auto) h+='<div class="auto-note hi">⏰ समय समाप्त! आपका टेस्ट अपने-आप जमा कर दिया गया। <br>Time is up — your test was submitted automatically.</div>';
+  h+='<div class="card"><div class="score-hero"><div>'+
+     '<div class="hi" style="color:var(--mute);font-weight:600;font-size:14px">परिणाम / Scorecard</div>'+
+     '<div style="font-size:22px;font-weight:800;margin:2px 0 6px">'+esc(res.name)+'</div>'+
+     '<div class="hi" style="color:var(--mute);font-size:13px">Clause Analysis • JNVST 2027 Class 9 • +1 per correct, no negative marking</div></div>'+
+     '<div class="score-big">'+an.correct+'<small> / '+TOTAL+'</small></div></div>'+
+     '<div class="stat-grid hi">'+
+       '<div class="stat"><div class="v">'+acc+'%</div><div class="k">Accuracy / सटीकता<br>(सही ÷ किए गए)</div></div>'+
+       '<div class="stat"><div class="v">'+pctTotal+'%</div><div class="k">Score % / प्राप्तांक</div></div>'+
+       '<div class="stat"><div class="v">'+fmtTime(res.taken)+'</div><div class="k">Time Taken / लिया गया समय</div></div>'+
+       '<div class="stat ok"><div class="v">'+an.correct+'</div><div class="k">Correct / सही</div></div>'+
+       '<div class="stat bad"><div class="v">'+an.wrong+'</div><div class="k">Incorrect / गलत</div></div>'+
+       '<div class="stat skip"><div class="v">'+an.un+'</div><div class="k">Unattempted / छोड़े गए</div></div>'+
+     '</div></div>';
+
+  /* topic table */
+  h+='<h2 class="sec hi">Topic-wise Performance / विषयवार प्रदर्शन</h2><div class="card"><div class="tbl-wrap"><table class="tp hi"><thead><tr><th>Topic / विषय</th><th>Score</th><th>Attempted</th><th>Accuracy</th><th style="width:22%">Score bar</th></tr></thead><tbody>';
+  an.ts.forEach(function(T,i){
+    var sp=Math.round(T.correct/T.total*100);
+    var ac=T.att?Math.round(T.correct/T.att*100):0;
+    var col=sp>=75?'var(--ok)':(sp>=50?'#d99a1d':'var(--bad)');
+    h+='<tr><td><b>'+(i+1)+'. '+esc(TOPICS[i].en)+'</b><br><span style="color:var(--mute);font-size:12.5px">'+esc(TOPICS[i].hi)+'</span></td>'+
+       '<td><b>'+T.correct+' / '+T.total+'</b></td><td>'+T.att+' / '+T.total+'</td>'+
+       '<td>'+(T.att?ac+'%':'—')+'</td>'+
+       '<td><div class="bar"><div style="width:'+sp+'%;background:'+col+'"></div></div></td></tr>';
+  });
+  h+='</tbody></table></div><div class="hi" style="font-size:12px;color:var(--mute);margin-top:8px">Accuracy = सही ÷ किए गए प्रश्न (correct ÷ attempted). Score bar = सही ÷ कुल प्रश्न।</div></div>';
+
+  /* feedback */
+  h+='<h2 class="sec hi">Actionable Feedback / आपके लिए सुझाव</h2><div class="card feedback hi">'+buildFeedback(an,res)+'</div>';
+
+  /* review */
+  h+='<h2 class="sec hi">Full Review / पूरी समीक्षा (50 Questions)</h2>'+
+     '<div class="banner hi" style="margin-top:0">📝 हर स्पष्टीकरण ध्यान से पढ़ें और कठिन नियम व अपनी गलतियाँ कॉपी में लिखें। <span style="opacity:.85">Read every explanation and note tricky rules and mistakes in your notebook.</span></div>'+
+     '<div class="filters hi" id="filters">'+
+       '<button class="flt on" data-f="all" type="button">All 50 (सभी प्रश्न)</button>'+
+       '<button class="flt" data-f="wrong" type="button">Incorrect Only (केवल गलत) • '+an.wrong+'</button>'+
+       '<button class="flt" data-f="un" type="button">Unattempted Only (छोड़े गए) • '+an.un+'</button>'+
+     '</div><div id="reviewList"></div>'+
+     '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px">'+
+       '<button class="btn btn-primary btn-lg hi" id="againBtn" type="button">🔄 Take Mock Again (दोबारा टेस्ट दें)</button>'+
+       '<button class="btn btn-lg hi" id="topBtn" type="button">⬆ Back to Top / ऊपर जाएँ</button></div>';
+
+  $('resBody').innerHTML=h;
+  showScreen('result');
+  renderReview();
+}
+function buildFeedback(an,res){
+  if(an.att===0){
+    return '<div class="fb-box weak"><p><b>आपने कोई प्रश्न हल नहीं किया।</b> अगली बार हर प्रश्न को कम से कम एक बार पढ़कर उत्तर देने का प्रयास करें; पहले सभी स्पष्टीकरण पढ़ें और फिर दोबारा टेस्ट दें।</p><p style="color:var(--mute)">You did not attempt any question. Read the explanations below first, then retake the test.</p></div>';
+  }
+  var idx=an.ts.map(function(T,i){return {i:i,p:T.correct/T.total};});
+  var sorted=idx.slice().sort(function(a,b){return a.p-b.p||a.i-b.i;});
+  var weak=sorted[0], strong=sorted[sorted.length-1];
+  var pct=an.correct/TOTAL*100;
+  var msgEn,msgHi;
+  if(pct>=85){msgEn='Outstanding! You have a strong command of clause analysis. Keep revising the traps to stay sharp.';msgHi='शानदार! उपवाक्य विश्लेषण पर आपकी पकड़ बहुत मज़बूत है। अब परीक्षा के जालों का नियमित अभ्यास करते रहें।';}
+  else if(pct>=65){msgEn='Good work! Your basics are solid. A little focused practice on the weaker areas will push you into the top range.';msgHi='बहुत अच्छा! आपकी बुनियाद मज़बूत है। कमज़ोर हिस्सों पर थोड़ा और अभ्यास आपको शीर्ष स्तर तक पहुँचा देगा।';}
+  else if(pct>=40){msgEn='You are on the right track. Revise the rules below, study every explanation, and retake the test — improvement will come quickly.';msgHi='आप सही रास्ते पर हैं। नीचे दिए नियम दोहराएँ, हर स्पष्टीकरण पढ़ें और फिर से टेस्ट दें — सुधार जल्दी दिखेगा।';}
+  else{msgEn='Do not worry — clause analysis needs practice. Start with the basics (finite verb, principal vs subordinate) and go step by step.';msgHi='चिंता न करें — उपवाक्य विश्लेषण अभ्यास से आता है। बुनियादी बातों (finite verb, मुख्य बनाम आश्रित) से शुरू करें और एक-एक कदम आगे बढ़ें।';}
+  var h='<div class="fb-box"><p><b>'+msgHi+'</b></p><p style="color:var(--mute)">'+msgEn+'</p></div>';
+  var wt=TOPICS[weak.i];
+  h+='<div class="fb-box weak"><p><b>🎯 सबसे कमज़ोर विषय / Weakest area: '+esc(wt.en)+' ('+esc(wt.hi)+') — '+an.ts[weak.i].correct+'/'+an.ts[weak.i].total+'</b></p>'+
+     '<p>'+TIPS[weak.i].hi+'</p><p style="color:var(--mute)">'+TIPS[weak.i].en+'</p></div>';
+  if(sorted.length>1&&sorted[1].p<0.7&&sorted[1].i!==weak.i){
+    var w2=sorted[1];
+    h+='<div class="fb-box weak"><p><b>📌 दूसरा सुधार-क्षेत्र / Next to improve: '+esc(TOPICS[w2.i].en)+' ('+an.ts[w2.i].correct+'/'+an.ts[w2.i].total+')</b></p>'+
+       '<p>'+TIPS[w2.i].hi+'</p><p style="color:var(--mute)">'+TIPS[w2.i].en+'</p></div>';
+  }
+  var nA=an.ts[3].correct/an.ts[3].total, aA=an.ts[4].correct/an.ts[4].total, vA=an.ts[5].correct/an.ts[5].total, tA=an.ts[7].correct/an.ts[7].total;
+  if(nA<0.6&&aA<0.6){
+    h+='<div class="fb-box"><p><b>⚠️ Noun vs Adjective trap:</b> दोनों में who/that/when/where आते हैं। नियम: अगर उपवाक्य “क्या?” का उत्तर दे तो संज्ञा उपवाक्य; अगर किसी संज्ञा के तुरंत बाद आकर “कौन-सा?” बताए तो विशेषण उपवाक्य।</p><p style="color:var(--mute)">Both use who/that/when/where. If it answers “what?” it is a noun clause; if it directly follows a noun and tells “which one?” it is an adjective clause.</p></div>';
+  } else if(vA<0.5){
+    h+='<div class="fb-box"><p><b>⚠️ Adverb clauses:</b> हर conjunction का अर्थ अलग सूची बनाकर याद करें (since = समय/कारण; so that = उद्देश्य; so…that = परिणाम)।</p><p style="color:var(--mute)">Make a list of subordinating conjunctions by meaning (since = time/reason; so that = purpose; so…that = result).</p></div>';
+  } else if(tA<0.5){
+    h+='<div class="fb-box"><p><b>⚠️ Exam traps:</b> that / when / where / who / if का काम संदर्भ से तय होता है, शब्द से नहीं। “What?” test और “संज्ञा के बाद?” test दोनों लगाएँ।</p><p style="color:var(--mute)">The job of that / when / where / who / if depends on context, not on the word. Apply both the “What?” test and the “follows a noun?” test.</p></div>';
+  }
+  if(strong.p>=0.75&&strong.i!==weak.i){
+    h+='<p>💪 <b>आपकी ताक़त / Your strength:</b> '+esc(TOPICS[strong.i].en)+' ('+an.ts[strong.i].correct+'/'+an.ts[strong.i].total+')</p>';
+  }
+  if(an.un>0){
+    h+='<p>⏱ आपने '+an.un+' प्रश्न छोड़े। अगली बार आसान प्रश्न पहले हल करें और कठिन को “पुनर्विचार” में रखें। <span style="color:var(--mute)">You left '+an.un+' unattempted — solve easy ones first and mark tough ones for review.</span></p>';
+  }
+  return h;
+}
+function renderReview(){
+  var res=curRes; if(!res) return;
+  var list=[], html='';
+  for(var i=0;i<TOTAL;i++){
+    var q=Q[i], a=res.answers[i];
+    var st=(a===null||a===undefined)?'u':(a===q.a?'c':'w');
+    if(curFilter==='wrong'&&st!=='w') continue;
+    if(curFilter==='un'&&st!=='u') continue;
+    var stLabel=st==='c'?'✔ Correct / सही':(st==='w'?'✘ Incorrect / गलत':'➖ Unattempted / छोड़ा');
+    var m=q.q.match(/\[\[(.*?)\]\]/), key=q.hl||(m?m[1]:null);
+    if(!key){var cm=q.o[q.a].match(/\[\[(.*?)\]\]/); if(cm) key=cm[1];}
+    var b=BADGES[q.c]||BADGES.phrase;
+    html+='<div class="rv '+st+'"><div class="rv-head hi"><b style="color:var(--accent-d)">Q'+(i+1)+'</b>'+
+      '<span class="st '+st+'">'+stLabel+'</span>'+
+      '<span class="badge b-'+q.c+'">'+b[0]+' • '+b[1]+'</span>'+
+      '<span class="topic-tag">'+esc(TOPICS[q.t].en)+'</span></div>'+
+      '<div class="q-stem">'+fmtQ(q.q)+'</div>';
+    for(var k=0;k<4;k++){
+      var cls='ro', tag='';
+      if(k===q.a){cls+=' right'; tag='<span class="tag" style="color:var(--ok)">✔ सही उत्तर / Correct'+(a===k?' • आपका उत्तर / Your answer':'')+'</span>';}
+      else if(a===k){cls+=' wrong'; tag='<span class="tag" style="color:var(--bad)">✘ आपका उत्तर / Your answer</span>';}
+      html+='<div class="'+cls+'"><span class="L">'+LET[k]+'</span><span>'+fmtQ(q.o[k])+'</span>'+tag+'</div>';
+    }
+    html+='<div class="hi" style="font-size:13px;margin-top:6px;color:#46515c">आपका उत्तर / Your answer: <b>'+((a===null||a===undefined)?'—  (not attempted)':LET[a])+'</b> &nbsp;|&nbsp; सही उत्तर / Correct: <b style="color:var(--ok)">'+LET[q.a]+'</b></div>';
+    if(key) html+='<div class="keypart hi">🔎 <b>Highlighted clause part / मुख्य अंश:</b> <span class="ul">'+esc(key)+'</span></div>';
+    html+='<div class="expl hi"><div class="en"><b>💡 Explanation:</b> '+esc(q.e)+'</div><div><b>📘 स्पष्टीकरण:</b> '+esc(q.h)+'</div></div></div>';
+  }
+  if(!html){
+    html='<div class="card empty hi">'+(curFilter==='wrong'?'🎉 कोई गलत उत्तर नहीं! / No incorrect answers!':'🎉 कोई प्रश्न नहीं छूटा! / No unattempted questions!')+'</div>';
+  }
+  $('reviewList').innerHTML=html;
+}
+document.addEventListener('click',function(e){
+  var f=e.target.closest('.flt');
+  if(f&&$('filters')){
+    curFilter=f.getAttribute('data-f');
+    var all=document.querySelectorAll('#filters .flt');
+    for(var i=0;i<all.length;i++) all[i].classList.toggle('on',all[i]===f);
+    renderReview(); playSfx('click');
+    var el=$('filters'); window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-10,behavior:'smooth'});
+    return;
+  }
+  if(e.target.closest('#againBtn')){
+    playSfx('click');
+    showModal('Take the mock again? / दोबारा टेस्ट दें?','वर्तमान परिणाम हट जाएगा और नया टेस्ट शुरू होगा।<br><span style="color:#66727f">The current result will be cleared and a fresh test can begin.</span>','Yes / हाँ','Cancel / रद्द करें',function(){restartAll();});
+    return;
+  }
+  if(e.target.closest('#topBtn')){playSfx('click');window.scrollTo({top:0,behavior:'smooth'});}
+});
+
+/* ================= INIT ================= */
+function init(){
+  clearInterval(timerId); timerId=null;
+  hideModal();
+  $('nameInput').value=lsGet(NAME_KEY)||'';
+  var rawRes=lsGet(RES_KEY), res=null;
+  if(rawRes){try{res=JSON.parse(rawRes); if(!res||!Array.isArray(res.answers)||res.answers.length!==TOTAL) res=null;}catch(e){res=null;}}
+  var sess=loadSession();
+  if(sess){S=sess; enterTest(); return;}
+  if(res){showResult(res); return;}
+  S=null; showScreen('welcome');
+}
+$('startBtn').addEventListener('click',startTest);
+$('nameInput').addEventListener('keydown',function(e){if(e.key==='Enter') startTest();});
+$('nameInput').addEventListener('input',function(){$('nameErr').textContent='';});
+window.addEventListener('beforeunload',saveSession);
+window.addEventListener('pagehide',saveSession);
+window.addEventListener('pageshow',function(e){if(e.persisted) init();});
+document.addEventListener('visibilitychange',function(){if(document.hidden) saveSession();});
+init();
+
+})();
+</script>
+</body>
+</html>
