@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कक्षा 9 गणित – रेखाएँ एवं कोण | UP Board Mock Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Noto Sans Devanagari','Mukta',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  .opt{display:flex;gap:.8rem;align-items:center;width:100%;text-align:left;padding:.75rem 1rem;border:2px solid #e2e8f0;border-radius:14px;background:#fff;transition:all .15s;font-weight:600;cursor:pointer;font-size:1rem}
+  button.opt:hover{border-color:#818cf8;background:#eef2ff;transform:translateY(-1px)}
+  .opt .ltr{flex:none;width:2.1rem;height:2.1rem;border-radius:999px;background:#e2e8f0;color:#334155;display:grid;place-items:center;font-weight:800}
+  .opt.sel{border-color:#4f46e5;background:#e0e7ff;box-shadow:0 4px 14px rgba(79,70,229,.25)}
+  .opt.sel .ltr{background:#4f46e5;color:#fff}
+  .opt.good{border-color:#10b981;background:#d1fae5;cursor:default}
+  .opt.good .ltr{background:#10b981;color:#fff}
+  .opt.bad{border-color:#ef4444;background:#fee2e2;cursor:default}
+  .opt.bad .ltr{background:#ef4444;color:#fff}
+  .opt.plain{cursor:default}
+  .tag{margin-left:auto;font-size:.72rem;padding:.15rem .55rem;border-radius:999px;font-weight:800;white-space:nowrap}
+  .tag.ok{background:#059669;color:#fff}.tag.no{background:#dc2626;color:#fff}
+  .pal{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;font-weight:800;background:#f1f5f9;color:#475569;border:2px solid #e2e8f0;transition:transform .12s}
+  .pal:hover{transform:scale(1.07)}
+  .pal.visit{background:#fed7aa;border-color:#fb923c;color:#9a3412}
+  .pal.ans{background:#10b981;border-color:#059669;color:#fff}
+  .pal.mark{background:#8b5cf6;border-color:#6d28d9;color:#fff}
+  .pal.mark.ans::after{content:'';position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#34d399;border:2px solid #fff}
+  .pal.cur{outline:3px solid #0ea5e9;outline-offset:2px}
+  .ring{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#10b981 calc(var(--p)*1%),#e2e8f0 0)}
+  .ring>div{width:128px;height:128px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+  .fadein{animation:fadein .35s ease both}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .pulse{animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.55}}
+  @layer components{
+    .btn{border-radius:12px;padding:.6rem 1rem;font-weight:700;transition:all .15s;cursor:pointer}
+  }
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn:active{transform:scale(.97)}
+  .btn[class*="!py-1.5"]{padding-top:.35rem;padding-bottom:.35rem}
+  .btn[class*="!py-2"]{padding-top:.5rem;padding-bottom:.5rem}
+  .btn[class*="!px-2.5"]{padding-left:.6rem;padding-right:.6rem}
+  .btn[class*="!px-3"]{padding-left:.75rem;padding-right:.75rem}
+  .timer-danger{background:#e11d48!important}
+  input[type=range]{width:100%;accent-color:#4f46e5}
+  @media print{header,#instrBanner,.noprint{display:none!important}}
+</style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-sky-50 to-fuchsia-50 min-h-screen text-slate-800">
+
+<!-- आवश्यक निर्देश बैनर -->
+<div id="instrBanner" class="bg-amber-100 border-b-4 border-amber-400 text-amber-900 text-center text-sm sm:text-base font-bold px-3 py-2.5">
+  📌 आवश्यक निर्देश: टेस्ट सबमिट करने के बाद उत्तर सही से match करके अपनी कॉपी पर ज़रूर नोट कर लें।
+</div>
+
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur shadow">
+  <div class="max-w-5xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
+    <div class="min-w-0">
+      <div class="font-extrabold text-indigo-700 leading-tight text-sm sm:text-lg truncate">📐 रेखाएँ एवं कोण – Mock Test</div>
+      <div class="text-[11px] sm:text-xs text-slate-500 truncate">कक्षा 9 • गणित • अध्याय 6 • UP Board</div>
+    </div>
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-none">
+      <div id="timerBox" class="hidden items-center gap-1 bg-slate-900 text-white rounded-xl px-3 py-1.5 font-extrabold tabular-nums text-base sm:text-lg">⏱ <span id="timer">25:00</span></div>
+      <button id="btn3d" class="btn bg-fuchsia-100 text-fuchsia-700 hover:bg-fuchsia-200 text-xs sm:text-sm !px-2.5 !py-1.5" data-sfx="click" title="3D Study Model">🧊 3D मॉडल</button>
+      <button id="sfxBtn" class="btn bg-emerald-100 text-emerald-700 hover:bg-emerald-200 text-xs sm:text-sm !px-2.5 !py-1.5" data-sfx="none" title="SFX Sound Toggle">🔊 SFX On</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-3 py-4 sm:py-6">
+
+  <!-- ================= SCHEDULE GATE ================= -->
+  <section id="gate" class="hidden fadein">
+    <div class="bg-white rounded-3xl shadow-xl p-6 sm:p-10 text-center border border-indigo-100">
+      <div class="text-6xl mb-2">🔒</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-indigo-700">टेस्ट अभी लॉक है</h1>
+      <p class="mt-2 text-slate-600">निर्धारित प्रारंभ समय: <b class="text-slate-900">25 दिसंबर 2026, दोपहर 3:30 PM (IST)</b></p>
+      <div id="gateCount" class="mt-6 grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto"></div>
+      <p class="mt-5 text-sm text-slate-500">समय होते ही यह पेज स्वतः खुल जाएगा। तब तक आप 3D मॉडल से अवधारणाएँ दोहरा सकते हैं।</p>
+      <div class="mt-5 flex flex-wrap gap-3 justify-center">
+        <button id="gate3d" class="btn bg-fuchsia-600 text-white hover:bg-fuchsia-700">🧊 3D Study Model खोलें</button>
+        <button id="bypassBtn" class="btn bg-slate-800 text-white hover:bg-slate-900">🛠 Teacher/Admin Preview Bypass</button>
+      </div>
+      <p class="mt-3 text-xs text-slate-400">(Bypass केवल डेमो/जाँच के लिए है)</p>
+    </div>
+  </section>
+
+  <!-- ================= WELCOME ================= -->
+  <section id="welcome" class="hidden fadein">
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-indigo-100">
+      <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-6 sm:p-8">
+        <div class="text-xs sm:text-sm font-semibold opacity-90">UP Board • कक्षा 9 • गणित (NCERT/UPMSP पैटर्न)</div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold mt-1">अध्याय 6 : रेखाएँ एवं कोण</h1>
+        <div class="text-sm sm:text-base opacity-95 mt-1">Lines and Angles – Chapter Mock Test</div>
+        <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-sm">
+          <div class="bg-white/20 rounded-xl py-2"><b class="block text-xl">30</b>प्रश्न (MCQ)</div>
+          <div class="bg-white/20 rounded-xl py-2"><b class="block text-xl">25</b>मिनट</div>
+          <div class="bg-white/20 rounded-xl py-2"><b class="block text-xl">30</b>पूर्णांक</div>
+          <div class="bg-white/20 rounded-xl py-2"><b class="block text-xl">0</b>नेगेटिव अंक</div>
+        </div>
+      </div>
+      <div class="p-5 sm:p-8 grid md:grid-cols-2 gap-6">
+        <div>
+          <label for="nameIn" class="font-bold text-slate-700">👤 विद्यार्थी का नाम (Student Name)</label>
+          <input id="nameIn" type="text" maxlength="40" autocomplete="name" placeholder="अपना पूरा नाम लिखें" class="mt-2 w-full rounded-xl border-2 border-slate-200 focus:border-indigo-500 outline-none px-4 py-3 text-lg font-semibold">
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button id="sfxBtn2" class="btn bg-emerald-100 text-emerald-700 hover:bg-emerald-200" data-sfx="none">🔊 Sound Effects: On</button>
+            <button id="welcome3d" class="btn bg-fuchsia-100 text-fuchsia-700 hover:bg-fuchsia-200">🧊 3D Study Model</button>
+          </div>
+          <button id="startBtn" class="btn mt-5 w-full bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white text-lg py-3.5 shadow-lg hover:shadow-xl">🚀 टेस्ट शुरू करें</button>
+          <p class="text-xs text-slate-500 mt-2">निर्धारित प्रारंभ: 25 दिसंबर 2026, 3:30 PM IST • "टेस्ट शुरू करें" दबाते ही 25:00 का काउंटडाउन चालू होगा।</p>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-4 text-sm leading-relaxed">
+          <h2 class="font-extrabold text-indigo-700 mb-2">📋 परीक्षा निर्देश</h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+            <li>सभी 30 प्रश्न बहुविकल्पीय (A, B, C, D) हैं; सही विकल्प पर क्लिक/टिक करें।</li>
+            <li>प्रत्येक सही उत्तर के 1 अंक; गलत या छोड़े गए प्रश्न पर कोई कटौती नहीं।</li>
+            <li>समय समाप्त होते ही टेस्ट अपने-आप सबमिट हो जाएगा।</li>
+            <li>पेज रीलोड होने पर आपका नाम, उत्तर, चिह्नित प्रश्न, वर्तमान प्रश्न और बचा समय सुरक्षित रहेगा।</li>
+            <li>"पुनर्विचार" से प्रश्न चिह्नित करें; नीचे पैलेट से किसी भी प्रश्न पर सीधे जाएँ।</li>
+            <li>सबमिट के बाद स्कोरकार्ड, उप-विषयवार विश्लेषण और चरण-दर-चरण हल मिलेंगे।</li>
+          </ul>
+          <h2 class="font-extrabold text-indigo-700 mt-4 mb-2">📚 पाठ्यक्रम</h2>
+          <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+            <span class="px-2 py-1 rounded-full bg-sky-100 text-sky-700">रैखिक युग्म</span>
+            <span class="px-2 py-1 rounded-full bg-sky-100 text-sky-700">शीर्षाभिमुख कोण</span>
+            <span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700">समांतर रेखाएँ व तिर्यक रेखा</span>
+            <span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700">एकांतर / संगत / अंतः कोण</span>
+            <span class="px-2 py-1 rounded-full bg-orange-100 text-orange-700">कोण योग गुण</span>
+            <span class="px-2 py-1 rounded-full bg-orange-100 text-orange-700">बहिष्कोण प्रमेय</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEST ================= -->
+  <section id="test" class="hidden">
+    <div class="bg-white rounded-2xl shadow p-3 sm:p-4 mb-3">
+      <div class="flex items-center justify-between text-sm font-bold mb-2">
+        <span id="whoAmI" class="text-indigo-700 truncate"></span>
+        <span id="progTxt" class="text-slate-600"></span>
+      </div>
+      <div class="h-3 rounded-full bg-slate-200 overflow-hidden"><div id="progBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-indigo-500 transition-all duration-300" style="width:0%"></div></div>
+      <div class="grid grid-cols-3 gap-2 mt-3 text-center text-xs sm:text-sm font-bold">
+        <div class="rounded-xl bg-emerald-100 text-emerald-800 py-1.5">✅ हल किए<br><span id="cAns" class="text-lg">0</span></div>
+        <div class="rounded-xl bg-violet-100 text-violet-800 py-1.5">🔖 पुनर्विचार<br><span id="cMark" class="text-lg">0</span></div>
+        <div class="rounded-xl bg-slate-100 text-slate-700 py-1.5">⬜ बिना हल<br><span id="cUn" class="text-lg">30</span></div>
+      </div>
+    </div>
+
+    <div id="qCard" class="bg-white rounded-3xl shadow-lg p-4 sm:p-6 border border-slate-100"></div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+      <button id="prevBtn" class="btn bg-white border-2 border-slate-200 hover:border-indigo-400 text-slate-700">⬅ पिछला</button>
+      <button id="markBtn" data-sfx="chime" class="btn bg-violet-100 text-violet-800 hover:bg-violet-200">🔖 पुनर्विचार</button>
+      <button id="clearBtn" data-sfx="chime" class="btn bg-rose-100 text-rose-700 hover:bg-rose-200">🧹 उत्तर हटाएँ</button>
+      <button id="nextBtn" class="btn bg-indigo-600 text-white hover:bg-indigo-700">अगला ➡</button>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow p-4 mt-4">
+      <h3 class="font-extrabold text-slate-700 mb-3">🧭 क्वेश्चन पैलेट (1 – 30)</h3>
+      <div id="palette" class="grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
+      <div class="flex flex-wrap gap-3 mt-4 text-xs font-semibold text-slate-600">
+        <span class="flex items-center gap-1"><i class="w-4 h-4 rounded bg-emerald-500 inline-block"></i>हल किया</span>
+        <span class="flex items-center gap-1"><i class="w-4 h-4 rounded bg-violet-500 inline-block"></i>पुनर्विचार</span>
+        <span class="flex items-center gap-1"><i class="w-4 h-4 rounded bg-orange-300 inline-block"></i>देखा, हल नहीं</span>
+        <span class="flex items-center gap-1"><i class="w-4 h-4 rounded bg-slate-200 inline-block"></i>नहीं देखा</span>
+        <span class="flex items-center gap-1"><i class="w-4 h-4 rounded border-2 border-sky-500 inline-block"></i>वर्तमान</span>
+      </div>
+    </div>
+    <button id="submitBtn" class="btn w-full mt-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-lg py-3.5 shadow-lg" data-sfx="click">📤 टेस्ट सबमिट करें</button>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="hidden"></section>
+</main>
+
+<!-- Confirm modal -->
+<div id="cfm" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+  <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl fadein">
+    <h3 id="cfmT" class="text-xl font-extrabold text-slate-800"></h3>
+    <p id="cfmM" class="mt-2 text-slate-600 text-sm leading-relaxed"></p>
+    <div class="flex gap-3 mt-5">
+      <button id="cfmNo" class="btn flex-1 bg-slate-100 text-slate-700">वापस जाएँ</button>
+      <button id="cfmYes" data-sfx="none" class="btn flex-1 bg-emerald-600 text-white">हाँ, सबमिट</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] bg-slate-900 text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-xl max-w-[92vw] text-center"></div>
+
+<!-- 3D drawer -->
+<div id="m3" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm items-end sm:items-center justify-center sm:p-4">
+  <div class="bg-white w-full max-w-4xl max-h-[96vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
+    <div class="sticky top-0 z-10 bg-white flex items-center justify-between p-3 sm:p-4 border-b">
+      <h2 class="font-extrabold text-indigo-700 text-base sm:text-xl">🧊 Interactive 3D Lines &amp; Angles Explorer</h2>
+      <button id="m3Close" class="btn bg-slate-100 hover:bg-slate-200 !px-3 !py-1.5">✕ बंद</button>
+    </div>
+    <div class="p-3 sm:p-4 space-y-3">
+      <div id="m3Tabs" class="flex flex-wrap gap-2"></div>
+      <div id="m3Host" class="relative w-full rounded-2xl overflow-hidden bg-gradient-to-br from-slate-50 to-indigo-100 border border-indigo-100" style="height:min(52vh,420px);touch-action:none;cursor:grab"></div>
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span id="m3Badge" class="px-2 py-1 rounded-full bg-slate-100 font-bold text-slate-600"></span>
+        <button id="m3Auto" class="btn !py-1.5 bg-indigo-100 text-indigo-700">🔄 Auto-rotate: On</button>
+        <button id="m3Reset" class="btn !py-1.5 bg-slate-100 text-slate-700">🎯 View Reset</button>
+        <span class="text-slate-500">खींचकर घुमाएँ • स्क्रॉल/पिंच से ज़ूम</span>
+      </div>
+      <div id="m3Ctrl" class="bg-slate-50 rounded-2xl p-3"></div>
+      <div id="m3Info" class="rounded-2xl bg-indigo-50 border border-indigo-100 p-3 text-sm sm:text-base font-semibold text-indigo-900 leading-relaxed"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ====================== helpers & constants ====================== */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const rad=d=>d*Math.PI/180;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TOTAL_SEC=25*60;
+const N=30;
+const START_TIME=new Date('2026-12-25T15:30:00+05:30').getTime();
+const KEY='up9_lines_angles_session_v1';
+const SFX_KEY='up9_lines_angles_sfx';
+const NAME_KEY='up9_lines_angles_name';
+const BYPASS_KEY='up9_lines_angles_bypass';
+const LET=['A','B','C','D'];
+const TOP=['युग्म कोण (Pairs of Angles)','समांतर रेखाएँ व तिर्यक रेखा (Parallel Lines & Transversal)','त्रिभुज के कोण-प्रमेय (Triangle Angle Theorems)'];
+const TOP_SHORT=['युग्म कोण','समांतर रेखाएँ व तिर्यक रेखा','त्रिभुज के कोण-प्रमेय'];
+const TOP_CHIP=['bg-sky-100 text-sky-700','bg-emerald-100 text-emerald-700','bg-orange-100 text-orange-700'];
+const TYPE={f:'तथ्यात्मक',n:'संख्यात्मक',ar:'अभिकथन–कारण',p:'प्रमाण-आधारित'};
+
+/* ====================== SFX (Web Audio API) ====================== */
+const SFX={
+  ctx:null,on:(function(){try{return localStorage.getItem(SFX_KEY)!=='off'}catch(e){return true}})(),
+  init(){ if(!this.ctx){ try{ this.ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(this.ctx&&this.ctx.state==='suspended'){ this.ctx.resume(); } },
+  tone(f,d=0.08,type='sine',v=0.07,delay=0){
+    if(!this.on) return; this.init(); const c=this.ctx; if(!c) return;
+    const t=c.currentTime+delay, o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v,t+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+0.03);
+  },
+  click(){ this.tone(880,0.05,'sine',0.06); },
+  tick(){ this.tone(660,0.06,'triangle',0.08); this.tone(990,0.08,'sine',0.05,0.05); },
+  chime(){ [784,988,1319].forEach((f,i)=>this.tone(f,0.3,'sine',0.06,i*0.09)); },
+  done(){ [523,659,784,1047,1319].forEach((f,i)=>this.tone(f,0.38,'triangle',0.08,i*0.13)); },
+  alert(){ [440,330,440,330,440].forEach((f,i)=>this.tone(f,0.22,'square',0.045,i*0.26)); },
+  none(){}
+};
+function refreshSfxUI(){
+  const t=SFX.on?'🔊 SFX On':'🔇 SFX Off';
+  $('#sfxBtn').textContent=t;
+  $('#sfxBtn2').textContent=SFX.on?'🔊 Sound Effects: On':'🔇 Sound Effects: Off';
+  [$('#sfxBtn'),$('#sfxBtn2')].forEach(b=>{b.classList.toggle('bg-emerald-100',SFX.on);b.classList.toggle('text-emerald-700',SFX.on);b.classList.toggle('bg-slate-200',!SFX.on);b.classList.toggle('text-slate-600',!SFX.on);});
+}
+function toggleSfx(){ SFX.on=!SFX.on; try{localStorage.setItem(SFX_KEY,SFX.on?'on':'off')}catch(e){} refreshSfxUI(); if(SFX.on) SFX.click(); }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  SFX.init();
+  const k=b.dataset.sfx||'click';
+  if(SFX[k]&&k!=='none') SFX[k]();
+},true);
+
+/* ====================== SVG diagram helpers ====================== */
+const SV={
+  vec:a=>[Math.cos(rad(a)),-Math.sin(rad(a))],
+  f:n=>Math.round(n*10)/10,
+  wrap(inner,note=''){return `<svg viewBox="0 0 320 200" class="w-full max-w-[430px] mx-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="आरेख"><rect width="320" height="200" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>${inner}${note?SV.txt(160,191,note,{c:'#6d28d9',s:11.5}):''}</svg>`;},
+  txt(x,y,t,o={}){const{c='#0f172a',s=13,a='middle',w=700}=o;return `<text x="${SV.f(x)}" y="${SV.f(y)}" text-anchor="${a}" font-size="${s}" font-weight="${w}" fill="${c}" style="paint-order:stroke;stroke:#f8fafc;stroke-width:3px;stroke-linejoin:round" font-family="Noto Sans Devanagari,Arial,sans-serif">${t}</text>`;},
+  head(x1,y1,x2,y2,c){const a=Math.atan2(y2-y1,x2-x1),L=9,sp=0.4;const p1=[x2-L*Math.cos(a-sp),y2-L*Math.sin(a-sp)],p2=[x2-L*Math.cos(a+sp),y2-L*Math.sin(a+sp)];return `<polygon points="${SV.f(x2)},${SV.f(y2)} ${SV.f(p1[0])},${SV.f(p1[1])} ${SV.f(p2[0])},${SV.f(p2[1])}" fill="${c}"/>`;},
+  line(x1,y1,x2,y2,o={}){const{c='#1e293b',w=2.4,dash='',ah=0}=o;let s=`<line x1="${SV.f(x1)}" y1="${SV.f(y1)}" x2="${SV.f(x2)}" y2="${SV.f(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`;if(ah>=1)s+=SV.head(x1,y1,x2,y2,c);if(ah>=2)s+=SV.head(x2,y2,x1,y1,c);return s;},
+  dot(x,y,c='#1e293b',r=3.3){return `<circle cx="${SV.f(x)}" cy="${SV.f(y)}" r="${r}" fill="${c}"/>`;},
+  par(x,y){return `<path d="M${x-5} ${y-5} L${x+2} ${y} L${x-5} ${y+5}" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;},
+  arc(cx,cy,r,a1,a2,o={}){
+    const{c='#7c3aed',t='',lr=r+14,sz=12,fill=true}=o;
+    const sx=cx+r*Math.cos(rad(a1)),sy=cy-r*Math.sin(rad(a1)),ex=cx+r*Math.cos(rad(a2)),ey=cy-r*Math.sin(rad(a2));
+    const large=(a2-a1)>180?1:0;let s='';
+    if(fill)s+=`<path d="M${SV.f(cx)} ${SV.f(cy)} L${SV.f(sx)} ${SV.f(sy)} A${r} ${r} 0 ${large} 0 ${SV.f(ex)} ${SV.f(ey)} Z" fill="${c}" opacity=".16"/>`;
+    s+=`<path d="M${SV.f(sx)} ${SV.f(sy)} A${r} ${r} 0 ${large} 0 ${SV.f(ex)} ${SV.f(ey)}" fill="none" stroke="${c}" stroke-width="2.2"/>`;
+    if(t!==''&&t!==undefined){const m=(a1+a2)/2,co=Math.cos(rad(m));const mx=cx+lr*co,my=cy-lr*Math.sin(rad(m));s+=SV.txt(mx,my+4,t,{c,s:sz,a:co>0.35?'start':co<-0.35?'end':'middle'});}
+    return s;
+  },
+  ang(a,b){const d=Math.atan2(-(b[1]-a[1]),b[0]-a[0])*180/Math.PI;return (d+360)%360;},
+  wedge(V,P1,P2,r,o){let d1=SV.ang(V,P1),d2=SV.ang(V,P2);let diff=((d2-d1+540)%360)-180;if(diff<0){d1=d2;diff=-diff;}return SV.arc(V[0],V[1],r,d1,d1+diff,o);},
+  inter(p,d1,q,d2){const det=-d1[0]*d2[1]+d2[0]*d1[1];const s=(-(q[0]-p[0])*d2[1]+d2[0]*(q[1]-p[1]))/det;return [p[0]+s*d1[0],p[1]+s*d1[1]];}
+};
+
+/* rays from a common point O (linear pair / intersecting lines / bisectors) */
+function dRays(rs,arcs=[],note=''){
+  const cx=160,cy=96;let s='';
+  arcs.forEach(a=>{s+=SV.arc(cx,cy,a.r||28,a.a1,a.a2,{c:a.c||'#7c3aed',t:a.t||'',lr:a.lr||((a.r||28)+16),sz:a.sz||12.5});});
+  rs.forEach(([n,a])=>{
+    const [vx,vy]=SV.vec(a);
+    const len=Math.min(105/Math.max(Math.abs(vx),1e-6),62/Math.max(Math.abs(vy),1e-6));
+    const ex=cx+vx*len,ey=cy+vy*len;
+    s+=SV.line(cx,cy,ex,ey,{ah:1});
+    s+=SV.txt(ex+vx*13,ey+vy*13+5,n,{s:15});
+  });
+  const angs=rs.map(r=>r[1]%360).sort((x,y)=>x-y);let best=0,bm=270;
+  angs.forEach((a,i)=>{const nx=i+1<angs.length?angs[i+1]:angs[0]+360;const g=nx-a;if(g>best){best=g;bm=a+g/2;}});
+  const [ox,oy]=SV.vec(bm);
+  s+=SV.dot(cx,cy)+SV.txt(cx+ox*15,cy+oy*15+5,'O',{s:14,c:'#be123c'});
+  return SV.wrap(s,note);
+}
+
+/* parallel lines AB, CD and transversal through P (on AB) and Q (on CD) */
+function dPar(t,labels={},note='',extra=null){
+  const yU=55,yL=145,px=190,dx=(yL-yU)/Math.tan(rad(t));
+  const P=[px,yU],Q=[px-dx,yL],u=SV.vec(t);let s='';
+  const spec={1:[P,t,180],2:[P,0,t],3:[P,180,180+t],4:[P,180+t,360],5:[Q,t,180],6:[Q,0,t],7:[Q,180,180+t],8:[Q,180+t,360]};
+  Object.keys(labels).forEach(k=>{
+    const [C,a1,a2]=spec[k];const lab=labels[k];const o=typeof lab==='object'?lab:{t:lab};
+    s+=SV.arc(C[0],C[1],17,a1,a2,{c:o.c||'#7c3aed',t:o.t,lr:o.lr||(String(o.t).length>3?42:30),sz:11.5});
+  });
+  s+=SV.line(20,yU,300,yU,{ah:2})+SV.line(20,yL,300,yL,{ah:2});
+  s+=SV.par(262,yU)+SV.par(262,yL);
+  const T=[P[0]+34*u[0],P[1]+34*u[1]],U=[Q[0]-34*u[0],Q[1]-34*u[1]];
+  s+=SV.line(U[0],U[1],T[0],T[1],{ah:2,c:'#0f766e'});
+  if(extra)s+=extra(P,Q,t);
+  s+=SV.dot(P[0],P[1])+SV.dot(Q[0],Q[1]);
+  const m=rad((t+180)/2);
+  s+=SV.txt(P[0]+11*Math.cos(m),P[1]-11*Math.sin(m)+4,'P',{s:13,c:'#be123c'});
+  s+=SV.txt(Q[0]+11*Math.cos(m),Q[1]-11*Math.sin(m)+4,'Q',{s:13,c:'#be123c'});
+  s+=SV.txt(28,yU-9,'A',{s:15})+SV.txt(294,yU-9,'B',{s:15})+SV.txt(28,yL+19,'C',{s:15})+SV.txt(294,yL+19,'D',{s:15});
+  return SV.wrap(s,note);
+}
+
+/* triangle helpers */
+function triFromAngles(Bd,Cd,B,C){return SV.inter(B,SV.vec(Bd),C,SV.vec(180-Cd));}
+function triBase(A,B,C,D){
+  let s=`<polygon points="${A.map(SV.f).join(',')} ${B.map(SV.f).join(',')} ${C.map(SV.f).join(',')}" fill="#e0e7ff" opacity=".55"/>`;
+  s+=SV.line(B[0],B[1],C[0],C[1],{w:2.6})+SV.line(A[0],A[1],B[0],B[1],{w:2.6})+SV.line(A[0],A[1],C[0],C[1],{w:2.6});
+  if(D){s+=SV.line(C[0],C[1],D[0],D[1],{w:2.6,ah:1})+SV.dot(D[0],D[1])+SV.txt(D[0],D[1]+17,'D',{s:15});}
+  s+=SV.dot(A[0],A[1])+SV.dot(B[0],B[1])+SV.dot(C[0],C[1]);
+  s+=SV.txt(A[0],A[1]-9,'A',{s:15})+SV.txt(B[0]-9,B[1]+16,'B',{s:15})+SV.txt(C[0]+(D?0:9),C[1]+17,'C',{s:15});
+  return s;
+}
+
+/* ====================== QUESTIONS (30) ====================== */
+const ARO=['A और R दोनों सत्य हैं और R, A की सही व्याख्या है।','A और R दोनों सत्य हैं, परंतु R, A की सही व्याख्या नहीं है।','A सत्य है, परंतु R असत्य है।','A असत्य है, परंतु R सत्य है।'];
+const BLUE='#2563eb',ORG='#ea580c',GRN='#059669',VIO='#7c3aed',RED='#dc2626';
+const Q=[
+/* ---------- विषय 1 : युग्म कोण ---------- */
+{t:0,k:'f',q:'दो संलग्न कोण जब एक रैखिक युग्म (Linear Pair) बनाते हैं, तो उनके मापों का योग कितना होता है?',
+ o:['90°','180°','270°','360°'],a:1,d:null,
+ e:['रैखिक युग्म के दो संलग्न कोणों की असामान्य (non-common) भुजाएँ एक सरल रेखा बनाती हैं।','सरल रेखा पर बना कोण सीधा कोण (Straight Angle) = 180° होता है।','अतः रैखिक युग्म के कोणों का योग = 180° है।']},
+
+{t:0,k:'n',q:'आकृति में AOB एक सरल रेखा है। यदि ∠AOC = 3x और ∠BOC = 2x हो, तो x का मान ज्ञात कीजिए।',
+ o:['30°','32°','36°','40°'],a:2,
+ d:()=>dRays([['A',180],['C',72],['B',0]],[{a1:72,a2:180,t:'3x',c:BLUE,r:30,lr:46},{a1:0,a2:72,t:'2x',c:ORG,r:30,lr:46}]),
+ e:['∠AOC और ∠BOC रैखिक युग्म हैं, अतः ∠AOC + ∠BOC = 180°।','3x + 2x = 180° ⇒ 5x = 180°','x = 180° ÷ 5 = 36°','जाँच: 3x = 108°, 2x = 72° और 108° + 72° = 180° ✓']},
+
+{t:0,k:'n',q:'आकृति में रेखाएँ AB और CD बिंदु O पर प्रतिच्छेद करती हैं। यदि ∠AOC = 70° है, तो ∠AOD का मान ज्ञात कीजिए।',
+ o:['110°','70°','100°','120°'],a:0,
+ d:()=>dRays([['A',160],['C',90],['B',340],['D',270]],[{a1:90,a2:160,t:'70°',c:BLUE,r:30,lr:46},{a1:160,a2:270,t:'?',c:ORG,r:30,lr:44}]),
+ e:['CD एक सरल रेखा है और किरण OA उस पर खड़ी है, इसलिए ∠AOC और ∠AOD रैखिक युग्म हैं।','∠AOC + ∠AOD = 180°','70° + ∠AOD = 180°','∠AOD = 180° − 70° = 110°']},
+
+{t:0,k:'p',q:'शीर्षाभिमुख कोणों का प्रमेय (∠AOC = ∠BOD) सिद्ध करते समय रैखिक युग्म से ∠AOC + ∠COB = 180° तथा ∠COB + ∠BOD = 180° प्राप्त होता है। अतः ∠AOC + ∠COB = ∠COB + ∠BOD। अंतिम चरण में ∠AOC = ∠BOD निष्कर्ष किस क्रिया से निकलता है?',
+ o:['दोनों पक्षों में ∠COB जोड़ने से','दोनों पक्षों को ∠COB से गुणा करने से','दोनों पक्षों को ∠COB से भाग देने से','दोनों पक्षों में से समान राशि ∠COB घटाने से'],a:3,
+ d:()=>dRays([['A',160],['C',90],['B',340],['D',270]],[{a1:90,a2:160,t:'∠AOC',c:BLUE,r:26,lr:48},{a1:270,a2:340,t:'∠BOD',c:BLUE,r:26,lr:48}],'शीर्षाभिमुख कोण: ∠AOC और ∠BOD'),
+ e:['AB सरल रेखा है और OC उस पर खड़ी किरण है ⇒ ∠AOC + ∠COB = 180° ...(i)','CD सरल रेखा है और OB उस पर खड़ी किरण है ⇒ ∠COB + ∠BOD = 180° ...(ii)','(i) और (ii) से: ∠AOC + ∠COB = ∠COB + ∠BOD','दोनों पक्षों से समान राशि ∠COB घटाने पर ∠AOC = ∠BOD (बराबर राशियों में से बराबर राशियाँ घटाने पर शेष बराबर रहते हैं)।']},
+
+{t:0,k:'n',q:'एक कोण अपने पूरक कोण का दोगुना है। वह कोण ज्ञात कीजिए।',
+ o:['45°','60°','30°','120°'],a:1,d:null,
+ e:['माना कोण = x°, तो उसका पूरक कोण = (90° − x)°','प्रश्नानुसार x = 2(90° − x) = 180° − 2x','3x = 180° ⇒ x = 60°','जाँच: पूरक कोण = 30° और 60° = 2 × 30° ✓']},
+
+{t:0,k:'n',q:'दो संपूरक कोणों में से एक दूसरे से 40° अधिक है। बड़ा कोण ज्ञात कीजिए।',
+ o:['110°','100°','120°','70°'],a:0,d:null,
+ e:['माना छोटा कोण = x°, तो बड़ा कोण = (x + 40)°','संपूरक कोणों का योग 180° होता है: x + (x + 40) = 180°','2x = 140° ⇒ x = 70°','बड़ा कोण = 70° + 40° = 110°']},
+
+{t:0,k:'ar',q:'अभिकथन (A): संपूरक कोणों का प्रत्येक युग्म एक रैखिक युग्म होता है।<br>कारण (R): रैखिक युग्म के दोनों कोणों का योग 180° होता है।<br>सही विकल्प चुनिए:',
+ o:ARO,a:3,d:null,
+ e:['कारण (R) सत्य है: रैखिक युग्म के कोणों का योग 180° होता है।','अभिकथन (A) असत्य है: संपूरक होने के लिए केवल योग 180° होना चाहिए, परंतु रैखिक युग्म के लिए कोणों का संलग्न होना भी आवश्यक है (एक उभयनिष्ठ भुजा तथा शेष भुजाएँ विपरीत किरणें)।','उदाहरण: 100° और 80° के दो अलग-अलग (असंलग्न) कोण संपूरक हैं, पर रैखिक युग्म नहीं।','अतः A असत्य और R सत्य ⇒ विकल्प (D)।']},
+
+{t:0,k:'n',q:'आकृति में AOB एक सरल रेखा है। यदि ∠AOC = 40° और ∠DOB = 60° हो, तो ∠COD का मान ज्ञात कीजिए।',
+ o:['70°','90°','80°','100°'],a:2,
+ d:()=>dRays([['A',180],['C',140],['D',60],['B',0]],[{a1:140,a2:180,t:'40°',c:BLUE,r:30,lr:46},{a1:60,a2:140,t:'?',c:ORG,r:30,lr:40},{a1:0,a2:60,t:'60°',c:GRN,r:30,lr:46}]),
+ e:['AOB सरल रेखा है, अतः इस पर बने कोणों का योग 180° होगा।','∠AOC + ∠COD + ∠DOB = 180°','40° + ∠COD + 60° = 180°','∠COD = 180° − 100° = 80°']},
+
+{t:0,k:'n',q:'आकृति में AOB एक सरल रेखा है। OP, ∠AOC का समद्विभाजक तथा OQ, ∠BOC का समद्विभाजक है। ∠POQ का मान ज्ञात कीजिए।',
+ o:['90°','45°','60°','180°'],a:0,
+ d:()=>dRays([['A',180],['P',145],['C',110],['Q',55],['B',0]],[{a1:145,a2:180,t:'x',c:BLUE,r:24,lr:36},{a1:110,a2:145,t:'x',c:BLUE,r:24,lr:36},{a1:55,a2:110,t:'y',c:GRN,r:24,lr:36},{a1:0,a2:55,t:'y',c:GRN,r:24,lr:36},{a1:55,a2:145,t:'?',c:ORG,r:50,lr:64}],'OP, OQ समद्विभाजक हैं'),
+ e:['माना ∠AOP = ∠POC = x और ∠COQ = ∠QOB = y (समद्विभाजक होने से)।','AOB सरल रेखा है, अतः 2x + 2y = 180° ⇒ x + y = 90°।','∠POQ = ∠POC + ∠COQ = x + y','∴ ∠POQ = 90° (रैखिक युग्म के कोणों के समद्विभाजक परस्पर लंबवत होते हैं)।']},
+
+{t:0,k:'n',q:'आकृति में AB और CD बिंदु O पर प्रतिच्छेद करती हैं। यदि ∠AOC + ∠BOD = 130° है, तो ∠AOD का मान ज्ञात कीजिए।',
+ o:['65°','130°','115°','125°'],a:2,
+ d:()=>dRays([['A',155],['C',90],['B',335],['D',270]],[{a1:90,a2:155,t:'∠AOC',c:BLUE,r:26,lr:46},{a1:270,a2:335,t:'∠BOD',c:BLUE,r:26,lr:46},{a1:155,a2:270,t:'?',c:ORG,r:26,lr:44}],'∠AOC + ∠BOD = 130°'),
+ e:['AB और CD प्रतिच्छेद करती हैं, अतः शीर्षाभिमुख कोण बराबर हैं: ∠AOC = ∠BOD।','∠AOC + ∠BOD = 130° ⇒ 2∠AOC = 130° ⇒ ∠AOC = 65°','∠AOC और ∠AOD रैखिक युग्म हैं।','∠AOD = 180° − 65° = 115°']},
+
+/* ---------- विषय 2 : समांतर रेखाएँ व तिर्यक रेखा ---------- */
+{t:1,k:'f',q:'आकृति में AB ∥ CD है तथा PQ तिर्यक रेखा है। ∠3 और ∠6 किस प्रकार का कोण-युग्म बनाते हैं?',
+ o:['संगत कोण','तिर्यक रेखा के एक ही ओर के अंतः कोण','शीर्षाभिमुख कोण','एकांतर अंतः कोण'],a:3,
+ d:()=>dPar(60,{1:'1',2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',8:'8'},'AB ∥ CD, तिर्यक रेखा PQ'),
+ e:['∠3 समांतर रेखाओं के बीच (अंतः) तथा तिर्यक रेखा के बाईं ओर है।','∠6 भी समांतर रेखाओं के बीच (अंतः) है, पर तिर्यक रेखा के दाईं ओर है।','दोनों अंतः कोण तिर्यक रेखा के विपरीत ओर हैं ⇒ एकांतर अंतः कोण।','AB ∥ CD होने पर एकांतर अंतः कोण बराबर होते हैं: ∠3 = ∠6।']},
+
+{t:1,k:'n',q:'आकृति में AB ∥ CD है। यदि ∠2 = 70° हो, तो ∠8 का मान ज्ञात कीजिए।',
+ o:['110°','70°','90°','100°'],a:0,
+ d:()=>dPar(70,{1:'1',2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',8:'8'},'∠2 = 70°, ∠8 = ?'),
+ e:['AB ∥ CD होने से संगत कोण बराबर हैं: ∠6 = ∠2 = 70°।','Q पर ∠6 और ∠8 रैखिक युग्म बनाते हैं (उभयनिष्ठ भुजा QD तथा शेष भुजाएँ परस्पर विपरीत किरणें)।','∠8 = 180° − ∠6 = 180° − 70° = 110°']},
+
+{t:1,k:'n',q:'आकृति में AB ∥ CD है। x का मान ज्ञात कीजिए।',
+ o:['25','30','35','40'],a:1,
+ d:()=>dPar(70,{3:{t:'(2x+10)°'},6:{t:'(3x−20)°'}},'AB ∥ CD'),
+ e:['दिए गए दोनों कोण समांतर रेखाओं के बीच तथा तिर्यक रेखा के विपरीत ओर हैं, अतः एकांतर अंतः कोण हैं।','एकांतर अंतः कोण बराबर होते हैं: 2x + 10 = 3x − 20','10 + 20 = 3x − 2x ⇒ x = 30','जाँच: 2(30)+10 = 70° और 3(30)−20 = 70° ✓']},
+
+{t:1,k:'n',q:'आकृति में AB ∥ CD है। x का मान ज्ञात कीजिए।',
+ o:['30','36','32','40'],a:2,
+ d:()=>dPar(79,{3:{t:'(2x+15)°'},5:{t:'(3x+5)°'}},'AB ∥ CD'),
+ e:['दोनों कोण समांतर रेखाओं के बीच तथा तिर्यक रेखा के एक ही ओर (बाईं ओर) हैं ⇒ तिर्यक रेखा के एक ही ओर के अंतः कोण।','इनका योग 180° होता है: (2x + 15) + (3x + 5) = 180','5x + 20 = 180 ⇒ 5x = 160 ⇒ x = 32','जाँच: 2(32)+15 = 79°, 3(32)+5 = 101° और 79° + 101° = 180° ✓']},
+
+{t:1,k:'n',q:'दो समांतर रेखाओं को एक तिर्यक रेखा काटती है। तिर्यक रेखा के एक ही ओर के अंतः कोणों का अनुपात 2 : 3 है। उनमें से छोटा कोण कितना है?',
+ o:['60°','72°','80°','108°'],a:1,d:null,
+ e:['माना एक ही ओर के अंतः कोण 2k और 3k हैं।','समांतर रेखाओं के लिए ये कोण संपूरक होते हैं: 2k + 3k = 180°','5k = 180° ⇒ k = 36°','छोटा कोण = 2 × 36° = 72° (और बड़ा कोण = 108°)']},
+
+{t:1,k:'ar',q:'अभिकथन (A): यदि AB ∥ CD हो और PQ तिर्यक रेखा हो, तो तिर्यक रेखा के एक ही ओर के अंतः कोण संपूरक (योग 180°) होते हैं।<br>कारण (R): दो समांतर रेखाओं को तिर्यक रेखा काटे, तो एकांतर अंतः कोण संपूरक होते हैं।<br>सही विकल्प चुनिए:',
+ o:ARO,a:2,d:null,
+ e:['अभिकथन (A) सत्य है: जैसे ∠3 = ∠7 (संगत कोण) और ∠7 + ∠5 = 180° (रैखिक युग्म) ⇒ ∠3 + ∠5 = 180°।','कारण (R) असत्य है: समांतर रेखाओं के एकांतर अंतः कोण संपूरक नहीं, बल्कि बराबर होते हैं।','अतः A सत्य और R असत्य ⇒ विकल्प (C)।']},
+
+{t:1,k:'p',q:'आकृति में AB ∥ CD तथा PQ तिर्यक रेखा है। तिर्यक रेखा के एक ही ओर के अंतः कोणों ∠BPQ और ∠PQD के समद्विभाजक परस्पर बिंदु R पर मिलते हैं। ∠PRQ का मान ज्ञात कीजिए।',
+ o:['90°','60°','45°','180°'],a:0,
+ d:()=>dPar(60,{4:{t:''},6:{t:''}},'PR, ∠BPQ का और QR, ∠PQD का समद्विभाजक है',(P,Q,t)=>{const R=SV.inter(P,SV.vec(270+t/2),Q,SV.vec(t/2));return SV.line(P[0],P[1],R[0],R[1],{c:RED,w:2.2})+SV.line(Q[0],Q[1],R[0],R[1],{c:RED,w:2.2})+SV.dot(R[0],R[1],RED)+SV.txt(R[0]+9,R[1]+4,'R',{a:'start',s:14,c:RED});}),
+ e:['AB ∥ CD, अतः तिर्यक रेखा के एक ही ओर के अंतः कोणों का योग 180°: ∠BPQ + ∠PQD = 180°।','PR और QR समद्विभाजक हैं: ∠RPQ = ½∠BPQ तथा ∠RQP = ½∠PQD।','∠RPQ + ∠RQP = ½(∠BPQ + ∠PQD) = ½ × 180° = 90°','त्रिभुज PRQ में: ∠PRQ = 180° − 90° = 90°']},
+
+{t:1,k:'n',q:'आकृति में AB ∥ CD, ∠BAE = 40° तथा ∠AEC = 95° है। ∠DCE का मान ज्ञात कीजिए।',
+ o:['45°','65°','135°','55°'],a:3,
+ d:()=>{const yU=45,yL=155,A=[130,yU],C=[110,yL];const E=SV.inter(A,SV.vec(-40),C,SV.vec(55));let s='';
+   s+=SV.line(30,yU,300,yU,{ah:2})+SV.line(30,yL,300,yL,{ah:2})+SV.par(262,yU)+SV.par(262,yL);
+   s+=SV.line(A[0],A[1],E[0],E[1],{c:'#0f766e'})+SV.line(C[0],C[1],E[0],E[1],{c:'#0f766e'});
+   s+=SV.arc(A[0],A[1],22,-40,0,{c:BLUE,t:'40°',lr:36})+SV.arc(C[0],C[1],22,0,55,{c:ORG,t:'?',lr:36})+SV.wedge(E,A,C,18,{c:GRN,t:'95°',lr:36});
+   s+=SV.dot(A[0],A[1])+SV.dot(C[0],C[1])+SV.dot(E[0],E[1]);
+   s+=SV.txt(A[0],yU-9,'A',{s:15})+SV.txt(296,yU-9,'B',{s:15})+SV.txt(C[0],yL+19,'C',{s:15})+SV.txt(296,yL+19,'D',{s:15})+SV.txt(E[0]+13,E[1]+5,'E',{s:15,a:'start'});
+   return SV.wrap(s,'AB ∥ CD');},
+ e:['E से होकर AB (और CD) के समांतर रेखा GE खींचिए (G, E के बाईं ओर)।','AB ∥ GE और AE तिर्यक रेखा ⇒ ∠AEG = ∠BAE = 40° (एकांतर अंतः कोण)।','CD ∥ GE और CE तिर्यक रेखा ⇒ ∠GEC = ∠DCE (एकांतर अंतः कोण)।','∠AEC = ∠AEG + ∠GEC ⇒ 95° = 40° + ∠DCE','∠DCE = 95° − 40° = 55°']},
+
+{t:1,k:'p',q:'दो समांतर रेखाओं को एक तिर्यक रेखा काटती है। एकांतर अंतः कोणों के समद्विभाजक परस्पर कैसे होते हैं?',
+ o:['परस्पर लंबवत','परस्पर समांतर','परस्पर 45° पर झुके','एक बिंदु पर प्रतिच्छेद करने वाले (प्रतिच्छेदी)'],a:1,d:null,
+ e:['माना AB ∥ CD और तिर्यक रेखा PQ, AB को P पर तथा CD को Q पर काटती है। एकांतर अंतः कोण ∠BPQ = ∠PQC (बराबर)।','समद्विभाजक बनाने पर आधे-आधे कोण भी बराबर होंगे: ½∠BPQ = ½∠PQC।','दोनों समद्विभाजकों के साथ तिर्यक रेखा PQ द्वारा बने एकांतर कोण बराबर हैं।','एकांतर कोण बराबर हों तो रेखाएँ समांतर होती हैं (विलोम), अतः समद्विभाजक परस्पर समांतर हैं।']},
+
+{t:1,k:'n',q:'आकृति में AB ∥ CD है। ∠6 का मान ज्ञात कीजिए।',
+ o:['70°','60°','80°','110°'],a:0,
+ d:()=>dPar(70,{1:{t:'(4x+10)°'},6:{t:'(2x+20)°'}},'AB ∥ CD'),
+ e:['AB ∥ CD, अतः संगत कोण बराबर: ∠1 = ∠5।','Q पर ∠5 और ∠6 रैखिक युग्म हैं: ∠5 + ∠6 = 180°, इसलिए ∠1 + ∠6 = 180°।','(4x + 10) + (2x + 20) = 180 ⇒ 6x = 150 ⇒ x = 25','∠6 = 2(25) + 20 = 70° (और ∠1 = 4(25)+10 = 110°)']},
+
+/* ---------- विषय 3 : त्रिभुज के कोण-प्रमेय ---------- */
+{t:2,k:'f',q:'त्रिभुज ABC की भुजा BC को बिंदु D तक बढ़ाने पर बहिष्कोण ∠ACD बनता है। यह बहिष्कोण किसके बराबर होता है?',
+ o:['संलग्न अंतः कोण ∠ACB के','दोनों अंतःविमुख कोणों ∠A और ∠B के योग के','तीनों अंतः कोणों के योग के','180° के'],a:1,
+ d:()=>{const A=[120,45],B=[60,150],C=[190,150],D=[290,150];let s=triBase(A,B,C,D);
+   s+=SV.wedge(A,B,C,24,{c:BLUE,t:'∠A',lr:44})+SV.wedge(B,A,C,26,{c:GRN,t:'∠B',lr:44})+SV.wedge(C,A,B,18,{c:VIO,t:'∠C',lr:34})+SV.wedge(C,A,D,32,{c:ORG,t:'∠ACD',lr:48});
+   return SV.wrap(s,'BC को D तक बढ़ाया गया');},
+ e:['∠ACB + ∠ACD = 180° (रैखिक युग्म, क्योंकि B–C–D एक सरल रेखा है)।','त्रिभुज ABC में ∠A + ∠B + ∠ACB = 180° (कोण योग गुण)।','दोनों समीकरणों की तुलना से ∠ACD = ∠A + ∠B।','अतः बहिष्कोण अपने दोनों अंतःविमुख कोणों के योग के बराबर होता है (बहिष्कोण प्रमेय)।']},
+
+{t:2,k:'n',q:'एक त्रिभुज के कोणों का अनुपात 2 : 3 : 4 है। उस त्रिभुज का सबसे बड़ा कोण ज्ञात कीजिए।',
+ o:['60°','70°','80°','90°'],a:2,d:null,
+ e:['माना कोण 2k, 3k और 4k हैं।','कोण योग गुण: 2k + 3k + 4k = 180° ⇒ 9k = 180° ⇒ k = 20°','कोण = 40°, 60°, 80°','सबसे बड़ा कोण = 4k = 80°']},
+
+{t:2,k:'n',q:'आकृति में त्रिभुज ABC के कोण ∠A = (x + 10)°, ∠B = (2x − 5)° तथा ∠C = (3x + 25)° हैं। त्रिभुज का सबसे बड़ा कोण ज्ञात कीजिए।',
+ o:['90°','105°','110°','100°'],a:3,
+ d:()=>{const A=[160,35],B=[40,150],C=[280,150];let s=triBase(A,B,C,null);
+   s+=SV.wedge(A,B,C,26,{c:BLUE,t:'(x+10)°',lr:56,sz:12})+SV.wedge(B,A,C,26,{c:GRN,t:'(2x−5)°',lr:44,sz:12})+SV.wedge(C,A,B,26,{c:ORG,t:'(3x+25)°',lr:44,sz:12});
+   return SV.wrap(s,'(आकृति मापनी के अनुसार नहीं)');},
+ e:['त्रिभुज के तीनों कोणों का योग 180° होता है।','(x + 10) + (2x − 5) + (3x + 25) = 180 ⇒ 6x + 30 = 180','6x = 150 ⇒ x = 25','∠A = 35°, ∠B = 45°, ∠C = 3(25) + 25 = 100°','सबसे बड़ा कोण ∠C = 100° है।']},
+
+{t:2,k:'n',q:'आकृति में त्रिभुज ABC की भुजा BC को D तक बढ़ाया गया है। यदि ∠BAC = 70° और बहिष्कोण ∠ACD = 120° हो, तो ∠ABC ज्ञात कीजिए।',
+ o:['50°','40°','60°','70°'],a:0,
+ d:()=>{const B=[50,150],C=[190,150],D=[290,150];const A=triFromAngles(50,60,B,C);let s=triBase(A,B,C,D);
+   s+=SV.wedge(A,B,C,24,{c:BLUE,t:'70°',lr:44})+SV.wedge(B,A,C,26,{c:GRN,t:'?',lr:44})+SV.wedge(C,A,D,30,{c:ORG,t:'120°',lr:48});
+   return SV.wrap(s);},
+ e:['बहिष्कोण प्रमेय: बहिष्कोण = दोनों अंतःविमुख कोणों का योग।','∠ACD = ∠BAC + ∠ABC','120° = 70° + ∠ABC','∠ABC = 120° − 70° = 50°','जाँच: ∠ACB = 180° − 120° = 60° और 70° + 50° + 60° = 180° ✓']},
+
+{t:2,k:'n',q:'त्रिभुज ABC के शीर्ष A और B पर (प्रत्येक शीर्ष पर एक) बने बहिष्कोण क्रमशः 110° और 130° हैं। ∠C का मान ज्ञात कीजिए।',
+ o:['50°','70°','120°','60°'],a:3,d:null,
+ e:['बहिष्कोण + संलग्न अंतः कोण = 180° (रैखिक युग्म)।','∠A = 180° − 110° = 70°','∠B = 180° − 130° = 50°','∠C = 180° − (70° + 50°) = 60°']},
+
+{t:2,k:'n',q:'त्रिभुज ABC में ∠A = 70° है। ∠B और ∠C के समद्विभाजक परस्पर बिंदु O पर मिलते हैं। ∠BOC का मान ज्ञात कीजिए।',
+ o:['110°','125°','135°','145°'],a:1,
+ d:()=>{const B=[80,150],C=[230,150];const A=triFromAngles(60,50,B,C);const O=SV.inter(B,SV.vec(30),C,SV.vec(155));let s=triBase(A,B,C,null);
+   s+=SV.line(B[0],B[1],O[0],O[1],{c:RED,w:2.2})+SV.line(C[0],C[1],O[0],O[1],{c:RED,w:2.2})+SV.dot(O[0],O[1],RED)+SV.txt(O[0],O[1]-9,'O',{c:RED,s:14});
+   s+=SV.wedge(A,B,C,22,{c:BLUE,t:'70°',lr:42});
+   s+=SV.arc(B[0],B[1],24,0,30,{c:GRN})+SV.arc(B[0],B[1],32,30,60,{c:GRN});
+   s+=SV.arc(C[0],C[1],24,155,180,{c:GRN})+SV.arc(C[0],C[1],32,130,155,{c:GRN});
+   s+=SV.wedge(O,B,C,16,{c:ORG,t:'?',lr:30});
+   return SV.wrap(s,'BO, CO क्रमशः ∠B, ∠C के समद्विभाजक');},
+ e:['∠B + ∠C = 180° − ∠A = 180° − 70° = 110°','∠OBC = ½∠B और ∠OCB = ½∠C ⇒ ∠OBC + ∠OCB = ½ × 110° = 55°','त्रिभुज OBC में: ∠BOC = 180° − 55° = 125°','(सूत्र: ∠BOC = 90° + ½∠A = 90° + 35° = 125° ✓)']},
+
+{t:2,k:'n',q:'आकृति में DE ∥ BC है; D भुजा AB पर तथा E भुजा AC पर है। यदि ∠ADE = 60° और ∠ACB = 50° हो, तो ∠BAC ज्ञात कीजिए।',
+ o:['60°','80°','70°','50°'],a:2,
+ d:()=>{const B=[85,150],C=[235,150];const A=triFromAngles(60,50,B,C);const f=.55;
+   const D=[B[0]+f*(A[0]-B[0]),B[1]+f*(A[1]-B[1])],E=[C[0]+f*(A[0]-C[0]),C[1]+f*(A[1]-C[1])];
+   let s=triBase(A,B,C,null);
+   s+=SV.line(D[0],D[1],E[0],E[1],{c:'#0f766e',w:2.6})+SV.dot(D[0],D[1])+SV.dot(E[0],E[1])+SV.par((D[0]+E[0])/2+3,D[1])+SV.par((B[0]+C[0])/2+3,B[1]);
+   s+=SV.txt(D[0]-12,D[1]+4,'D',{s:15})+SV.txt(E[0]+12,E[1]+4,'E',{s:15});
+   s+=SV.arc(D[0],D[1],22,0,60,{c:GRN,t:'60°',lr:38})+SV.arc(C[0],C[1],22,130,180,{c:ORG,t:'50°',lr:40})+SV.wedge(A,B,C,20,{c:BLUE,t:'?',lr:36});
+   return SV.wrap(s,'DE ∥ BC');},
+ e:['DE ∥ BC और AB तिर्यक रेखा है ⇒ ∠ABC = ∠ADE = 60° (संगत कोण)।','त्रिभुज ABC में कोण योग गुण: ∠A + ∠B + ∠C = 180°','∠A = 180° − 60° − 50°','∠BAC = 70°']},
+
+{t:2,k:'ar',q:'अभिकथन (A): किसी त्रिभुज में अधिकतम एक ही अधिक कोण (90° से बड़ा कोण) हो सकता है।<br>कारण (R): त्रिभुज के तीनों अंतः कोणों का योग 180° होता है।<br>सही विकल्प चुनिए:',
+ o:ARO,a:0,d:null,
+ e:['यदि किसी त्रिभुज में दो कोण अधिक कोण (प्रत्येक > 90°) हों, तो केवल उन दोनों का योग ही 180° से अधिक हो जाएगा।','यह कोण योग गुण (तीनों कोणों का योग 180°) के विरुद्ध है, इसलिए A सत्य है।','R भी सत्य है और वही A की सही व्याख्या देता है ⇒ विकल्प (A)।']},
+
+{t:2,k:'ar',q:'अभिकथन (A): समबाहु त्रिभुज का प्रत्येक अंतः कोण 60° होता है।<br>कारण (R): त्रिभुज का बहिष्कोण उसके दोनों अंतःविमुख कोणों के योग के बराबर होता है।<br>सही विकल्प चुनिए:',
+ o:ARO,a:1,d:null,
+ e:['A सत्य: समबाहु त्रिभुज के तीनों कोण बराबर होते हैं और योग 180° है, अतः प्रत्येक = 180° ÷ 3 = 60°।','R भी सत्य है: बहिष्कोण = दोनों अंतःविमुख कोणों का योग (बहिष्कोण प्रमेय)।','परंतु A का कारण तीनों कोणों की समानता और कोण योग गुण है, बहिष्कोण प्रमेय नहीं ⇒ R, A की सही व्याख्या नहीं है ⇒ विकल्प (B)।']},
+
+{t:2,k:'p',q:'त्रिभुज ABC के कोण योग गुण को सिद्ध करने के लिए शीर्ष A से BC के समांतर रेखा PAQ खींची गई है (आकृति)। प्रमाण में ∠PAB = ∠ABC किस कारण से होता है?',
+ o:['संगत कोण','शीर्षाभिमुख कोण','रैखिक युग्म','एकांतर अंतः कोण'],a:3,
+ d:()=>{const A=[160,60],B=[70,150],C=[250,150],P=[24,60],Qp=[296,60];let s='';
+   s+=SV.line(P[0],P[1],Qp[0],Qp[1],{c:'#0f766e',ah:2})+SV.txt(P[0],P[1]-10,'P',{s:15})+SV.txt(Qp[0],Qp[1]-10,'Q',{s:15});
+   s+=triBase(A,B,C,null);
+   s+=SV.par(75,60)+SV.par(160,150);
+   s+=SV.arc(A[0],A[1],20,180,225,{c:BLUE,t:'1',lr:33})+SV.arc(A[0],A[1],20,225,315,{c:GRN,t:'2',lr:33})+SV.arc(A[0],A[1],20,315,360,{c:ORG,t:'3',lr:33});
+   s+=SV.wedge(B,A,C,24,{c:BLUE,t:'∠B',lr:42})+SV.wedge(C,A,B,24,{c:ORG,t:'∠C',lr:42});
+   return SV.wrap(s,'PAQ ∥ BC');},
+ e:['PQ ∥ BC और AB तिर्यक रेखा है।','∠PAB (समांतर रेखाओं के बीच, AB के बाईं ओर) तथा ∠ABC (समांतर रेखाओं के बीच, AB के दाईं ओर) एकांतर अंतः कोण हैं ⇒ ∠PAB = ∠ABC।','इसी प्रकार ∠QAC = ∠ACB (एकांतर अंतः कोण)।','सरल रेखा PQ पर: ∠PAB + ∠BAC + ∠QAC = 180° ⇒ ∠B + ∠A + ∠C = 180°।']}
+];
+if(Q.length!==N) console.error('प्रश्नों की संख्या 30 नहीं है:',Q.length);
+
+/* ====================== STATE & STORAGE ====================== */
+let S=null,endAt=0,tickId=null,gateId=null,lastSavedRem=-1;
+function newSession(name){return{name,answers:Array(N).fill(null),marked:Array(N).fill(false),visited:Array(N).fill(false),cur:0,remaining:TOTAL_SEC,status:'running'};}
+function save(){if(!S||S.status!=='running')return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
+function loadSaved(){
+  try{
+    const r=JSON.parse(localStorage.getItem(KEY));
+    if(r&&r.status==='running'&&Array.isArray(r.answers)&&r.answers.length===N&&Array.isArray(r.marked)&&r.marked.length===N&&typeof r.remaining==='number'){
+      if(!Array.isArray(r.visited)||r.visited.length!==N)r.visited=Array(N).fill(false);
+      r.cur=Math.min(Math.max(+r.cur||0,0),N-1);r.remaining=Math.min(Math.max(r.remaining,0),TOTAL_SEC);return r;
+    }
+  }catch(e){}
+  return null;
+}
+const isOpen=()=>Date.now()>=START_TIME||sessionStorage.getItem(BYPASS_KEY)==='1';
+
+/* ====================== UI utilities ====================== */
+function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.add('hidden'),ms);}
+function fmt(s){const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+function fmtLong(s){return `${Math.floor(s/60)} मिनट ${s%60} सेकंड`;}
+function showScreen(id){
+  ['gate','welcome','test','result'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));
+  const t=$('#timerBox');t.classList.toggle('hidden',id!=='test');t.classList.toggle('flex',id==='test');
+  $('#btn3d').classList.toggle('hidden',id==='test');
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+}
+function ask(title,msg,ok,cb){
+  $('#cfmT').textContent=title;$('#cfmM').innerHTML=msg;$('#cfmYes').textContent=ok;
+  const m=$('#cfm');m.classList.remove('hidden');m.classList.add('flex');
+  $('#cfmNo').onclick=()=>{closeAsk();};
+  $('#cfmYes').onclick=()=>{closeAsk();cb();};
+}
+function closeAsk(){const m=$('#cfm');m.classList.add('hidden');m.classList.remove('flex');}
+
+/* ====================== GATE ====================== */
+function showGate(){
+  showScreen('gate');clearInterval(gateId);
+  const draw=()=>{
+    let d=START_TIME-Date.now();
+    if(d<=0||isOpen()){clearInterval(gateId);showWelcome();toast('✅ टेस्ट अब उपलब्ध है!');return;}
+    d=Math.floor(d/1000);
+    const parts=[['दिन',Math.floor(d/86400)],['घंटे',Math.floor(d%86400/3600)],['मिनट',Math.floor(d%3600/60)],['सेकंड',d%60]];
+    $('#gateCount').innerHTML=parts.map(([l,v])=>`<div class="rounded-2xl bg-gradient-to-b from-indigo-600 to-violet-700 text-white py-3 shadow"><div class="text-2xl sm:text-4xl font-extrabold tabular-nums">${String(v).padStart(2,'0')}</div><div class="text-xs sm:text-sm opacity-90">${l}</div></div>`).join('');
+  };
+  draw();gateId=setInterval(draw,1000);
+}
+
+/* ====================== WELCOME ====================== */
+function showWelcome(){
+  showScreen('welcome');
+  try{$('#nameIn').value=localStorage.getItem(NAME_KEY)||'';}catch(e){}
+}
+function startTest(){
+  const name=$('#nameIn').value.trim();
+  if(!name){const i=$('#nameIn');i.classList.add('shake');i.style.borderColor='#f43f5e';setTimeout(()=>{i.classList.remove('shake');i.style.borderColor='';},900);i.focus();toast('कृपया पहले अपना नाम दर्ज करें');return;}
+  if(!isOpen()){showGate();return;}
+  try{localStorage.setItem(NAME_KEY,name);}catch(e){}
+  S=newSession(name);S.visited[0]=true;save();enterTest(S.remaining);
+}
+
+/* ====================== TEST ====================== */
+function enterTest(rem){
+  showScreen('test');
+  $('#whoAmI').textContent='👤 '+S.name;
+  renderTest();startTimer(rem);
+}
+function startTimer(rem){
+  endAt=Date.now()+rem*1000;clearInterval(tickId);lastSavedRem=-1;tickId=setInterval(tick,250);tick();
+}
+function tick(){
+  if(!S||S.status!=='running')return;
+  const rem=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  if(rem!==lastSavedRem){
+    S.remaining=rem;lastSavedRem=rem;save();
+    $('#timer').textContent=fmt(rem);
+    const tb=$('#timerBox');
+    tb.classList.toggle('timer-danger',rem<=300);tb.classList.toggle('pulse',rem<=60);
+    if(rem===300){toast('⏰ केवल 5 मिनट शेष हैं!');SFX.chime();}
+    if(rem===60){toast('⚠️ केवल 1 मिनट शेष है!');SFX.chime();}
+  }
+  if(rem<=0)submitTest(true);
+}
+function renderTest(){renderQuestion();renderPalette();renderStats();}
+function renderQuestion(){
+  const i=S.cur,q=Q[i];
+  if(q._svg===undefined)q._svg=q.d?q.d():'';
+  $('#qCard').innerHTML=`<div class="fadein">
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+      <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-sm font-extrabold">प्रश्न ${i+1} / ${N}</span>
+      <span class="px-2.5 py-1 rounded-full text-xs font-bold ${TOP_CHIP[q.t]}">${TOP_SHORT[q.t]}</span>
+      <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">${TYPE[q.k]}</span>
+      ${S.marked[i]?'<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-violet-600 text-white">🔖 पुनर्विचार हेतु चिह्नित</span>':''}
+    </div>
+    <p class="text-base sm:text-lg font-bold leading-relaxed text-slate-800">${q.q}</p>
+    ${q._svg?`<div class="my-4 p-2 rounded-2xl bg-slate-50 border border-slate-100">${q._svg}</div>`:''}
+    <div class="grid gap-2.5 mt-4" role="radiogroup" aria-label="विकल्प">
+      ${q.o.map((t,k)=>`<button type="button" data-k="${k}" data-sfx="tick" role="radio" aria-checked="${S.answers[i]===k}" class="opt ${S.answers[i]===k?'sel':''}"><span class="ltr">${LET[k]}</span><span>${t}</span></button>`).join('')}
+    </div></div>`;
+  $('#prevBtn').disabled=i===0;$('#nextBtn').disabled=i===N-1;
+  $('#markBtn').textContent=S.marked[i]?'✅ चिह्न हटाएँ':'🔖 पुनर्विचार';
+  $('#clearBtn').disabled=S.answers[i]===null;
+}
+function renderPalette(){
+  $('#palette').innerHTML=Q.map((_,i)=>{
+    let c='pal';
+    if(S.marked[i])c+=' mark';
+    if(S.answers[i]!==null)c+=' ans';
+    if(S.answers[i]===null&&!S.marked[i]&&S.visited[i])c+=' visit';
+    if(i===S.cur)c+=' cur';
+    return `<button type="button" class="${c}" data-i="${i}" aria-label="प्रश्न ${i+1}">${i+1}</button>`;
+  }).join('');
+}
+function renderStats(){
+  const a=S.answers.filter(x=>x!==null).length,m=S.marked.filter(Boolean).length;
+  $('#cAns').textContent=a;$('#cMark').textContent=m;$('#cUn').textContent=N-a;
+  $('#progBar').style.width=(a/N*100)+'%';
+  $('#progTxt').textContent=`${a}/${N} हल • ${Math.round(a/N*100)}%`;
+}
+function goTo(i){
+  if(i<0||i>=N)return;S.cur=i;S.visited[i]=true;save();renderTest();
+  $('#qCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#qCard').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||!S)return;
+  S.answers[S.cur]=+b.dataset.k;S.visited[S.cur]=true;save();renderTest();
+});
+$('#palette').addEventListener('click',e=>{const b=e.target.closest('.pal');if(b)goTo(+b.dataset.i);});
+$('#prevBtn').onclick=()=>goTo(S.cur-1);
+$('#nextBtn').onclick=()=>goTo(S.cur+1);
+$('#markBtn').onclick=()=>{S.marked[S.cur]=!S.marked[S.cur];save();renderTest();};
+$('#clearBtn').onclick=()=>{S.answers[S.cur]=null;save();renderTest();};
+$('#submitBtn').onclick=()=>{
+  const a=S.answers.filter(x=>x!==null).length,m=S.marked.filter(Boolean).length;
+  ask('टेस्ट सबमिट करें?',`आपने <b>${a}</b> प्रश्न हल किए हैं, <b>${N-a}</b> बिना हल हैं और <b>${m}</b> पुनर्विचार हेतु चिह्नित हैं।<br>सबमिट के बाद उत्तर बदले नहीं जा सकेंगे।`,'हाँ, सबमिट',()=>submitTest(false));
+};
+
+/* ====================== SUBMIT & RESULT ====================== */
+let RES=null;
+function submitTest(auto){
+  if(!S||S.status!=='running')return;
+  clearInterval(tickId);closeAsk();
+  S.status='submitted';
+  const taken=auto?TOTAL_SEC:Math.min(TOTAL_SEC,Math.max(0,TOTAL_SEC-S.remaining));
+  let correct=0,wrong=0,un=0;
+  const topics=TOP.map((n,i)=>({name:n,total:0,correct:0,wrong:0,un:0}));
+  Q.forEach((q,i)=>{
+    const t=topics[q.t];t.total++;
+    const a=S.answers[i];
+    if(a===null){un++;t.un++;}else if(a===q.a){correct++;t.correct++;}else{wrong++;t.wrong++;}
+  });
+  RES={name:S.name,answers:S.answers.slice(),correct,wrong,un,taken,topics,auto};
+  clearSaved();
+  $('#timerBox').classList.remove('timer-danger','pulse');
+  renderResult();
+  auto?SFX.alert():SFX.done();
+  if(auto)toast('⏰ समय समाप्त! टेस्ट स्वतः सबमिट हो गया।',4000);
+}
+function suggestions(r){
+  const out=[],c=r.correct;
+  if(c>=27)out.push('🌟 शानदार प्रदर्शन! अध्याय पर आपकी पकड़ बहुत मज़बूत है। अब NCERT की अतिरिक्त प्रश्नावली व प्रमाण-आधारित प्रश्नों से इसे और निखारें।');
+  else if(c>=22)out.push('🎉 बहुत बढ़िया! आप बोर्ड स्तर के बहुत करीब हैं। गलत प्रश्नों के हल ध्यान से पढ़कर छोटी-छोटी चूकें सुधार लें।');
+  else if(c>=15)out.push('👍 अच्छा प्रयास! आधार ठीक है, पर अभी सुधार की गुंजाइश है। प्रमेयों और उनके कारण (reason) को दोबारा पढ़कर अभ्यास करें।');
+  else if(c>=8)out.push('📘 निराश न हों! NCERT के उदाहरण और अभ्यास दोबारा हल करें, फिर यह टेस्ट एक बार और दें। नियमित अभ्यास से तेज़ सुधार होगा।');
+  else out.push('💪 शुरुआत ही सीखने का पहला कदम है! पहले रैखिक युग्म, शीर्षाभिमुख कोण और त्रिभुज के कोण योग की परिभाषाएँ व सूत्र याद करें, फिर 3D मॉडल की मदद से अवधारणा समझें।');
+  const arr=r.topics.map((t,i)=>({i,p:t.correct/t.total})).sort((a,b)=>a.p-b.p);
+  if(arr[0].p<0.8)out.push(`📌 सबसे अधिक अभ्यास की आवश्यकता: <b>${TOP[arr[0].i]}</b> (${Math.round(arr[0].p*100)}%)। इसके प्रश्नों का Review ध्यान से देखें।`);
+  const best=arr[arr.length-1];if(best.p>=0.7)out.push(`✅ आपका सबसे मज़बूत विषय: <b>${TOP[best.i]}</b> (${Math.round(best.p*100)}%)। इसी तरह बाकी विषयों पर भी पकड़ बनाएँ।`);
+  if(r.un>0)out.push(`⏱️ ${r.un} प्रश्न बिना हल छूटे हैं। जो प्रश्न तुरंत न आएँ, उन्हें "पुनर्विचार" से चिह्नित करके आगे बढ़ें और अंत में लौटें।`);
+  if(r.wrong>=6)out.push('🔍 गलत उत्तर अधिक हैं: विकल्प चुनने से पहले आकृति के कोण-संबंध (रैखिक युग्म / संगत / एकांतर / अंतःविमुख) पहचानें और चरण-दर-चरण लिखकर जाँचें।');
+  out.push('✍️ अंत में: नीचे दी गई "उत्तर मिलान तालिका" से अपने उत्तर और सही उत्तर match करके अपनी कॉपी पर ज़रूर नोट कर लें।');
+  return out;
+}
+function renderResult(){
+  const r=RES,acc=(r.correct+r.wrong)?Math.round(r.correct/(r.correct+r.wrong)*100):0,pct=Math.round(r.correct/N*100);
+  const grade=r.correct>=27?'A+ (उत्कृष्ट)':r.correct>=22?'A (बहुत अच्छा)':r.correct>=15?'B (अच्छा)':r.correct>=8?'C (औसत)':'D (सुधार आवश्यक)';
+  $('#result').innerHTML=`<div class="fadein space-y-5">
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-indigo-100">
+      <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-6 text-center">
+        <div class="text-sm opacity-90">🏆 स्कोरकार्ड • अध्याय 6 : रेखाएँ एवं कोण</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">${esc(r.name)}</h2>
+        ${r.auto?'<div class="mt-2 inline-block bg-rose-500 px-3 py-1 rounded-full text-xs font-bold">समय समाप्त – स्वतः सबमिट</div>':''}
+      </div>
+      <div class="p-5 sm:p-8 grid md:grid-cols-[auto_1fr] gap-6 items-center">
+        <div class="mx-auto"><div class="ring" style="--p:${pct}"><div><div><div class="text-4xl font-extrabold text-indigo-700">${r.correct}<span class="text-xl text-slate-400">/${N}</span></div><div class="text-xs font-bold text-slate-500">कुल अंक • ${pct}%</div></div></div></div></div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl bg-emerald-100 text-emerald-800 p-3"><div class="text-3xl font-extrabold">${r.correct}</div><div class="text-xs font-bold">✅ सही</div></div>
+          <div class="rounded-2xl bg-rose-100 text-rose-800 p-3"><div class="text-3xl font-extrabold">${r.wrong}</div><div class="text-xs font-bold">❌ गलत</div></div>
+          <div class="rounded-2xl bg-slate-100 text-slate-700 p-3"><div class="text-3xl font-extrabold">${r.un}</div><div class="text-xs font-bold">⬜ बिना हल</div></div>
+          <div class="rounded-2xl bg-sky-100 text-sky-800 p-3"><div class="text-3xl font-extrabold">${acc}%</div><div class="text-xs font-bold">🎯 सटीकता (Accuracy)</div></div>
+          <div class="rounded-2xl bg-amber-100 text-amber-800 p-3"><div class="text-lg font-extrabold leading-tight pt-2">${fmtLong(r.taken)}</div><div class="text-xs font-bold mt-1">⏱ लिया गया समय</div></div>
+          <div class="rounded-2xl bg-violet-100 text-violet-800 p-3"><div class="text-lg font-extrabold leading-tight pt-2">${grade}</div><div class="text-xs font-bold mt-1">🏅 ग्रेड</div></div>
+        </div>
+      </div>
+      <p class="px-6 pb-4 text-xs text-slate-500">सटीकता = सही उत्तर ÷ प्रयास किए गए प्रश्न × 100। प्रत्येक सही उत्तर के 1 अंक, नेगेटिव मार्किंग नहीं।</p>
+    </div>
+
+    <div class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-4 font-bold text-amber-900 text-center">📌 आवश्यक निर्देश: टेस्ट सबमिट करने के बाद उत्तर सही से match करके अपनी कॉपी पर ज़रूर नोट कर लें।</div>
+
+    <div class="bg-white rounded-3xl shadow p-5 sm:p-6">
+      <h3 class="text-lg font-extrabold text-indigo-700 mb-3">📊 उप-विषयवार प्रदर्शन (Topic-wise Breakdown)</h3>
+      <div class="overflow-x-auto"><table class="w-full text-sm text-center min-w-[520px]">
+        <thead><tr class="bg-indigo-50 text-indigo-800"><th class="p-2 text-left rounded-l-xl">उप-विषय</th><th class="p-2">कुल</th><th class="p-2">सही</th><th class="p-2">गलत</th><th class="p-2">छोड़े</th><th class="p-2 rounded-r-xl w-40">प्रदर्शन</th></tr></thead>
+        <tbody>${r.topics.map(t=>{const p=Math.round(t.correct/t.total*100);const col=p>=70?'bg-emerald-500':p>=40?'bg-amber-500':'bg-rose-500';return `<tr class="border-b border-slate-100"><td class="p-2 text-left font-bold">${t.name}</td><td class="p-2">${t.total}</td><td class="p-2 text-emerald-700 font-bold">${t.correct}</td><td class="p-2 text-rose-700 font-bold">${t.wrong}</td><td class="p-2 text-slate-600 font-bold">${t.un}</td><td class="p-2"><div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${col}" style="width:${p}%"></div></div><div class="text-xs font-bold mt-1">${p}%</div></td></tr>`;}).join('')}</tbody>
+      </table></div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow p-5 sm:p-6">
+      <h3 class="text-lg font-extrabold text-indigo-700 mb-3">💡 प्रदर्शन सुझाव (Performance Suggestions)</h3>
+      <ul class="space-y-2.5 text-slate-700 leading-relaxed">${suggestions(r).map(s=>`<li class="bg-indigo-50 rounded-xl p-3">${s}</li>`).join('')}</ul>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow p-5 sm:p-6">
+      <h3 class="text-lg font-extrabold text-indigo-700 mb-1">📝 उत्तर मिलान तालिका (कॉपी पर नोट करने हेतु)</h3>
+      <p class="text-xs text-slate-500 mb-3">आपका उत्तर बनाम सही उत्तर — match करके अपनी कॉपी पर लिख लें।</p>
+      <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2 text-sm">
+        ${Q.map((q,i)=>{const a=r.answers[i];const st=a===null?'bg-slate-100 text-slate-600':a===q.a?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-800';return `<div class="rounded-xl p-2 text-center ${st}"><div class="font-extrabold">प्र.${i+1}</div><div class="text-xs">आपका: <b>${a===null?'—':LET[a]}</b></div><div class="text-xs">सही: <b>${LET[q.a]}</b></div></div>`;}).join('')}
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="text-lg font-extrabold text-indigo-700">🔎 विस्तृत समीक्षा (Review)</h3>
+        <div id="filters" class="flex flex-wrap gap-2 text-sm font-bold">
+          <button data-f="all" class="btn !py-1.5 bg-indigo-600 text-white">सभी (${N})</button>
+          <button data-f="wrong" class="btn !py-1.5 bg-rose-100 text-rose-700">गलत (${r.wrong})</button>
+          <button data-f="un" class="btn !py-1.5 bg-slate-200 text-slate-700">छोड़े गए (${r.un})</button>
+        </div>
+      </div>
+      <div id="reviewList" class="space-y-4"></div>
+    </div>
+
+    <div class="flex flex-wrap gap-3 justify-center noprint pb-6">
+      <button id="open3dR" class="btn bg-fuchsia-600 text-white hover:bg-fuchsia-700">🧊 3D Study Model देखें</button>
+      <button id="printBtn" class="btn bg-slate-800 text-white hover:bg-slate-900">🖨 प्रिंट / PDF</button>
+      <button id="retakeBtn" class="btn bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white">🔁 टेस्ट दोबारा दें</button>
+    </div>
+  </div>`;
+  showScreen('result');
+  renderReview('all');
+  $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    $$('#filters button').forEach(x=>{x.classList.remove('bg-indigo-600','text-white');});
+    b.classList.add('bg-indigo-600','text-white');renderReview(b.dataset.f);});
+  $('#open3dR').onclick=openM3;
+  $('#printBtn').onclick=()=>window.print();
+  $('#retakeBtn').onclick=()=>ask('दोबारा टेस्ट दें?','वर्तमान स्कोरकार्ड हट जाएगा और आप शुरुआती पेज पर पहुँचेंगे। क्या उत्तर कॉपी पर नोट कर लिए?','हाँ, दोबारा',()=>{RES=null;S=null;Q.forEach(q=>delete q._svg);isOpen()?showWelcome():showGate();});
+}
+function renderReview(f){
+  const r=RES;let html='',cnt=0;
+  Q.forEach((q,i)=>{
+    const a=r.answers[i];const st=a===null?'un':a===q.a?'ok':'wrong';
+    if(f==='wrong'&&st!=='wrong')return;if(f==='un'&&st!=='un')return;
+    cnt++;
+    if(q._svg===undefined)q._svg=q.d?q.d():'';
+    const badge=st==='ok'?'<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white">✅ सही</span>':st==='wrong'?'<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white">❌ गलत</span>':'<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-500 text-white">⬜ छोड़ा गया</span>';
+    html+=`<article class="rounded-2xl border-2 ${st==='ok'?'border-emerald-200':st==='wrong'?'border-rose-200':'border-slate-200'} p-4">
+      <div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-sm font-extrabold">प्रश्न ${i+1}</span>${badge}<span class="px-2 py-1 rounded-full text-xs font-bold ${TOP_CHIP[q.t]}">${TOP_SHORT[q.t]}</span><span class="px-2 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">${TYPE[q.k]}</span></div>
+      <p class="font-bold leading-relaxed">${q.q}</p>
+      ${q._svg?`<div class="my-3 p-2 rounded-2xl bg-slate-50 border border-slate-100">${q._svg}</div>`:''}
+      <div class="grid gap-2 mt-3">${q.o.map((t,k)=>{let c='opt plain',tag='';
+        if(k===q.a){c+=' good';tag=k===a?'<span class="tag ok">आपका उत्तर ✓ सही</span>':'<span class="tag ok">सही उत्तर</span>';}
+        else if(k===a){c+=' bad';tag='<span class="tag no">आपका उत्तर</span>';}
+        return `<div class="${c}"><span class="ltr">${LET[k]}</span><span>${t}</span>${tag}</div>`;}).join('')}</div>
+      <div class="mt-3 text-sm font-bold flex flex-wrap gap-x-6 gap-y-1"><span class="text-slate-700">आपका उत्तर: <span class="${st==='ok'?'text-emerald-700':st==='wrong'?'text-rose-700':'text-slate-500'}">${a===null?'उत्तर नहीं दिया':'('+LET[a]+') '+q.o[a]}</span></span><span class="text-emerald-700">सही उत्तर: (${LET[q.a]}) ${q.o[q.a]}</span></div>
+      <div class="mt-3 rounded-xl bg-indigo-50 p-3"><div class="font-extrabold text-indigo-700 mb-1">📖 चरण-दर-चरण हल</div>
+        <ol class="space-y-1.5 text-sm leading-relaxed">${q.e.map((x,j)=>`<li class="flex gap-2"><span class="flex-none font-extrabold text-indigo-600">चरण ${j+1}:</span><span>${x}</span></li>`).join('')}<li class="font-extrabold text-emerald-700">∴ सही उत्तर: (${LET[q.a]}) ${q.o[q.a]}</li></ol></div>
+    </article>`;
+  });
+  $('#reviewList').innerHTML=html||'<div class="text-center p-8 text-slate-500 font-bold">🎉 इस श्रेणी में कोई प्रश्न नहीं है।</div>';
+}
+
+/* ====================== 3D EXPLORER ====================== */
+const M={open:false,scene:'inter',p:{theta:65,mode:'all',B:55,C:60},rx:-0.4,ry:0.5,zoom:1,auto:true,phase:0,rm:null,inited:false,items:[],drag:null,raf:0,w:0,h:0};
+const SCENES={inter:'① प्रतिच्छेदी रेखाएँ',trans:'② समांतर रेखाएँ व तिर्यक रेखा',tri:'③ त्रिभुज व बहिष्कोण'};
+const MODES={all:'सभी आठ कोण',corr:'संगत कोण',alt:'एकांतर अंतः कोण',co:'एक ही ओर के अंतः कोण',altx:'एकांतर बाह्य कोण'};
+const PAIRS={corr:[[1,5],[2,6],[3,7],[4,8]],alt:[[3,6],[4,5]],co:[[3,5],[4,6]],altx:[[1,8],[2,7]]};
+const PAIRCOL=['#2563eb','#ea580c','#059669','#db2777'];
+
+function arcPts(c,r,a1,a2,n=28){const p=[];for(let i=0;i<=n;i++){const a=rad(a1+(a2-a1)*i/n);p.push([c[0]+r*Math.cos(a),c[1]+r*Math.sin(a),0.03]);}return p;}
+function arcItem(c,r,a1,a2,color,text,lr){
+  const m=rad((a1+a2)/2),out=[];
+  const pts=arcPts(c,r,a1,a2);
+  out.push({k:'poly',pts:[[c[0],c[1],0.02],...pts],color,alpha:0.28});
+  out.push({k:'arc',pts,color});
+  if(text)out.push({k:'label',p:[c[0]+lr*Math.cos(m),c[1]+lr*Math.sin(m),0.06],text,color});
+  return out;
+}
+function ang3(a,b){return (Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+360)%360;}
+function wedge3(V,P1,P2,r,color,text,lr){let d1=ang3(V,P1),d2=ang3(V,P2);let diff=((d2-d1+540)%360)-180;if(diff<0){d1=d2;diff=-diff;}return arcItem(V,r,d1,d1+diff,color,text,lr);}
+
+function build3(){
+  const P=M.p,items=[];let info='';
+  const add=(...xs)=>xs.flat().forEach(x=>x&&items.push(x));
+  const plane=(w,h,c)=>({k:'poly',pts:[[-w,-h,-0.02],[w,-h,-0.02],[w,h,-0.02],[-w,h,-0.02]],color:c,alpha:0.3});
+  const L=(a,b,c,w=0.045)=>({k:'line',a,b,color:c,w});
+  const PT=(p,c,name,off)=>[{k:'point',p,color:c},name?{k:'label',p:[p[0]+off[0],p[1]+off[1],0.06],text:name,color:c}:null];
+  if(M.scene==='inter'){
+    const th=P.theta,c=Math.cos(rad(th)),s=Math.sin(rad(th)),R=3.3,O=[0,0,0];
+    add(plane(4.2,3.2,'#c7d2fe'));
+    add(L([-R,0,0],[R,0,0],'#1e293b'),L([-R*c,-R*s,0],[R*c,R*s,0],'#0f766e'));
+    add(PT([-R,0,0],'#1e293b','A',[-0.4,-0.1]),PT([R,0,0],'#1e293b','B',[0.4,-0.1]),PT([R*c,R*s,0],'#0f766e','C',[0.35*c,0.4]),PT([-R*c,-R*s,0],'#0f766e','D',[-0.35*c,-0.4]),PT(O,'#be123c','O',[0.22,-0.32]));
+    add(arcItem(O,1.0,0,th,'#2563eb',th+'°',1.65),arcItem(O,1.0,th,180,'#ea580c',(180-th)+'°',1.65),arcItem(O,1.0,180,180+th,'#2563eb',th+'°',1.65),arcItem(O,1.0,180+th,360,'#ea580c',(180-th)+'°',1.65));
+    info=`∠BOC = ∠AOD = <b style="color:#2563eb">${th}°</b> (शीर्षाभिमुख कोण)<br>∠COA = ∠DOB = <b style="color:#ea580c">${180-th}°</b> (शीर्षाभिमुख कोण)<br>∠BOC + ∠COA = ${th}° + ${180-th}° = <b>180°</b> (रैखिक युग्म)`;
+  }else if(M.scene==='trans'){
+    const th=P.theta,h=1.3,m=h/Math.tan(rad(th)),Pp=[m,h,0],Qp=[-m,-h,0],d=[Math.cos(rad(th)),Math.sin(rad(th)),0];
+    add(plane(4.4,3.2,'#c7d2fe'));
+    add(L([-4,h,0],[4,h,0],'#1e293b'),L([-4,-h,0],[4,-h,0],'#1e293b'),L([Qp[0]-1.7*d[0],Qp[1]-1.7*d[1],0],[Pp[0]+1.7*d[0],Pp[1]+1.7*d[1],0],'#0f766e'));
+    add(PT([-4,h,0],'#1e293b','A',[-0.1,0.4]),PT([4,h,0],'#1e293b','B',[0.1,0.4]),PT([-4,-h,0],'#1e293b','C',[-0.1,-0.4]),PT([4,-h,0],'#1e293b','D',[0.1,-0.4]));
+    const mid=rad((th+180)/2);
+    add(PT(Pp,'#be123c','P',[0.36*Math.cos(mid),0.36*Math.sin(mid)]),PT(Qp,'#be123c','Q',[0.36*Math.cos(mid),0.36*Math.sin(mid)]));
+    const spec={1:[Pp,th,180],2:[Pp,0,th],3:[Pp,180,180+th],4:[Pp,180+th,360],5:[Qp,th,180],6:[Qp,0,th],7:[Qp,180,180+th],8:[Qp,180+th,360]};
+    const val=k=>[2,3,6,7].includes(k)?th:180-th;
+    const draw=(k,col)=>{const [C,a1,a2]=spec[k];add(arcItem(C,0.72,a1,a2,col,`${k}: ${val(k)}°`,1.45));};
+    let msg='';
+    if(P.mode==='all'){for(let k=1;k<=8;k++)draw(k,val(k)===th?'#2563eb':'#ea580c');
+      msg=`<b style="color:#2563eb">नीले कोण = ${th}°</b> (∠2, ∠3, ∠6, ∠7) • <b style="color:#ea580c">नारंगी कोण = ${180-th}°</b> (∠1, ∠4, ∠5, ∠8)<br>कोई भी नीला + कोई भी नारंगी (समान ओर/संलग्न) = 180°`;}
+    else{PAIRS[P.mode].forEach((pr,i)=>pr.forEach(k=>draw(k,PAIRCOL[i%4])));
+      const txt=PAIRS[P.mode].map(pr=>`∠${pr[0]} ${P.mode==='co'?'+':'='} ∠${pr[1]}`).join(' , ');
+      msg=P.mode==='co'?`<b>${MODES[P.mode]}</b> : ${txt}<br>हर जोड़ी का योग = ${th}° + ${180-th}° = <b>180°</b> (संपूरक)`:`<b>${MODES[P.mode]}</b> : ${txt}<br>समांतर रेखाओं में प्रत्येक जोड़ी के कोण <b>बराबर (${P.mode==='altx'||P.mode==='alt'||P.mode==='corr'?val(PAIRS[P.mode][0][0])+'° / '+val(PAIRS[P.mode][1]?PAIRS[P.mode][1][0]:PAIRS[P.mode][0][0])+'°':''})</b> होते हैं।`;}
+    info=`AB ∥ CD, तिर्यक रेखा PQ का झुकाव = ${th}°<br>${msg}`;
+  }else{
+    let Bd=P.B,Cd=P.C;if(Bd+Cd>160)Cd=160-Bd;const Ad=180-Bd-Cd;
+    const base=4.4,hg=base*Math.sin(rad(Bd))*Math.sin(rad(Cd))/Math.sin(rad(Bd+Cd));
+    let raw={B:[0,0],C:[base,0],A:[hg/Math.tan(rad(Bd)),hg],D:[base+1.3,0]};
+    const minX=Math.min(0,raw.A[0]),maxX=Math.max(base+1.3,raw.A[0]);
+    const k=Math.min(1,6.6/(maxX-minX),3.7/hg),cxm=(minX+maxX)/2;
+    const T=p=>[(p[0]-cxm)*k,(p[1]-hg/2)*k,0];
+    const A=T(raw.A),B=T(raw.B),C=T(raw.C),D=T(raw.D);
+    add(plane(4.4,3.1,'#c7d2fe'));
+    add({k:'poly',pts:[A,B,C],color:'#818cf8',alpha:0.28});
+    add(L(B,C,'#1e293b'),L(A,B,'#1e293b'),L(A,C,'#1e293b'),L(C,D,'#64748b',0.03));
+    const off=(p,dx,dy)=>[dx,dy];
+    add(PT(A,'#1e293b','A',[0,0.42]),PT(B,'#1e293b','B',[-0.35,-0.35]),PT(C,'#1e293b','C',[0.3,-0.4]),PT(D,'#64748b','D',[0,-0.4]));
+    const r=0.62*Math.max(k,0.55);
+    add(wedge3(A,B,C,r,'#2563eb',`∠A=${Ad}°`,r+0.62),wedge3(B,A,C,r,'#059669',`∠B=${Bd}°`,r+0.78),wedge3(C,A,B,r*0.75,'#7c3aed',`∠C=${Cd}°`,r+0.6));
+    add(arcItem(C,r*1.35,0,180-Cd,'#ea580c',`ext=${180-Cd}°`,r*1.35+0.75));
+    info=`∠A + ∠B + ∠C = ${Ad}° + ${Bd}° + ${Cd}° = <b>180°</b> (कोण योग गुण)<br>बहिष्कोण ∠ACD = <b style="color:#ea580c">${180-Cd}°</b> = ∠A + ∠B = ${Ad}° + ${Bd}° (बहिष्कोण प्रमेय)`;
+    M.p.C=Cd;
+  }
+  M.items=items;$('#m3Info').innerHTML=info;
+}
+function renderCtrl(){
+  const P=M.p;let h='';
+  const slider=(id,label,min,max,val)=>`<label class="block text-sm font-bold text-slate-700 mb-2">${label}: <span id="${id}V" class="text-indigo-700">${val}°</span><input id="${id}" type="range" min="${min}" max="${max}" value="${val}"></label>`;
+  if(M.scene==='inter')h=slider('sTheta','दो रेखाओं के बीच कोण (∠BOC)',25,155,P.theta);
+  else if(M.scene==='trans'){
+    h=slider('sTheta','तिर्यक रेखा का झुकाव',35,145,P.theta)+`<div class="flex flex-wrap gap-2 mt-1">${Object.keys(MODES).map(k=>`<button data-mode="${k}" class="btn !py-1.5 text-xs sm:text-sm ${P.mode===k?'bg-indigo-600 text-white':'bg-white border border-slate-200 text-slate-700'}">${MODES[k]}</button>`).join('')}</div>`;
+  }else h=`<div class="grid sm:grid-cols-2 gap-3">${slider('sB','∠B',20,100,P.B)}${slider('sC','∠C',20,100,Math.min(P.C,160-P.B))}</div>`;
+  $('#m3Ctrl').innerHTML=h;
+  const bind=(id,key)=>{const el=$('#'+id);if(!el)return;el.oninput=()=>{M.p[key]=+el.value;if(M.scene==='tri'&&M.p.B+M.p.C>160){if(key==='B')M.p.C=160-M.p.B;else M.p.B=160-M.p.C;}$('#'+id+'V').textContent=el.value+'°';
+      if(M.scene==='tri'){const b=$('#sB'),c=$('#sC');b.value=M.p.B;c.value=M.p.C;$('#sBV').textContent=M.p.B+'°';$('#sCV').textContent=M.p.C+'°';}
+      rebuild3();};};
+  bind('sTheta','theta');bind('sB','B');bind('sC','C');
+  $$('#m3Ctrl [data-mode]').forEach(b=>b.onclick=()=>{M.p.mode=b.dataset.mode;renderCtrl();rebuild3();});
+}
+function renderTabs(){
+  $('#m3Tabs').innerHTML=Object.keys(SCENES).map(k=>`<button data-sc="${k}" class="btn !py-2 text-sm ${M.scene===k?'bg-fuchsia-600 text-white':'bg-fuchsia-50 text-fuchsia-700 hover:bg-fuchsia-100'}">${SCENES[k]}</button>`).join('');
+  $$('#m3Tabs [data-sc]').forEach(b=>b.onclick=()=>{M.scene=b.dataset.sc;renderTabs();renderCtrl();rebuild3();});
+}
+
+/* ---- Three.js renderer ---- */
+function labelTex(text,color){
+  const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');
+  x.font='bold 42px "Noto Sans Devanagari",Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=9;x.lineJoin='round';x.strokeStyle='rgba(255,255,255,.96)';x.strokeText(text,128,50);x.fillStyle=color;x.fillText(text,128,50);
+  const t=new THREE.CanvasTexture(c);return t;
+}
+function disposeObj(o){if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose();}}
+function buildThree(){
+  const g=M.group;
+  while(g.children.length){const o=g.children.pop();disposeObj(o);}
+  const V=p=>new THREE.Vector3(p[0],p[1],p[2]||0);
+  M.items.forEach(it=>{
+    if(it.k==='poly'){
+      const geo=new THREE.BufferGeometry(),pos=[];
+      for(let i=1;i<it.pts.length-1;i++){pos.push(...it.pts[0].slice(0,3),...it.pts[i].slice(0,3),...it.pts[i+1].slice(0,3));}
+      geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+      g.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:it.color,transparent:true,opacity:it.alpha,side:THREE.DoubleSide,depthWrite:false})));
+    }else if(it.k==='line'){
+      const a=V(it.a),b=V(it.b),len=a.distanceTo(b);
+      const m=new THREE.Mesh(new THREE.CylinderGeometry(it.w,it.w,len,10),new THREE.MeshBasicMaterial({color:it.color}));
+      m.position.copy(a).add(b).multiplyScalar(0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());g.add(m);
+    }else if(it.k==='arc'){
+      const curve=new THREE.CatmullRomCurve3(it.pts.map(V));
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,40,0.03,6,false),new THREE.MeshBasicMaterial({color:it.color})));
+    }else if(it.k==='point'){
+      const m=new THREE.Mesh(new THREE.SphereGeometry(0.1,16,16),new THREE.MeshBasicMaterial({color:it.color}));m.position.copy(V(it.p));g.add(m);
+    }else if(it.k==='label'){
+      const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex(it.text,it.color),depthTest:false,transparent:true}));
+      sp.scale.set(1.25,0.47,1);sp.position.copy(V(it.p));sp.renderOrder=10;g.add(sp);
+    }
+  });
+}
+/* ---- Canvas fallback renderer (offline / no WebGL) ---- */
+function proj(p,ry){
+  const x=p[0],y=p[1],z=p[2]||0,cy=Math.cos(ry),sy=Math.sin(ry);
+  const x1=x*cy+z*sy,z1=-x*sy+z*cy,cx=Math.cos(M.rx),sx=Math.sin(M.rx);
+  const y2=y*cx-z1*sx,z2=y*sx+z1*cx;
+  const camZ=11/M.zoom,f=camZ/(camZ-z2),sc=Math.min(M.h/8.2,M.w/13.6);
+  return [M.w/2+x1*sc*f,M.h/2-y2*sc*f,z2];
+}
+function drawCanvas(ry){
+  const ctx=M.ctx,w=M.w,h=M.h;ctx.clearRect(0,0,w,h);
+  const order={poly:0,line:1,arc:2,point:3,label:4};
+  [...M.items].sort((a,b)=>order[a.k]-order[b.k]).forEach(it=>{
+    if(it.k==='poly'){ctx.globalAlpha=it.alpha;ctx.fillStyle=it.color;ctx.beginPath();it.pts.forEach((p,i)=>{const q=proj(p,ry);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.fill();ctx.globalAlpha=1;}
+    else if(it.k==='line'){const a=proj(it.a,ry),b=proj(it.b,ry);ctx.strokeStyle=it.color;ctx.lineWidth=Math.max(2,it.w*60);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+    else if(it.k==='arc'){ctx.strokeStyle=it.color;ctx.lineWidth=3;ctx.beginPath();it.pts.forEach((p,i)=>{const q=proj(p,ry);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.stroke();}
+    else if(it.k==='point'){const q=proj(it.p,ry);ctx.fillStyle=it.color;ctx.beginPath();ctx.arc(q[0],q[1],5,0,7);ctx.fill();}
+    else if(it.k==='label'){const q=proj(it.p,ry);ctx.font='bold 13px "Noto Sans Devanagari",Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.95)';ctx.strokeText(it.text,q[0],q[1]);ctx.fillStyle=it.color;ctx.fillText(it.text,q[0],q[1]);}
+  });
+}
+function rebuild3(){build3();if(M.rm==='three')buildThree();}
+function initRenderer(){
+  const host=$('#m3Host');M.rm='canvas';
+  if(window.THREE){
+    try{
+      const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+      M.renderer=r;M.scene3=new THREE.Scene();M.camera=new THREE.PerspectiveCamera(40,1,0.1,100);M.group=new THREE.Group();M.scene3.add(M.group);
+      r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));host.appendChild(r.domElement);r.domElement.style.display='block';M.rm='three';
+    }catch(e){M.rm='canvas';}
+  }
+  if(M.rm==='canvas'){const c=document.createElement('canvas');c.style.cssText='width:100%;height:100%;display:block';host.appendChild(c);M.canvas=c;M.ctx=c.getContext('2d');}
+  $('#m3Badge').textContent=M.rm==='three'?'🟢 Three.js (WebGL)':'🟠 Offline 3D Canvas Mode';
+  host.addEventListener('pointerdown',e=>{M.drag={x:e.clientX,y:e.clientY};host.style.cursor='grabbing';host.setPointerCapture&&host.setPointerCapture(e.pointerId);});
+  host.addEventListener('pointermove',e=>{if(!M.drag)return;M.ry+=(e.clientX-M.drag.x)*0.01;M.rx=Math.max(-1.45,Math.min(1.45,M.rx+(e.clientY-M.drag.y)*0.01));M.drag={x:e.clientX,y:e.clientY};});
+  const end=()=>{M.drag=null;host.style.cursor='grab';};
+  host.addEventListener('pointerup',end);host.addEventListener('pointercancel',end);host.addEventListener('pointerleave',end);
+  host.addEventListener('wheel',e=>{e.preventDefault();M.zoom=Math.max(0.5,Math.min(2.5,M.zoom*(e.deltaY<0?1.08:0.93)));},{passive:false});
+  M.inited=true;
+}
+function resize3(){
+  const host=$('#m3Host');M.w=host.clientWidth||600;M.h=host.clientHeight||400;
+  if(M.rm==='three'){M.renderer.setSize(M.w,M.h);M.camera.aspect=M.w/M.h;M.camera.updateProjectionMatrix();}
+  else{const d=window.devicePixelRatio||1;M.canvas.width=M.w*d;M.canvas.height=M.h*d;M.ctx.setTransform(d,0,0,d,0,0);}
+}
+function loop3(){
+  if(!M.open)return;M.raf=requestAnimationFrame(loop3);
+  if(M.auto&&!M.drag)M.phase+=0.012;
+  const ry=M.ry+(M.auto?Math.sin(M.phase)*0.6:0);
+  if(M.rm==='three'){
+    const asp=M.w/M.h;M.camera.position.set(0,0,11*Math.max(1,1.7/asp)/M.zoom);M.camera.lookAt(0,0,0);
+    M.group.rotation.set(M.rx,ry,0);M.renderer.render(M.scene3,M.camera);
+  }else drawCanvas(ry);
+}
+function openM3(){
+  const m=$('#m3');m.classList.remove('hidden');m.classList.add('flex');M.open=true;
+  if(!M.inited)initRenderer();
+  renderTabs();renderCtrl();resize3();rebuild3();cancelAnimationFrame(M.raf);loop3();
+}
+function closeM3(){const m=$('#m3');m.classList.add('hidden');m.classList.remove('flex');M.open=false;cancelAnimationFrame(M.raf);}
+$('#m3Close').onclick=closeM3;
+$('#m3').addEventListener('click',e=>{if(e.target.id==='m3')closeM3();});
+$('#m3Auto').onclick=()=>{M.auto=!M.auto;$('#m3Auto').textContent='🔄 Auto-rotate: '+(M.auto?'On':'Off');};
+$('#m3Reset').onclick=()=>{M.rx=-0.4;M.ry=0.5;M.zoom=1;M.phase=0;};
+window.addEventListener('resize',()=>{if(M.open&&M.inited)resize3();});
+
+/* ====================== wiring & init ====================== */
+$('#btn3d').onclick=openM3;
+$('#gate3d').onclick=openM3;
+$('#welcome3d').onclick=openM3;
+$('#sfxBtn').onclick=toggleSfx;
+$('#sfxBtn2').onclick=toggleSfx;
+$('#startBtn').onclick=startTest;
+$('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')startTest();});
+$('#bypassBtn').onclick=()=>{sessionStorage.setItem(BYPASS_KEY,'1');clearInterval(gateId);showWelcome();toast('🛠 Admin Preview Bypass सक्रिय');};
+window.addEventListener('beforeunload',()=>{if(S&&S.status==='running'){S.remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));save();}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(M.open)closeM3();}
+  if(S&&S.status==='running'&&!$('#test').classList.contains('hidden')&&$('#cfm').classList.contains('hidden')&&!e.target.matches('input,textarea')){
+    if(e.key==='ArrowRight')goTo(S.cur+1);
+    if(e.key==='ArrowLeft')goTo(S.cur-1);
+  }
+});
+
+(function init(){
+  refreshSfxUI();
+  const saved=loadSaved();
+  if(saved){
+    S=saved;enterTest(S.remaining);
+    toast('🔄 पिछला सेशन पुनः प्राप्त हुआ — बचा हुआ समय: '+fmt(S.remaining),3800);
+  }else if(!isOpen())showGate();
+  else showWelcome();
+})();
+</script>
+</body>
+</html>
