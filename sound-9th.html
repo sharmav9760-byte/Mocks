@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ध्वनि (Sound) – UP Board कक्षा 9 विज्ञान मॉक टेस्ट</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+:root{
+  --bg:#f1f5f9; --card:#fff; --ink:#0f172a; --mut:#64748b; --line:#e2e8f0;
+  --pri:#4f46e5; --pri2:#7c3aed; --ok:#16a34a; --bad:#dc2626; --warn:#f59e0b; --mark:#9333ea; --teal:#0d9488;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#eef2ff 0%,#f1f5f9 240px);color:var(--ink);
+  font-family:"Noto Sans Devanagari","Nirmala UI","Mangal","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.6;min-height:100vh}
+.hidden{display:none !important}
+button{font-family:inherit;cursor:pointer}
+.notice{background:linear-gradient(90deg,#b91c1c,#ea580c);color:#fff;padding:10px 14px;text-align:center;font-weight:600;font-size:15px;border-bottom:3px solid #fde047}
+.notice b{background:#fde047;color:#7f1d1d;padding:1px 8px;border-radius:6px;margin-right:4px}
+header#topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--pri);flex:1;min-width:170px}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:grid;place-items:center;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:11px;line-height:1.1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:700;font-size:14px;border:1px solid #c7d2fe}
+.timer{font-variant-numeric:tabular-nums;font-size:18px;background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.timer.warn{background:#fffbeb;color:#92400e;border-color:#fde68a}
+.timer.danger{background:#fef2f2;color:#991b1b;border-color:#fecaca;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;transition:transform .12s,box-shadow .12s,opacity .12s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+.btn-ok{background:linear-gradient(135deg,#16a34a,#0d9488);color:#fff;box-shadow:0 4px 12px rgba(22,163,74,.3)}
+.btn-warn{background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe}
+.btn-warn.on{background:var(--mark);color:#fff}
+.btn-gray{background:#fff;color:#334155;border:1px solid #cbd5e1}
+.btn-red{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.btn-sm{padding:6px 12px;font-size:13px;border-radius:10px}
+main{max-width:940px;margin:0 auto;padding:16px 12px 60px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 2px 14px rgba(15,23,42,.07);border:1px solid var(--line);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 8px;font-size:20px}
+/* Welcome */
+.hero{background:linear-gradient(135deg,#4338ca 0%,#7c3aed 55%,#db2777 100%);color:#fff;border-radius:22px;padding:26px 20px;position:relative;overflow:hidden;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:28px;line-height:1.25}
+.hero p{margin:4px 0;opacity:.95}
+.hero .wavebg{position:absolute;right:-20px;bottom:-10px;opacity:.25;width:320px;max-width:70%}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type=text]{width:100%;padding:13px 14px;font-size:17px;border:2px solid #c7d2fe;border-radius:12px;outline:none;font-family:inherit}
+.field input[type=text]:focus{border-color:var(--pri);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+.err{color:var(--bad);font-weight:600;font-size:14px;margin-top:6px}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;margin:14px 0}
+.switch input{display:none}
+.switch .track{width:48px;height:26px;background:#cbd5e1;border-radius:99px;position:relative;transition:.2s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked+.track{background:var(--ok)}
+.switch input:checked+.track::after{left:25px}
+.rules{margin:8px 0 0;padding-left:20px;color:#334155}
+.rules li{margin:3px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--pri)}
+.stat span{font-size:12px;color:var(--mut)}
+/* test */
+.statbar .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sc{flex:1;min-width:100px;border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.sc.a{background:#dcfce7;color:#166534}.sc.m{background:#f3e8ff;color:#6b21a8}.sc.u{background:#f1f5f9;color:#475569}
+.bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#06b6d4);border-radius:99px;transition:width .3s}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qno{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:10px;padding:3px 14px;font-weight:800}
+.topic-tag{font-size:12px;font-weight:700;border-radius:99px;padding:3px 12px}
+.t0{background:#dbeafe;color:#1e40af}.t1{background:#ccfbf1;color:#115e59}.t2{background:#fce7f3;color:#9d174d}
+.qtext{font-size:18px;font-weight:600;margin-bottom:12px}
+.fig{background:linear-gradient(180deg,#f8fafc,#eef2ff);border:1px dashed #a5b4fc;border-radius:14px;padding:8px;margin:6px 0 14px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto;display:inline-block}
+.figcap{font-size:12px;color:var(--mut);font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;background:#fff;transition:.15s;position:relative}
+.opt:hover{border-color:#a5b4fc;background:#f5f3ff}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .letter{width:34px;height:34px;flex:none;border-radius:50%;background:#e0e7ff;color:#3730a3;display:grid;place-items:center;font-weight:800}
+.opt .txt{flex:1}
+.opt .tickmark{width:24px;height:24px;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;color:#fff;font-size:14px;flex:none}
+.opt.sel{border-color:var(--pri);background:#eef2ff}
+.opt.sel .letter{background:var(--pri);color:#fff}
+.opt.sel .tickmark{background:var(--pri);border-color:var(--pri)}
+.opt input:focus-visible+.letter{outline:3px solid #fbbf24}
+.opt.ok{border-color:var(--ok);background:#f0fdf4}.opt.ok .letter{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:#fef2f2}.opt.bad .letter{background:var(--bad);color:#fff}
+.opt.static{cursor:default}.opt.static:hover{background:inherit;border-color:inherit}
+.opt.ok.static:hover{background:#f0fdf4;border-color:var(--ok)}.opt.bad.static:hover{background:#fef2f2;border-color:var(--bad)}
+.opt .badge{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.badge.g{background:#16a34a;color:#fff}.badge.r{background:#dc2626;color:#fff}
+.navrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+@media(max-width:620px){.navrow{grid-template-columns:1fr 1fr}.hero h1{font-size:22px}.qtext{font-size:16.5px}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.pal button{height:46px;border-radius:12px;border:2px solid #cbd5e1;background:#f1f5f9;color:#334155;font-weight:800;font-size:15px;position:relative}
+.pal button.ans{background:#22c55e;color:#fff;border-color:#16a34a}
+.pal button.mrk{background:#a855f7;color:#fff;border-color:#7e22ce}
+.pal button.ans.mrk{background:#22c55e;border-color:#7e22ce;box-shadow:inset 0 0 0 3px #a855f7}
+.pal button.cur{outline:3px solid #fbbf24;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:8px 0 12px;color:#475569}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:2px solid}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px;font-size:.92em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px}
+.frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+/* result */
+.score-hero{background:linear-gradient(135deg,#312e81,#6d28d9 60%,#be185d);color:#fff;border-radius:22px;padding:22px 16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.ring{--p:0;--c:#22c55e;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.25) 0);display:grid;place-items:center;flex:none;margin:0 auto}
+.ring>div{width:118px;height:118px;border-radius:50%;background:#1e1b4b;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-size:34px;display:block}.ring span{font-size:13px;opacity:.85}
+.sh-info{flex:1;min-width:220px}
+.sh-info h2{margin:0;font-size:24px;color:#fff}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.mini div{background:rgba(255,255,255,.15);border-radius:12px;padding:8px;text-align:center}
+.mini b{display:block;font-size:20px}.mini span{font-size:12px;opacity:.9}
+table.tp{width:100%;border-collapse:collapse;font-size:14px}
+table.tp th,table.tp td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+table.tp th{background:#eef2ff;color:#3730a3}
+table.tp td:first-child,table.tp th:first-child{text-align:left}
+.mbar{height:8px;background:#e2e8f0;border-radius:9px;overflow:hidden;min-width:60px}
+.mbar i{display:block;height:100%;border-radius:9px}
+.sugg{list-style:none;margin:0;padding:0}
+.sugg li{padding:10px 12px;border-radius:12px;margin:8px 0;background:#f0f9ff;border-left:5px solid #0ea5e9}
+.sugg li.g{background:#f0fdf4;border-color:#22c55e}.sugg li.w{background:#fffbeb;border-color:#f59e0b}.sugg li.r{background:#fef2f2;border-color:#ef4444}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;font-size:13px}
+.keygrid div{border-radius:8px;padding:5px 8px;border:1px solid var(--line);background:#f8fafc}
+.keygrid .k-ok{background:#f0fdf4;border-color:#86efac}.keygrid .k-bad{background:#fef2f2;border-color:#fca5a5}
+.keygrid b{color:#1e293b}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filters button{border:2px solid #c7d2fe;background:#fff;color:#3730a3;font-weight:700;border-radius:99px;padding:6px 16px}
+.filters button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.rv{border-left:6px solid #94a3b8}
+.rv.c{border-left-color:var(--ok)}.rv.w{border-left-color:var(--bad)}.rv.u{border-left-color:var(--warn)}
+.status{font-size:12px;font-weight:800;border-radius:99px;padding:3px 12px}
+.status.c{background:#dcfce7;color:#166534}.status.w{background:#fee2e2;color:#991b1b}.status.u{background:#fef3c7;color:#92400e}
+.expl{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;margin-top:12px}
+.expl h4{margin:0 0 6px;color:#92400e}
+.expl ol{margin:0;padding-left:20px}.expl li{margin:3px 0}
+.ansline{margin-top:10px;font-weight:700}
+/* modal & toast */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:80;display:grid;place-items:center;padding:16px}
+.modal .box{background:#fff;border-radius:18px;max-width:430px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 8px}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#1e293b;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:.3s;z-index:99;pointer-events:none;max-width:92vw;text-align:center;font-weight:600}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-end}
+.drawer-bg{position:absolute;inset:0;background:rgba(15,23,42,.55)}
+.drawer-panel{position:relative;width:min(720px,100%);height:100%;background:#f8fafc;overflow:auto;box-shadow:-10px 0 40px rgba(0,0,0,.3);animation:slide .25s}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.dp-head{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dp-head h2{margin:0;font-size:17px}
+.dp-body{padding:14px}
+canvas.cv{width:100%;display:block;border-radius:14px;background:#0f172a;margin-bottom:10px}
+.ctrl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.ctrl label{font-weight:700;display:flex;justify-content:space-between;font-size:14px}
+.ctrl input[type=range]{width:100%;accent-color:var(--pri);margin:6px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button{border:2px solid #c7d2fe;background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;color:#3730a3;font-size:13px}
+.seg button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.exinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
+.exinfo div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.exinfo b{display:block;color:var(--pri);font-size:17px}.exinfo span{font-size:12px;color:var(--mut)}
+.note{font-size:13px;color:#475569;background:#eff6ff;border-radius:10px;padding:8px 10px;margin-top:8px}
+@media print{.notice~header,#drawer,.noprint,#toast{display:none !important}header#topbar{position:static}}
+</style>
+</head>
+<body>
+
+<div class="notice" id="notice">⚠️ <b>आवश्यक निर्देश:</b> टेस्ट सबमिट करने के बाद उत्तर सही से match करके अपनी कॉपी पर ज़रूर नोट कर लें।</div>
+
+<header id="topbar">
+  <div class="brand"><div class="logo">🔊</div><div>ध्वनि (Sound) मॉक टेस्ट<small>UP Board • कक्षा 9 विज्ञान • अध्याय 11</small></div></div>
+  <span class="chip hidden" id="stuChip">👤 <span id="stuName"></span></span>
+  <span class="chip timer hidden" id="timerChip">⏱ <span id="timerTxt">30:00</span></span>
+  <button class="btn btn-gray btn-sm" id="sfxBtn" data-sfx="none" aria-pressed="true">🔊 SFX: On</button>
+</header>
+
+<main>
+<!-- WELCOME -->
+<section id="welcome" class="screen">
+  <div class="hero">
+    <svg class="wavebg" viewBox="0 0 320 100" aria-hidden="true"><path d="M0,50 C20,0 40,0 60,50 S100,100 120,50 S160,0 180,50 S220,100 240,50 S280,0 300,50" stroke="#fff" stroke-width="6" fill="none"/></svg>
+    <h1>🎓 स्वागत है!<br>अध्याय 11 : ध्वनि (Sound)</h1>
+    <p>UP Board / NCERT पैटर्न पर आधारित कक्षा 9 विज्ञान Mock Test</p>
+    <div class="pills"><span class="pill">30 प्रश्न</span><span class="pill">30 मिनट</span><span class="pill">सभी Option-Based</span><span class="pill">आरेख सहित</span><span class="pill">हिंदी में हल</span></div>
+  </div>
+  <div class="card">
+    <div class="field">
+      <label for="nameInput">✍️ अपना नाम लिखें (Student Name)</label>
+      <input type="text" id="nameInput" maxlength="40" placeholder="जैसे: राहुल कुमार" autocomplete="name">
+      <div class="err hidden" id="nameErr">कृपया टेस्ट शुरू करने से पहले अपना नाम (कम से कम 2 अक्षर) दर्ज करें।</div>
+    </div>
+    <label class="switch" data-sfx="none"><input type="checkbox" id="sfxChk" checked><span class="track"></span><span>🔊 Sound Effects (Click / Chime / Alert) चालू रखें</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-ok" id="startBtn" style="font-size:17px;padding:13px 26px" data-sfx="none">▶ टेस्ट शुरू करें (Start Test)</button>
+      <button class="btn btn-gray" id="openExpWelcome">🔬 पहले Wave Explorer से अभ्यास करें</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📋 परीक्षा निर्देश</h2>
+    <ul class="rules">
+      <li>कुल <b>30 प्रश्न</b>, प्रत्येक के <b>4 विकल्प (A, B, C, D)</b>; सही विकल्प पर टिक/क्लिक करें।</li>
+      <li>प्रत्येक सही उत्तर के <b>1 अंक</b>; <b>कोई नेगेटिव मार्किंग नहीं</b>।</li>
+      <li>समय <b>30 मिनट</b>; समय समाप्त होते ही टेस्ट <b>ऑटो-सबमिट</b> हो जाएगा।</li>
+      <li>पेज रीलोड होने पर आपका उत्तर, मार्क किए प्रश्न और <b>बचा हुआ समय</b> सुरक्षित रहेगा।</li>
+      <li><b>पुनर्विचार (Mark for Review)</b> और <b>उत्तर हटाएँ</b> बटन से उत्तर बदल सकते हैं।</li>
+    </ul>
+    <div class="grid3">
+      <div class="stat"><b>10</b><span>तरंग गुण एवं संख्यात्मक</span></div>
+      <div class="stat"><b>10</b><span>परावर्तन, प्रतिध्वनि, SONAR</span></div>
+      <div class="stat"><b>10</b><span>मानव श्रवण एवं वर्णनात्मक</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEST -->
+<section id="test" class="screen hidden">
+  <div class="card statbar">
+    <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px"><span>📊 प्रगति</span><span id="progTxt">0 / 30 हल</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div class="row">
+      <div class="sc a"><span>✅ Answered</span><b id="cA">0</b></div>
+      <div class="sc m"><span>🔖 Marked</span><b id="cM">0</b></div>
+      <div class="sc u"><span>⬜ Unattempted</span><b id="cU">30</b></div>
+    </div>
+  </div>
+  <div class="card" id="qcard"></div>
+  <div class="navrow">
+    <button class="btn btn-gray" id="prevBtn">◀ पिछला</button>
+    <button class="btn btn-warn" id="markBtn" data-sfx="none">🔖 पुनर्विचार</button>
+    <button class="btn btn-red" id="clearBtn" data-sfx="none">🧹 उत्तर हटाएँ</button>
+    <button class="btn btn-pri" id="nextBtn">अगला ▶</button>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>🧭 क्वेश्चन पैलेट (1 – 30)</h2>
+    <div class="legend">
+      <span><i style="background:#22c55e;border-color:#16a34a"></i>उत्तर दिया</span>
+      <span><i style="background:#a855f7;border-color:#7e22ce"></i>पुनर्विचार</span>
+      <span><i style="background:#22c55e;border-color:#a855f7"></i>उत्तर + पुनर्विचार</span>
+      <span><i style="background:#f1f5f9;border-color:#cbd5e1"></i>छोड़ा गया</span>
+      <span><i style="background:#fff;border-color:#fbbf24"></i>वर्तमान</span>
+    </div>
+    <div class="pal" id="palette"></div>
+    <div style="text-align:center;margin-top:18px"><button class="btn btn-ok" id="submitBtn" style="font-size:17px;padding:13px 30px" data-sfx="none">📤 टेस्ट सबमिट करें</button></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="screen hidden"></section>
+</main>
+
+<!-- Explorer Drawer -->
+<div id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-label="Wave and Frequency Explorer">
+  <div class="drawer-bg" id="drawerBg"></div>
+  <div class="drawer-panel">
+    <div class="dp-head"><h2>🎛️ Interactive Wave &amp; Frequency Explorer</h2><button class="btn btn-sm btn-gray" id="exClose" data-sfx="none">✕ बंद करें</button></div>
+    <div class="dp-body">
+      <div style="font-weight:700;margin:2px 0 6px">〰️ तरंग का आकार (3D-style परतें) – λ और आयाम A</div>
+      <canvas id="cvWave" class="cv"></canvas>
+      <div style="font-weight:700;margin:2px 0 6px">⚪ माध्यम के कण – लाल = संपीड़न, नीला = विरलन</div>
+      <canvas id="cvPart" class="cv"></canvas>
+      <div class="exinfo" id="exInfo"></div>
+      <div class="ctrl">
+        <label for="exF"><span>आवृत्ति (Frequency) ν</span><span id="exFv">440 Hz</span></label>
+        <input type="range" id="exF" min="100" max="2000" step="10" value="440">
+        <div class="seg" id="exPre"><button data-f="100">100 Hz (भारी)</button><button data-f="440">440 Hz</button><button data-f="1000">1 kHz</button><button data-f="2000">2 kHz (तीखी)</button></div>
+      </div>
+      <div class="ctrl">
+        <label for="exA"><span>आयाम (Amplitude) A → प्रबलता</span><span id="exAv">60%</span></label>
+        <input type="range" id="exA" min="5" max="100" step="1" value="60">
+      </div>
+      <div class="ctrl">
+        <label><span>माध्यम (Medium)</span><span id="exMv"></span></label>
+        <div class="seg" id="exMed">
+          <button data-m="air" class="on">💨 वायु</button><button data-m="water">💧 जल</button><button data-m="iron">🔩 लोहा</button><button data-m="vac">🌌 निर्वात</button>
+        </div>
+      </div>
+      <button class="btn btn-pri" id="exPlay" data-sfx="none" style="width:100%">▶ ध्वनि सुनें (Play Tone)</button>
+      <div class="note" id="exNote">💡 आवृत्ति बढ़ाने पर <b>तारत्व (pitch)</b> बढ़ता है और तरंगदैर्ध्य घटता है (λ = v/ν); आयाम बढ़ाने पर <b>प्रबलता (loudness)</b> बढ़ती है। माध्यम बदलने पर चाल v बदलती है, आवृत्ति नहीं। निर्वात में ध्वनि नहीं चलती। <br><i>नोट: दृश्य गति व तरंग-संख्या स्पष्टता के लिए संक्षिप्त (slow-motion) पैमाने पर हैं; नीचे के मान वास्तविक सूत्र से निकले हैं। यह टूल बिना इंटरनेट के भी चलता है; ऑडियो उपलब्ध न हो तो केवल दृश्य मोड चलेगा।</i></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ============ HELPERS ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=(n,d)=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const LET=['A','B','C','D'];
+const TOTAL=1800, NQ=30;
+const KEY='up9_sound_session_v1', RES_KEY='up9_sound_result_v1', NAME_KEY='up9_sound_name', SFX_KEY='up9_sound_sfx';
+const TOPICS=['तरंग गुण एवं संख्यात्मक प्रश्न (Wave Properties &amp; Numericals)','परावर्तन, प्रतिध्वनि एवं सोनार (Reflection / Echo / SONAR)','मानव श्रवण एवं वर्णनात्मक MCQ (Human Hearing &amp; Descriptive MCQs)'];
+const TSHORT=['तरंग गुण','परावर्तन/प्रतिध्वनि','श्रवण/वर्णनात्मक'];
+
+/* ============ SVG FIGURES ============ */
+const arrow=(x1,y1,x2,y2,c='#1e293b',w=1.8)=>{const a=Math.atan2(y2-y1,x2-x1),h=7,s=3.6,bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a);
+  return `<line x1="${x1}" y1="${y1}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${c}" stroke-width="${w}"/><polygon points="${x2},${y2} ${(bx-s*Math.sin(a)).toFixed(1)},${(by+s*Math.cos(a)).toFixed(1)} ${(bx+s*Math.sin(a)).toFixed(1)},${(by-s*Math.cos(a)).toFixed(1)}" fill="${c}"/>`;};
+const svgOpen=(vb,label)=>`<svg viewBox="${vb}" role="img" aria-label="${label}" style="font-size:12px;font-weight:600">`;
+
+function figLong(){
+  let l='';
+  for(let x0=0;x0<=240;x0+=5){const x=(30+x0-10*Math.sin(2*Math.PI*(x0-60)/120)).toFixed(1);l+=`<line x1="${x}" y1="34" x2="${x}" y2="84"/>`;}
+  return svgOpen('0 0 300 122','अनुदैर्ध्य तरंग में कणों की स्थिति')+
+   `<rect x="20" y="30" width="260" height="58" rx="6" fill="#eff6ff"/><g stroke="#2563eb" stroke-width="1.3">${l}</g>`+
+   `<text x="150" y="12" text-anchor="middle" fill="#334155">तरंग संचरण की दिशा</text>${arrow(70,21,235,21,'#dc2626')}`+
+   `<path d="M75,92 v5 h30 v-5" fill="none" stroke="#0f172a" stroke-width="1.5"/><circle cx="90" cy="110" r="9" fill="#1e293b"/><text x="90" y="114.5" text-anchor="middle" fill="#fff" font-size="13">P</text>`+
+   `<path d="M135,92 v5 h30 v-5" fill="none" stroke="#0f172a" stroke-width="1.5"/><circle cx="150" cy="110" r="9" fill="#1e293b"/><text x="150" y="114.5" text-anchor="middle" fill="#fff" font-size="13">Q</text>`+
+   `<text x="290" y="104" text-anchor="end" fill="#64748b" font-size="10">(हर रेखा = माध्यम का एक कण)</text></svg>`;
+}
+function figTrans(){
+  let p='';for(let x=20;x<=270;x+=2){p+=(x===20?'M':'L')+x+','+(70-30*Math.sin(2*Math.PI*(x-20)/100)).toFixed(1);}
+  return svgOpen('0 0 300 130','अनुप्रस्थ तरंग')+
+   `<line x1="10" y1="70" x2="292" y2="70" stroke="#94a3b8" stroke-dasharray="5 4"/><path d="${p}" fill="none" stroke="#7c3aed" stroke-width="3"/>`+
+   `<line x1="45" y1="40" x2="45" y2="24" stroke="#64748b" stroke-dasharray="3 3"/><line x1="145" y1="40" x2="145" y2="24" stroke="#64748b" stroke-dasharray="3 3"/>`+
+   arrow(95,24,47,24,'#dc2626')+arrow(95,24,143,24,'#dc2626')+
+   `<text x="95" y="16" text-anchor="middle" fill="#dc2626" font-size="15" font-weight="800">X</text>`+
+   `<line x1="245" y1="40" x2="268" y2="40" stroke="#64748b" stroke-dasharray="3 3"/>`+arrow(262,70,262,41,'#059669')+
+   `<text x="271" y="60" fill="#059669" font-size="15" font-weight="800">Y</text>`+
+   `<text x="95" y="120" text-anchor="middle" fill="#64748b" font-size="11">गर्त</text><text x="64" y="38" fill="#64748b" font-size="10">शीर्ष</text>`+
+   `<text x="226" y="88" fill="#64748b" font-size="10">माध्य स्थिति</text></svg>`;
+}
+function figReflect(){
+  return svgOpen('0 0 360 175','ध्वनि का परावर्तन')+
+   `<rect x="40" y="140" width="280" height="22" fill="#e2e8f0"/><line x1="40" y1="140" x2="320" y2="140" stroke="#334155" stroke-width="4"/>`+
+   `<text x="300" y="158" text-anchor="end" fill="#475569" font-size="11">परावर्तक सतह</text>`+
+   `<line x1="180" y1="140" x2="180" y2="18" stroke="#64748b" stroke-dasharray="5 4"/><text x="184" y="22" fill="#64748b" font-size="11">अभिलंब</text>`+
+   arrow(111,42,178,138,'#2563eb',3)+arrow(182,138,249,42,'#dc2626',3)+
+   `<text x="60" y="38" fill="#2563eb">आपतित किरण</text><text x="262" y="38" fill="#dc2626">परावर्तित किरण</text>`+
+   `<path d="M180,100 A40,40 0 0,0 157.1,107.2" fill="none" stroke="#0f172a" stroke-width="1.6"/><path d="M180,100 A40,40 0 0,1 202.9,107.2" fill="none" stroke="#0f172a" stroke-width="1.6"/>`+
+   `<text x="156" y="94" text-anchor="middle" font-size="14" font-style="italic" font-weight="800">∠i</text><text x="206" y="94" text-anchor="middle" font-size="14" font-style="italic" font-weight="800">∠r</text>`+
+   `<circle cx="180" cy="140" r="4" fill="#f59e0b"/><text x="188" y="134" font-size="11" fill="#92400e">O (आपतन बिंदु)</text></svg>`;
+}
+function figSonar(){
+  return svgOpen('0 0 360 205','सोनार द्वारा समुद्र की गहराई')+
+   `<rect x="0" y="52" width="360" height="130" fill="#bae6fd"/><path d="M0,52 q15,-6 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#0284c7" stroke-width="2"/>`+
+   `<path d="M0,182 L40,172 L80,178 L130,168 L180,176 L230,170 L280,178 L330,172 L360,176 L360,205 L0,205 Z" fill="#a16207"/>`+
+   `<polygon points="148,36 212,36 202,54 158,54" fill="#334155"/><rect x="170" y="22" width="22" height="14" fill="#e2e8f0" stroke="#334155"/><line x1="181" y1="22" x2="181" y2="10" stroke="#334155" stroke-width="2"/>`+
+   `<rect x="176" y="54" width="10" height="6" fill="#f59e0b"/><text x="181" y="72" text-anchor="middle" font-size="10" fill="#92400e">SONAR (प्रेषी/ग्राही)</text>`+
+   arrow(165,76,165,170,'#2563eb',2.4)+arrow(198,170,198,78,'#dc2626',2.4)+
+   `<text x="160" y="125" text-anchor="end" fill="#1d4ed8">प्रेषित</text><text x="160" y="139" text-anchor="end" fill="#1d4ed8">पराश्रव्य तरंग</text>`+
+   `<text x="204" y="125" fill="#b91c1c">परावर्तित</text><text x="204" y="139" fill="#b91c1c">तरंग (प्रतिध्वनि)</text>`+
+   `<line x1="320" y1="54" x2="320" y2="170" stroke="#0f172a" stroke-dasharray="4 3"/>`+arrow(320,112,320,56,'#0f172a')+arrow(320,112,320,168,'#0f172a')+
+   `<text x="314" y="116" text-anchor="end" font-size="15" font-weight="800">d</text>`+
+   `<text x="10" y="196" fill="#fff" font-size="11">समुद्र तल</text>`+
+   `<text x="10" y="18" font-size="11" fill="#334155">जल में चाल = v</text><text x="10" y="32" font-size="11" fill="#334155">आने-जाने का कुल समय = t</text></svg>`;
+}
+function figEar(){
+  let sp='';for(let t=0;t<=15.7;t+=0.25){const r=4+t*2.2;sp+=(292+r*Math.cos(t)).toFixed(1)+','+(100+r*Math.sin(t)).toFixed(1)+' ';}
+  const lab=(x,y,l,lx,ly)=>`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#0f172a" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="9.5" fill="#1e293b"/><text x="${x}" y="${y+4.5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${l}</text>`;
+  return svgOpen('0 0 360 192','मानव कान की संरचना')+
+   `<rect x="8" y="40" width="157" height="132" rx="10" fill="#fff7ed"/><rect x="165" y="40" width="85" height="132" fill="#fefce8"/><rect x="250" y="40" width="102" height="132" rx="10" fill="#ecfeff"/>`+
+   `<path d="M62,62 C22,40 8,100 34,128 C48,146 70,132 66,116" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/>`+
+   `<rect x="66" y="88" width="96" height="26" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>`+
+   `<line x1="162" y1="78" x2="162" y2="124" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>`+
+   `<line x1="172" y1="102" x2="200" y2="97" stroke="#7c3aed" stroke-width="3"/><line x1="200" y1="97" x2="224" y2="103" stroke="#7c3aed" stroke-width="3"/><line x1="224" y1="103" x2="248" y2="102" stroke="#7c3aed" stroke-width="3"/>`+
+   `<circle cx="174" cy="102" r="7" fill="#a78bfa" stroke="#5b21b6"/><circle cx="200" cy="97" r="6" fill="#a78bfa" stroke="#5b21b6"/><circle cx="224" cy="103" r="5" fill="#a78bfa" stroke="#5b21b6"/>`+
+   `<polyline points="${sp}" fill="none" stroke="#0d9488" stroke-width="3.2" stroke-linecap="round"/>`+
+   `<line x1="318" y1="76" x2="346" y2="50" stroke="#ca8a04" stroke-width="3.5" stroke-linecap="round"/><text x="346" y="44" text-anchor="end" font-size="10" fill="#854d0e">श्रवण तंत्रिका</text>`+
+   lab(24,152,'P',33,127)+lab(162,152,'Q',162,124)+lab(200,60,'R',200,90)+lab(292,158,'S',292,140)+
+   `<text x="86" y="184" text-anchor="middle" font-size="11" fill="#9a3412">बाह्य कर्ण</text><text x="207" y="184" text-anchor="middle" font-size="11" fill="#854d0e">मध्य कर्ण</text><text x="301" y="184" text-anchor="middle" font-size="11" fill="#0f766e">आंतरिक कर्ण</text>`+
+   `<text x="86" y="56" text-anchor="middle" font-size="10" fill="#64748b">ध्वनि →</text></svg>`;
+}
+const FIGS={long:figLong(),trans:figTrans(),refl:figReflect(),sonar:figSonar(),ear:figEar()};
+const CAPS={long:'आकृति: अनुदैर्ध्य ध्वनि तरंग में माध्यम के कणों की स्थिति',trans:'आकृति: अनुप्रस्थ तरंग (X, Y अंकित)',refl:'आकृति: ध्वनि का परावर्तन (आपतन कोण ∠i, परावर्तन कोण ∠r)',sonar:'आकृति: सोनार द्वारा समुद्र की गहराई ज्ञात करना',ear:'आकृति: मानव कर्ण की संरचना (P, Q, R, S अंकित)'};
+
+/* ============ QUESTIONS ============ */
+const Q=[
+/* ---- Topic 0: Wave properties & numericals ---- */
+{t:0,q:'वायु में ध्वनि तरंगें किस प्रकार की तरंगें होती हैं?',o:['अनुप्रस्थ तथा विद्युत-चुंबकीय','अनुदैर्ध्य तथा यांत्रिक','अनुप्रस्थ तथा यांत्रिक','अनुदैर्ध्य तथा विद्युत-चुंबकीय'],a:1,
+ e:['ध्वनि को चलने के लिए माध्यम (वायु, जल, ठोस) चाहिए, इसलिए यह <b>यांत्रिक तरंग</b> है; विद्युत-चुंबकीय तरंगें निर्वात में भी चलती हैं।','वायु में कण तरंग-संचरण की दिशा के <b>समानांतर</b> आगे-पीछे कंपन करते हैं, इसलिए यह <b>अनुदैर्ध्य तरंग</b> है।','सही उत्तर: (B) अनुदैर्ध्य तथा यांत्रिक।']},
+{t:0,fig:'long',q:'आकृति में किसी अनुदैर्ध्य ध्वनि तरंग के माध्यम-कण दिखाए गए हैं। बिंदु P तथा Q पर क्षेत्र क्रमशः क्या हैं?',o:['P – संपीड़न, Q – विरलन','P – विरलन, Q – संपीड़न','P और Q दोनों संपीड़न','P और Q दोनों विरलन'],a:0,
+ e:['जहाँ कण पास-पास आ जाते हैं वहाँ घनत्व व दाब अधिक होता है – यह <b>संपीड़न (Compression)</b> है।','जहाँ कण दूर-दूर होते हैं वहाँ घनत्व व दाब कम होता है – यह <b>विरलन (Rarefaction)</b> है।','आकृति में P पर रेखाएँ सटी हुई हैं → संपीड़न; Q पर रेखाओं के बीच अधिक दूरी है → विरलन।','सही उत्तर: (A)।']},
+{t:0,fig:'trans',q:'आकृति में दर्शाई अनुप्रस्थ तरंग में दो क्रमागत शीर्षों के बीच की दूरी X तथा माध्य स्थिति से शीर्ष तक का अधिकतम विस्थापन Y है। X तथा Y क्रमशः क्या कहलाते हैं?',o:['आवृत्ति तथा आयाम','आयाम तथा तरंगदैर्ध्य','तरंगदैर्ध्य तथा आयाम','आवर्तकाल तथा आवृत्ति'],a:2,
+ e:['दो क्रमागत शीर्षों (या गर्तों) के बीच की दूरी <b>तरंगदैर्ध्य (λ)</b> कहलाती है; SI मात्रक = मीटर (m)।','माध्य स्थिति से शीर्ष/गर्त तक का अधिकतम विस्थापन <b>आयाम (A)</b> कहलाता है।','अतः X = तरंगदैर्ध्य, Y = आयाम। सही उत्तर: (C)।']},
+{t:0,q:'किसी ध्वनि तरंग की आवृत्ति 500 Hz तथा तरंगदैर्ध्य 0.68 m है। इस तरंग की चाल कितनी होगी?',o:['34 m/s','340 m/s','735 m/s','3.4 m/s'],a:1,
+ e:['दिया है: ν = 500 Hz, λ = 0.68 m','सूत्र: v = ν × λ','v = 500 × 0.68 = 340 m/s','सही उत्तर: (B) 340 m/s।']},
+{t:0,q:`किसी कंपमान वस्तु का आवर्तकाल T = 0.02 s है। इसकी आवृत्ति कितनी होगी? (सूत्र: ν = ${F(1,'T')})`,o:['0.02 Hz','2 Hz','50 Hz','500 Hz'],a:2,
+ e:['दिया है: T = 0.02 s',`सूत्र: ν = ${F(1,'T')}`,`ν = ${F(1,'0.02')} = 50 Hz`,'सही उत्तर: (C) 50 Hz।']},
+{t:0,q:'वायु में ध्वनि की चाल 340 m/s है। 170 Hz आवृत्ति की ध्वनि का तरंगदैर्ध्य कितना होगा?',o:['0.5 m','20 m','57800 m','2 m'],a:3,
+ e:['दिया है: v = 340 m/s, ν = 170 Hz',`v = νλ से λ = ${F('v','ν')}`,`λ = ${F(340,170)} = 2 m`,'सही उत्तर: (D) 2 m।']},
+{t:0,q:'एक ध्वनि तरंग की आवृत्ति 2 kHz तथा तरंगदैर्ध्य 35 cm है। यह 1.5 km की दूरी तय करने में कितना समय लेगी?',o:['2.14 s','0.47 s','21.4 s','4.28 s'],a:0,
+ e:['ν = 2 kHz = 2000 Hz, λ = 35 cm = 0.35 m, दूरी d = 1.5 km = 1500 m','चाल v = νλ = 2000 × 0.35 = 700 m/s',`समय t = ${F('d','v')} = ${F(1500,700)} ≈ 2.14 s`,'सही उत्तर: (A) 2.14 s।']},
+{t:0,q:'<b>कथन (A):</b> ध्वनि का तारत्व (pitch) उसके आयाम पर निर्भर करता है।<br><b>कारण (R):</b> ध्वनि की प्रबलता (loudness) तरंग के आयाम पर निर्भर करती है।',o:['A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है','A और R दोनों सत्य हैं, परंतु R, A की सही व्याख्या नहीं है','A सत्य है, परंतु R असत्य है','A असत्य है, परंतु R सत्य है'],a:3,
+ e:['तारत्व (pitch) ध्वनि की <b>आवृत्ति</b> पर निर्भर करता है, आयाम पर नहीं; अतः कथन A असत्य है।','प्रबलता (loudness) तरंग के <b>आयाम</b> पर निर्भर करती है; अतः कारण R सत्य है।','सही उत्तर: (D) A असत्य, R सत्य।']},
+{t:0,q:'सामान्य ताप पर विभिन्न माध्यमों में ध्वनि की चाल का सही क्रम कौन-सा है?',o:['वायु > जल > लोहा','जल > लोहा > वायु','लोहा > जल > वायु','लोहा > वायु > जल'],a:2,
+ e:['ध्वनि की चाल का क्रम: <b>ठोस > द्रव > गैस</b>, क्योंकि ठोस में कण पास-पास होते हैं और कंपन शीघ्र आगे बढ़ते हैं।','लगभग मान: लोहा ≈ 5950 m/s, जल ≈ 1480 m/s, वायु ≈ 344 m/s (22 °C)।','सही उत्तर: (C) लोहा > जल > वायु।']},
+{t:0,q:'400 Hz आवृत्ति की ध्वनि वायु से जल में प्रवेश करती है। यदि जल में ध्वनि की चाल 1480 m/s हो, तो जल में तरंगदैर्ध्य कितना होगा?',o:['0.27 m','3.7 m','0.85 m','1.48 m'],a:1,
+ e:['माध्यम बदलने पर <b>आवृत्ति नहीं बदलती</b> (वह स्रोत से निर्धारित होती है), अतः ν = 400 Hz।','जल में v = 1480 m/s',`λ = ${F('v','ν')} = ${F(1480,400)} = 3.7 m`,'सही उत्तर: (B) 3.7 m।']},
+/* ---- Topic 1: Reflection / Echo / SONAR ---- */
+{t:1,fig:'refl',q:'आकृति में ध्वनि का परावर्तन दर्शाया गया है। यदि आपतन कोण ∠i = 35° हो, तो आपतित किरण तथा परावर्तित किरण के बीच कुल कोण कितना होगा?',o:['35°','55°','70°','110°'],a:2,
+ e:['परावर्तन का नियम: <b>आपतन कोण = परावर्तन कोण</b>, अतः ∠r = ∠i = 35°।','दोनों कोण अभिलंब से मापे जाते हैं, इसलिए किरणों के बीच कोण = ∠i + ∠r = 35° + 35° = 70°।','(55° = 90° − 35°, यह सतह से बना कोण है; 110° = 2 × 55°, ये भ्रामक विकल्प हैं।)','सही उत्तर: (C) 70°।']},
+{t:1,q:'ध्वनि के परावर्तन के नियमों के संदर्भ में निम्न में से कौन-सा कथन सही है?',o:['आपतन कोण सदैव परावर्तन कोण से अधिक होता है','आपतित ध्वनि, परावर्तित ध्वनि तथा अभिलंब अलग-अलग तलों में होते हैं','ध्वनि केवल चिकने ठोस तल से ही परावर्तित हो सकती है','आपतन कोण = परावर्तन कोण; तथा आपतित दिशा, परावर्तित दिशा व अभिलंब एक ही तल में होते हैं'],a:3,
+ e:['पहला नियम: आपतन कोण (∠i) = परावर्तन कोण (∠r)।','दूसरा नियम: आपतित ध्वनि की दिशा, परावर्तित ध्वनि की दिशा तथा आपतन बिंदु पर खींचा गया अभिलंब – तीनों <b>एक ही तल</b> में होते हैं।','ध्वनि ठोस या द्रव की किसी भी सतह (चिकनी/खुरदरी, समतल/वक्र) से परावर्तित हो सकती है।','सही उत्तर: (D)।']},
+{t:1,q:'यदि वायु में ध्वनि की चाल 344 m/s हो, तो स्पष्ट प्रतिध्वनि सुनने के लिए परावर्तक सतह से न्यूनतम दूरी लगभग कितनी होनी चाहिए?',o:['17.2 m','34.4 m','8.6 m','344 m'],a:0,
+ e:['श्रवण स्थायित्व (persistence of hearing) लगभग <b>0.1 s</b> है; मूल ध्वनि और प्रतिध्वनि में कम से कम इतना अंतर चाहिए।','0.1 s में ध्वनि द्वारा तय कुल दूरी = 344 × 0.1 = 34.4 m (जाना + आना)।','परावर्तक की न्यूनतम दूरी d = 34.4 ÷ 2 = 17.2 m।','सही उत्तर: (A) 17.2 m।']},
+{t:1,q:'एक व्यक्ति पहाड़ी के सामने बंदूक चलाता है और 4 s बाद प्रतिध्वनि सुनता है। यदि वायु में ध्वनि की चाल 340 m/s है, तो पहाड़ी की दूरी कितनी है?',o:['340 m','1360 m','680 m','170 m'],a:2,
+ e:['ध्वनि को पहाड़ी तक जाने और लौटने में कुल समय t = 4 s लगा।','कुल तय दूरी = v × t = 340 × 4 = 1360 m (यह जाना + आना दोनों है)।',`पहाड़ी की दूरी d = ${F('v × t',2)} = ${F(1360,2)} = 680 m`,'सही उत्तर: (C) 680 m।']},
+{t:1,q:'एक जहाज़ से भेजी गई पराश्रव्य तरंग समुद्र तल से टकराकर 3 s बाद वापस मिलती है। यदि जल में ध्वनि की चाल 1500 m/s है, तो समुद्र की गहराई कितनी है?',o:['1500 m','2250 m','4500 m','750 m'],a:1,
+ e:['कुल समय t = 3 s, जल में v = 1500 m/s','तरंग द्वारा तय कुल दूरी = v × t = 1500 × 3 = 4500 m (नीचे जाना + ऊपर आना)',`गहराई d = ${F(4500,2)} = 2250 m`,'सही उत्तर: (B) 2250 m।']},
+{t:1,q:'SONAR का पूर्ण रूप क्या है?',o:['Sound Navigation And Ranging','Sound Network And Radar','Sonic Navigation And Radiation','Sound Noise And Ranging'],a:0,
+ e:['SONAR = <b>SO</b>und <b>NA</b>vigation <b>A</b>nd <b>R</b>anging।','यह पराश्रव्य तरंगें भेजकर और उनके परावर्तित संकेत (प्रतिध्वनि) को ग्रहण करके जल में वस्तुओं की दूरी, दिशा व चाल ज्ञात करने की तकनीक है।','सही उत्तर: (A)।']},
+{t:1,q:'संगीत-सभागार (Concert Hall) की छतें प्रायः वक्राकार बनाई जाती हैं, क्योंकि—',o:['इससे प्रतिध्वनि अधिक उत्पन्न होती है','इससे ध्वनि का अपवर्तन होता है','इससे सभागार का आयतन घट जाता है','वक्र छत से परावर्तित ध्वनि सभागार के सभी भागों में पहुँचती है'],a:3,
+ e:['वक्राकार छत मंच से आने वाली ध्वनि को परावर्तित करके <b>सभी श्रोताओं तक समान रूप से</b> पहुँचाती है।','इसका उद्देश्य प्रतिध्वनि पैदा करना नहीं, बल्कि ध्वनि के परावर्तन का उपयोग करके सब तक स्पष्ट ध्वनि पहुँचाना है।','सही उत्तर: (D)।']},
+{t:1,q:'निम्न में से कौन-सा उपकरण मुख्यतः ध्वनि के बार-बार (बहु) परावर्तन के सिद्धांत पर कार्य करता है?',o:['सोनार','स्टेथोस्कोप','बैरोमीटर','लैक्टोमीटर'],a:1,
+ e:['स्टेथोस्कोप की नली में हृदय की धड़कन की ध्वनि बार-बार परावर्तित होती हुई सीधे डॉक्टर के कान तक पहुँचती है।','सोनार पराश्रव्य तरंगों के परावर्तन (प्रतिध्वनि) से दूरी मापता है; बैरोमीटर दाब तथा लैक्टोमीटर दूध की शुद्धता मापता है।','सही उत्तर: (B) स्टेथोस्कोप।']},
+{t:1,fig:'sonar',q:'आकृति में दर्शाए सोनार द्वारा समुद्र की गहराई d ज्ञात करने के लिए (जल में चाल v, आने-जाने का कुल समय t) सही सूत्र कौन-सा है?',o:['d = v × t','d = (v × t) / 2','d = 2 × v × t','d = v / (2t)'],a:1,
+ e:['पराश्रव्य तरंग समुद्र तल तक जाती है और वापस आती है, अतः कुल दूरी = 2d।','2d = v × t',`इसलिए d = ${F('v × t',2)}`,'सही उत्तर: (B)।']},
+{t:1,q:'चमगादड़ अंधेरे में उड़ते समय बाधाओं तथा शिकार का पता कैसे लगाते हैं?',o:['अपनी तेज दृष्टि से, क्योंकि उनकी आँखें अंधेरे में देख सकती हैं','अपश्रव्य तरंगें छोड़कर तथा हवा के कंपन छूकर','पराश्रव्य तरंगें उत्पन्न करके तथा उनके परावर्तन (प्रतिध्वनि) को सुनकर','गंध के सहारे, क्योंकि वे ध्वनि नहीं सुन सकते'],a:2,
+ e:['चमगादड़ उड़ते समय उच्च आवृत्ति (20 kHz से अधिक) की <b>पराश्रव्य तरंगें</b> उत्पन्न करते हैं।','ये तरंगें बाधा या कीट से टकराकर परावर्तित होती हैं; चमगादड़ इस प्रतिध्वनि से वस्तु की दूरी व स्थिति जान लेता है (सोनार जैसा सिद्धांत)।','सही उत्तर: (C)।']},
+/* ---- Topic 2: Human hearing & descriptive ---- */
+{t:2,fig:'ear',q:'मानव कान की आकृति में अंकित Q तथा S भाग क्रमशः कौन-से हैं?',o:['Q – कर्णावर्त, S – कर्ण पटह','Q – कर्ण पटह, S – कर्णावर्त','Q – कर्ण-पल्लव, S – श्रवण तंत्रिका','Q – अस्थियाँ, S – कर्ण नलिका'],a:1,
+ e:['P = कर्ण-पल्लव (Pinna): बाहरी भाग, ध्वनि को एकत्र करता है।','Q = <b>कर्ण पटह (Eardrum)</b>: कर्ण नलिका के अंत में लगी पतली झिल्ली, जो ध्वनि कंपनों से कंपित होती है।','R = मध्य कर्ण की तीन अस्थियाँ (हथौड़ी, निहाई, रकाब)।','S = <b>कर्णावर्त (Cochlea)</b>: घोंघे जैसी कुंडलित नली, जो कंपनों को विद्युत संकेतों में बदलती है।','सही उत्तर: (B)।']},
+{t:2,q:'ध्वनि के कान में प्रवेश करके मस्तिष्क तक पहुँचने का सही क्रम कौन-सा है?',o:['कर्ण-पल्लव → कर्ण पटह → कर्ण नलिका → कर्णावर्त → अस्थियाँ','कर्ण नलिका → कर्ण-पल्लव → अस्थियाँ → कर्ण पटह → कर्णावर्त','कर्ण-पल्लव → कर्ण नलिका → कर्णावर्त → अस्थियाँ → कर्ण पटह','कर्ण-पल्लव → कर्ण नलिका → कर्ण पटह → मध्य कर्ण की अस्थियाँ → कर्णावर्त → श्रवण तंत्रिका → मस्तिष्क'],a:3,
+ e:['कर्ण-पल्लव ध्वनि को एकत्र करके <b>कर्ण नलिका</b> में भेजता है।','कर्ण नलिका के सिरे पर स्थित <b>कर्ण पटह</b> कंपित होता है।','मध्य कर्ण की तीन अस्थियाँ कंपनों को बढ़ाकर आंतरिक कान के <b>कर्णावर्त</b> तक पहुँचाती हैं।','कर्णावर्त कंपनों को विद्युत संकेतों में बदलता है; <b>श्रवण तंत्रिका</b> इन्हें मस्तिष्क तक ले जाती है।','सही उत्तर: (D)।']},
+{t:2,q:'मध्य कर्ण में स्थित हथौड़ी (मैलियस), निहाई (इन्कस) तथा रकाब (स्टेपीज़) का मुख्य कार्य क्या है?',o:['कर्ण पटह के कंपनों को प्रवर्धित करके आंतरिक कान तक पहुँचाना','कंपनों को विद्युत संकेतों में बदलना','कान के भीतर दाब को संतुलित रखना','ध्वनि को एकत्र करके कर्ण नलिका में भेजना'],a:0,
+ e:['तीनों अस्थियाँ लीवर की भाँति जुड़ी होती हैं; ये कर्ण पटह के कंपनों का <b>दाब प्रवर्धित</b> करके आंतरिक कान (कर्णावर्त) तक भेजती हैं।','कंपनों को विद्युत संकेतों में बदलना – कर्णावर्त का कार्य है।','ध्वनि एकत्र करना – कर्ण-पल्लव का कार्य है।','सही उत्तर: (A)।']},
+{t:2,q:'सामान्य स्वस्थ मनुष्य के लिए ध्वनि की श्रव्य परास (audible range) कितनी होती है?',o:['2 Hz से 2000 Hz','20 kHz से 200 kHz','20 Hz से 20,000 Hz','200 Hz से 2000 Hz'],a:2,
+ e:['मनुष्य सामान्यतः <b>20 Hz से 20,000 Hz (20 kHz)</b> तक की आवृत्ति सुन सकता है।','20 Hz से कम → अपश्रव्य (Infrasonic); 20 kHz से अधिक → पराश्रव्य (Ultrasonic); दोनों मनुष्य नहीं सुन पाता।','सही उत्तर: (C)।']},
+{t:2,q:'विद्युत घंटी को वायुरोधी बेल-जार में रखकर वायु निकालने पर घंटी की ध्वनि धीरे-धीरे क्षीण होती जाती है। यह प्रयोग क्या सिद्ध करता है?',o:['ध्वनि केवल ठोस माध्यम में चलती है','ध्वनि के संचरण के लिए माध्यम आवश्यक है','ध्वनि की चाल प्रकाश से अधिक होती है','वायु स्वयं ध्वनि उत्पन्न करती है'],a:1,
+ e:['वायु निकालने पर जार में माध्यम (वायु के कण) घटते जाते हैं।','घंटी का चलना दिखता रहता है, पर ध्वनि क्षीण होती जाती है – निर्वात में ध्वनि नहीं पहुँचती।','अतः ध्वनि के संचरण के लिए <b>माध्यम आवश्यक</b> है। सही उत्तर: (B)।']},
+{t:2,q:'निम्न में से कौन-सा पराश्रव्य तरंगों (Ultrasound) का उपयोग <b>नहीं</b> है?',o:['धातु के ब्लॉकों में दरारों/दोषों का पता लगाना','अल्ट्रासोनोग्राफी द्वारा शरीर के अंगों की छवि बनाना','जटिल आकार के पुर्जों की सफाई करना','विद्युत ऊर्जा उत्पन्न करके घरों को प्रकाशित करना'],a:3,
+ e:['पराश्रव्य तरंगों से धातु-ब्लॉकों की दरारें खोजी जाती हैं, अल्ट्रासोनोग्राफी की जाती है तथा पुर्जों की सफाई भी होती है।','पराश्रव्य तरंगों का उपयोग घरों को प्रकाशित करने हेतु विद्युत उत्पादन में नहीं होता।','सही उत्तर: (D)।']},
+{t:2,q:'अनुप्रस्थ तथा अनुदैर्ध्य तरंगों में मुख्य अंतर क्या है?',o:['अनुप्रस्थ तरंग में कण संचरण की दिशा के समानांतर तथा अनुदैर्ध्य में लंबवत कंपन करते हैं','अनुप्रस्थ तरंग में संपीड़न-विरलन बनते हैं तथा अनुदैर्ध्य में शीर्ष-गर्त','अनुप्रस्थ तरंग में कण संचरण की दिशा के लंबवत तथा अनुदैर्ध्य में समानांतर कंपन करते हैं','अनुप्रस्थ तरंग केवल गैसों में तथा अनुदैर्ध्य केवल ठोसों में चलती है'],a:2,
+ e:['<b>अनुप्रस्थ तरंग:</b> कण तरंग की दिशा के <b>लंबवत</b> कंपन करते हैं; शीर्ष व गर्त बनते हैं (जैसे रस्सी में तरंग)।','<b>अनुदैर्ध्य तरंग:</b> कण तरंग की दिशा के <b>समानांतर</b> कंपन करते हैं; संपीड़न व विरलन बनते हैं (जैसे वायु में ध्वनि)।','विकल्प (B) में दोनों की विशेषताएँ उलट दी गई हैं; (D) गलत है क्योंकि अनुदैर्ध्य तरंगें ठोस, द्रव व गैस तीनों में चलती हैं।','सही उत्तर: (C)।']},
+{t:2,q:'<b>कथन (A):</b> नरम पर्दों व कालीन वाले कमरे में अनुरणन (reverberation) कम होता है।<br><b>कारण (R):</b> वायु में ध्वनि की चाल ठोसों की तुलना में कम होती है।',o:['A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है','A और R दोनों सत्य हैं, परंतु R, A की सही व्याख्या नहीं है','A सत्य है, परंतु R असत्य है','A असत्य है, परंतु R सत्य है'],a:1,
+ e:['कथन A सत्य: पर्दे, कालीन जैसे नरम पदार्थ ध्वनि को अवशोषित कर लेते हैं, इसलिए बार-बार परावर्तन कम होता है और अनुरणन घटता है।','कारण R भी सत्य है (वायु में चाल ≈ 344 m/s, ठोसों में कई हजार m/s)।','परंतु अनुरणन कम होने का कारण <b>ध्वनि का अवशोषण</b> है, चाल की तुलना नहीं; अतः R, A की सही व्याख्या नहीं है।','सही उत्तर: (B)।']},
+{t:2,q:'प्रतिध्वनि (Echo) तथा अनुरणन (Reverberation) में सही अंतर कौन-सा है?',o:['दोनों एक ही घटना हैं, केवल नाम भिन्न हैं','प्रतिध्वनि अपवर्तन से तथा अनुरणन विवर्तन से उत्पन्न होता है','प्रतिध्वनि में बार-बार परावर्तित ध्वनियाँ मिलकर देर तक गूँजती हैं, जबकि अनुरणन में परावर्तित ध्वनि अलग सुनाई देती है','प्रतिध्वनि में परावर्तित ध्वनि मूल ध्वनि से कम से कम 0.1 s बाद अलग सुनाई देती है, जबकि अनुरणन में बार-बार परावर्तित ध्वनियाँ मिलकर देर तक गूँजती रहती हैं'],a:3,
+ e:['<b>प्रतिध्वनि:</b> परावर्तक दूर (≥ 17.2 m) होने से परावर्तित ध्वनि मूल ध्वनि के कम से कम 0.1 s बाद अलग से सुनाई देती है।','<b>अनुरणन:</b> बड़े हॉल में ध्वनि दीवारों/छत से बार-बार परावर्तित होकर मूल ध्वनि में मिलती है और देर तक गूँजती रहती है; इसे घटाने के लिए ध्वनि-अवशोषक सामग्री (पर्दे, कालीन, फाइबर-बोर्ड) लगाई जाती है।','दोनों घटनाएँ परावर्तन से ही बनती हैं, अपवर्तन/विवर्तन से नहीं।','सही उत्तर: (D)।']},
+{t:2,q:'भूकंप का मुख्य झटका आने से पहले पृथ्वी में उत्पन्न होने वाली किन ध्वनि तरंगों को सुनकर कई जंतु बेचैन हो जाते हैं?',o:['श्रव्य तरंगें (20 Hz – 20 kHz)','पराश्रव्य तरंगें (20 kHz से अधिक)','अपश्रव्य तरंगें (20 Hz से कम)','रेडियो तरंगें'],a:2,
+ e:['भूकंप के मुख्य झटके से पहले कम आवृत्ति की <b>अपश्रव्य (Infrasonic)</b> तरंगें उत्पन्न होती हैं।','मनुष्य इन्हें नहीं सुन पाता, परंतु कई जंतु इन्हें पहचानकर बेचैन हो जाते हैं (गैंडे भी लगभग 5 Hz की अपश्रव्य ध्वनि से संवाद करते हैं)।','रेडियो तरंगें विद्युत-चुंबकीय होती हैं, ध्वनि तरंगें नहीं। सही उत्तर: (C)।']}
+];
+if(Q.length!==NQ)console.error('Question count mismatch',Q.length);
+
+/* ============ AUDIO (Web Audio API) ============ */
+let AC=null;
+let sfxOn=localStorage.getItem(SFX_KEY)!=='off';
+function getAC(){
+  if(AC===false)return null;
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=false;return null;}}
+  if(AC.state==='suspended')AC.resume();
+  return AC;
+}
+function tone(f,d,type='sine',vol=.1,delay=0,f2){
+  if(!sfxOn)return;const c=getAC();if(!c)return;
+  const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);
+}
+const SFX={
+  click(){tone(520,.05,'square',.035,0,380)},
+  tick(){tone(880,.06,'triangle',.08);tone(1320,.05,'sine',.05,.04)},
+  chime(){tone(784,.35,'sine',.09);tone(1175,.5,'sine',.07,.09)},
+  done(){[523,659,784,1047].forEach((f,i)=>tone(f,.3,'sine',.1,i*.14));tone(1319,.6,'triangle',.07,.6)},
+  alert(){for(let i=0;i<4;i++)tone(i%2?540:760,.2,'square',.06,i*.26)}
+};
+function setSfx(on,silent){
+  sfxOn=on;localStorage.setItem(SFX_KEY,on?'on':'off');
+  $('sfxBtn').textContent=on?'🔊 SFX: On':'🔇 SFX: Off';$('sfxBtn').setAttribute('aria-pressed',on);
+  $('sfxChk').checked=on;if(on&&!silent)SFX.chime();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b&&b.dataset.sfx!=='none'&&!b.disabled)SFX.click();
+});
+$('sfxBtn').addEventListener('click',()=>setSfx(!sfxOn));
+$('sfxChk').addEventListener('change',e=>setSfx(e.target.checked));
+
+/* ============ UI UTILS ============ */
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+function showScreen(id){['welcome','test','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+  $('timerChip').classList.toggle('hidden',id!=='test');
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});}
+function modal(html,acts){
+  const box=$('modalBox');box.innerHTML=html+'<div class="acts"></div>';
+  const a=box.querySelector('.acts');
+  acts.forEach(x=>{const b=document.createElement('button');b.className='btn '+x.cls;b.textContent=x.t;b.dataset.sfx=x.sfx||'';b.onclick=()=>{closeModal();x.fn&&x.fn();};a.appendChild(b);});
+  $('modal').classList.remove('hidden');
+}
+function closeModal(){$('modal').classList.add('hidden');}
+const fmtTime=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const fmtTaken=s=>Math.floor(s/60)+' मिनट '+(s%60)+' सेकंड';
+
+/* ============ STATE ============ */
+let S={name:'',ans:Array(NQ).fill(-1),mark:Array(NQ).fill(false),cur:0,remaining:TOTAL,started:false};
+let deadline=0,timerId=null;
+function save(){if(S.started)try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function loadSession(){
+  try{const d=JSON.parse(localStorage.getItem(KEY));
+    if(d&&d.started&&Array.isArray(d.ans)&&d.ans.length===NQ&&Array.isArray(d.mark)&&d.mark.length===NQ&&typeof d.remaining==='number'){
+      d.cur=Math.min(Math.max(+d.cur||0,0),NQ-1);return d;}}catch(e){}
+  return null;
+}
+
+/* ============ TEST RENDER ============ */
+function optHTML(i,mode,q){
+  // mode: 'test' or 'review'
+  return q.o.map((txt,k)=>{
+    if(mode==='test'){
+      const sel=S.ans[i]===k;
+      return `<label class="opt ${sel?'sel':''}"><input type="radio" name="q${i}" value="${k}" ${sel?'checked':''}><span class="letter">${LET[k]}</span><span class="txt">${txt}</span><span class="tickmark">${sel?'✓':''}</span></label>`;
+    }
+    const my=S.ans[i],cor=q.a===k,wrong=my===k&&!cor;
+    return `<div class="opt static ${cor?'ok':''} ${wrong?'bad':''}"><span class="letter">${LET[k]}</span><span class="txt">${txt}</span>${cor?'<span class="badge g">✔ सही उत्तर</span>':''}${wrong?'<span class="badge r">✖ आपका उत्तर</span>':''}${(my===k&&cor)?'<span class="badge g">आपका उत्तर</span>':''}</div>`;
+  }).join('');
+}
+function qBody(i,mode){
+  const q=Q[i];
+  return `<div class="qhead"><span class="qno">प्रश्न ${i+1} / ${NQ}</span><span class="topic-tag t${q.t}">${TSHORT[q.t]}</span></div>
+  <div class="qtext">${q.q}</div>
+  ${q.fig?`<div class="fig">${FIGS[q.fig]}<div class="figcap">${CAPS[q.fig]}</div></div>`:''}
+  <div class="opts" role="radiogroup" aria-label="विकल्प">${optHTML(i,mode,q)}</div>`;
+}
+function renderQuestion(){
+  const i=S.cur;$('qcard').innerHTML=qBody(i,'test');
+  $('prevBtn').disabled=i===0;$('nextBtn').disabled=i===NQ-1;
+  const m=$('markBtn');m.classList.toggle('on',S.mark[i]);m.textContent=S.mark[i]?'🔖 पुनर्विचार हटाएँ':'🔖 पुनर्विचार';
+  $('clearBtn').disabled=S.ans[i]===-1;
+}
+function renderPalette(){
+  const p=$('palette');p.innerHTML='';
+  for(let i=0;i<NQ;i++){
+    const b=document.createElement('button');b.textContent=i+1;
+    b.className=(S.ans[i]>=0?'ans ':'')+(S.mark[i]?'mrk ':'')+(i===S.cur?'cur':'');
+    b.setAttribute('aria-label','प्रश्न '+(i+1)+(S.ans[i]>=0?' उत्तर दिया':' छोड़ा')+(S.mark[i]?' पुनर्विचार':''));
+    b.onclick=()=>go(i);p.appendChild(b);
+  }
+}
+function counts(){const a=S.ans.filter(x=>x>=0).length,m=S.mark.filter(Boolean).length;return{a,m,u:NQ-a};}
+function updateStats(){const c=counts();$('cA').textContent=c.a;$('cM').textContent=c.m;$('cU').textContent=c.u;
+  $('progTxt').textContent=c.a+' / '+NQ+' हल';$('progBar').style.width=(c.a/NQ*100)+'%';}
+function refresh(){renderQuestion();renderPalette();updateStats();save();}
+function go(i){S.cur=i;refresh();$('qcard').scrollIntoView({behavior:'smooth',block:'start'});}
+$('qcard').addEventListener('change',e=>{
+  if(e.target.matches('input[type=radio]')){S.ans[S.cur]=+e.target.value;SFX.tick();refresh();}
+});
+$('prevBtn').onclick=()=>{if(S.cur>0)go(S.cur-1)};
+$('nextBtn').onclick=()=>{if(S.cur<NQ-1)go(S.cur+1)};
+$('markBtn').onclick=()=>{S.mark[S.cur]=!S.mark[S.cur];SFX.chime();toast(S.mark[S.cur]?'🔖 प्रश्न '+(S.cur+1)+' पुनर्विचार के लिए चिह्नित':'पुनर्विचार चिह्न हटाया गया');refresh();};
+$('clearBtn').onclick=()=>{if(S.ans[S.cur]===-1)return;S.ans[S.cur]=-1;SFX.chime();toast('उत्तर हटाया गया');refresh();};
+$('submitBtn').onclick=()=>{
+  const c=counts();
+  modal(`<h3>📤 टेस्ट सबमिट करें?</h3><p>उत्तर दिए: <b>${c.a}</b> • छोड़े: <b>${c.u}</b> • पुनर्विचार: <b>${c.m}</b><br>बचा समय: <b>${fmtTime(S.remaining)}</b></p>${c.u?'<p style="color:#b45309;font-weight:600">⚠️ '+c.u+' प्रश्न अभी बिना उत्तर के हैं।</p>':''}`,
+   [{t:'वापस जाएँ',cls:'btn-gray'},{t:'हाँ, सबमिट करें',cls:'btn-ok',fn:()=>submitTest(false),sfx:'none'}]);
+};
+
+/* ============ TIMER ============ */
+function updateTimer(){
+  $('timerTxt').textContent=fmtTime(S.remaining);
+  const t=$('timerChip');t.classList.toggle('warn',S.remaining<=300&&S.remaining>60);t.classList.toggle('danger',S.remaining<=60);
+}
+function tickTimer(){
+  const r=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  if(r!==S.remaining){S.remaining=r;updateTimer();save();}
+  if(r===300&&!tickTimer.w5){tickTimer.w5=1;toast('⏰ केवल 5 मिनट शेष!');SFX.chime();}
+  if(r<=0){clearInterval(timerId);timerId=null;SFX.alert();toast('⌛ समय समाप्त! टेस्ट ऑटो-सबमिट हो रहा है…');setTimeout(()=>submitTest(true),900);}
+}
+function startTimer(){
+  clearInterval(timerId);tickTimer.w5=S.remaining<=300;
+  deadline=Date.now()+S.remaining*1000;updateTimer();
+  timerId=setInterval(tickTimer,250);
+}
+window.addEventListener('beforeunload',()=>{if(S.started&&timerId){S.remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));save();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.started&&timerId){S.remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));save();}});
+
+/* ============ START / SUBMIT ============ */
+function beginTest(resume){
+  $('stuName').textContent=S.name;$('stuChip').classList.remove('hidden');
+  showScreen('test');refresh();startTimer();
+  if(resume)toast('♻️ पिछला सेशन बहाल किया गया – बचा समय '+fmtTime(S.remaining));
+}
+$('startBtn').onclick=()=>{
+  const n=$('nameInput').value.trim();
+  if(n.length<2){$('nameErr').classList.remove('hidden');$('nameInput').focus();return;}
+  $('nameErr').classList.add('hidden');
+  localStorage.setItem(NAME_KEY,n);localStorage.removeItem(RES_KEY);
+  S={name:n,ans:Array(NQ).fill(-1),mark:Array(NQ).fill(false),cur:0,remaining:TOTAL,started:true};
+  getAC();SFX.chime();save();beginTest(false);
+};
+$('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('startBtn').click();});
+
+function submitTest(auto){
+  if(!S.started)return;
+  clearInterval(timerId);timerId=null;
+  const taken=auto?TOTAL:Math.min(TOTAL,Math.max(0,TOTAL-S.remaining));
+  const res={name:S.name,ans:S.ans.slice(),taken,auto,ts:Date.now()};
+  S.started=false;localStorage.removeItem(KEY);
+  try{localStorage.setItem(RES_KEY,JSON.stringify(res));}catch(e){}
+  if(!auto)SFX.done();
+  renderResult(res);
+}
+
+/* ============ RESULT ============ */
+let RES=null,rvFilter='all';
+function evaluate(res){
+  const st=[];let c=0,w=0,u=0;const tp=[0,1,2].map(()=>({t:0,c:0,w:0,u:0}));
+  res.ans.forEach((a,i)=>{const q=Q[i];tp[q.t].t++;
+    if(a<0){u++;tp[q.t].u++;st.push('u');}
+    else if(a===q.a){c++;tp[q.t].c++;st.push('c');}
+    else{w++;tp[q.t].w++;st.push('w');}});
+  return{c,w,u,tp,st};
+}
+function renderResult(res){
+  RES=res;S.ans=res.ans.slice();S.name=res.name;
+  $('stuName').textContent=res.name;$('stuChip').classList.remove('hidden');
+  const ev=evaluate(res),att=ev.c+ev.w,acc=att?Math.round(ev.c/att*100):0,pct=Math.round(ev.c/NQ*100);
+  const col=pct>=75?'#22c55e':pct>=50?'#f59e0b':'#ef4444';
+  const sug=[];
+  if(pct>=90)sug.push(['g','🏆 शानदार प्रदर्शन, '+esc(res.name)+'! आपकी तैयारी बोर्ड-स्तर की है। अब पिछले वर्षों के प्रश्न-पत्र हल करके गति व सटीकता और बढ़ाएँ।']);
+  else if(pct>=75)sug.push(['g','👏 बहुत अच्छा! आपकी पकड़ मज़बूत है। गलत प्रश्नों की व्याख्या एक बार ध्यान से पढ़ें, 90% से ऊपर पहुँचना आसान है।']);
+  else if(pct>=60)sug.push(['w','🙂 अच्छा प्रयास! बुनियादी अवधारणाएँ ठीक हैं, पर सूत्रों (v = νλ, ν = 1/T) और परिभाषाओं का नियमित अभ्यास करें।']);
+  else if(pct>=40)sug.push(['w','📘 औसत प्रदर्शन। NCERT अध्याय 11 को आरेखों सहित दोबारा पढ़ें, फिर यह टेस्ट पुनः दें। हिम्मत न हारें – सुधार निश्चित है!']);
+  else sug.push(['r','💪 घबराइए नहीं, यह सीखने की शुरुआत है। पहले अध्याय के मुख्य बिंदु (तरंग के प्रकार, तरंगदैर्ध्य, आवृत्ति, प्रतिध्वनि, कान की संरचना) पढ़ें, फिर Wave Explorer से अभ्यास करें और दोबारा प्रयास करें।']);
+  const tips=['तरंग गुण: संपीड़न-विरलन, आयाम, तरंगदैर्ध्य, आवर्तकाल तथा v = νλ वाले संख्यात्मक प्रश्नों को इकाई-परिवर्तन (kHz→Hz, cm→m) के साथ हल करने का अभ्यास करें।','प्रतिध्वनि/सोनार: ध्वनि के "जाने + आने" की कुल दूरी को ध्यान रखें – d = vt/2। परावर्तन के नियम और 17.2 m की न्यूनतम दूरी याद रखें।','श्रवण व वर्णनात्मक: कान के भागों का क्रम, श्रव्य परास (20 Hz–20 kHz), अनुरणन व प्रतिध्वनि तथा अनुप्रस्थ/अनुदैर्ध्य तरंग के अंतर को चित्र बनाकर दोहराएँ।'];
+  ev.tp.forEach((x,i)=>{const p=x.c/x.t*100;if(p<60)sug.push(['w','⚠️ <b>'+TSHORT[i]+'</b> ('+x.c+'/'+x.t+'): '+tips[i]]);});
+  if(ev.u>0)sug.push(['w','⏱ '+ev.u+' प्रश्न छोड़े गए। परीक्षा में कोई प्रश्न खाली न छोड़ें; पहले आसान प्रश्न हल करें, कठिन को Mark for Review करें।']);
+  if(ev.w>=5)sug.push(['r','🔍 '+ev.w+' उत्तर गलत हैं – नीचे "गलत (Incorrect)" फ़िल्टर लगाकर प्रत्येक हल पढ़ें और अपनी कॉपी में नोट करें।']);
+  if(res.auto)sug.push(['w','⌛ आपका समय समाप्त हो गया था। अगली बार हर प्रश्न पर औसतन 1 मिनट से कम लगाने का लक्ष्य रखें।']);
+  else if(res.taken<=TOTAL*0.5&&ev.w>3)sug.push(['w','🐢 आपने जल्दी टेस्ट पूरा किया, पर कुछ उत्तर गलत हैं – सबमिट से पहले उत्तर दोबारा जाँचें।']);
+
+  $('result').innerHTML=`
+  <div class="score-hero">
+    <div class="ring" style="--p:${pct};--c:${col}"><div><div><b>${ev.c}/${NQ}</b><span>${pct}%</span></div></div></div>
+    <div class="sh-info">
+      <div style="opacity:.85">📜 स्कोरकार्ड</div>
+      <h2>${esc(res.name)}</h2>
+      <div>अध्याय 11 : ध्वनि • कक्षा 9 विज्ञान (UP Board)</div>
+      <div class="mini">
+        <div><b>${ev.c} / ${NQ}</b><span>कुल अंक</span></div>
+        <div><b>${acc}%</b><span>सटीकता (Accuracy)</span></div>
+        <div><b style="color:#86efac">${ev.c}</b><span>सही</span></div>
+        <div><b style="color:#fca5a5">${ev.w}</b><span>गलत</span></div>
+        <div><b style="color:#fde68a">${ev.u}</b><span>बिना हल किए</span></div>
+      </div>
+      <div style="margin-top:10px">⏱ <b>लिया गया समय:</b> ${fmtTaken(res.taken)} ${res.auto?'(समय समाप्त – ऑटो-सबमिट)':''}</div>
+    </div>
+  </div>
+  <div class="notice" style="border-radius:14px;margin-bottom:16px">⚠️ <b>आवश्यक निर्देश:</b> टेस्ट सबमिट करने के बाद उत्तर सही से match करके अपनी कॉपी पर ज़रूर नोट कर लें।</div>
+  <div class="card"><h2>📚 उप-विषयवार प्रदर्शन (Topic-wise Breakdown)</h2>
+    <div style="overflow-x:auto"><table class="tp"><tr><th>उप-विषय</th><th>कुल</th><th>सही</th><th>गलत</th><th>छोड़े</th><th>प्रतिशत</th></tr>
+    ${ev.tp.map((x,i)=>{const p=Math.round(x.c/x.t*100);const cc=p>=70?'#22c55e':p>=40?'#f59e0b':'#ef4444';
+      return `<tr><td>${TOPICS[i]}</td><td>${x.t}</td><td style="color:#16a34a;font-weight:800">${x.c}</td><td style="color:#dc2626;font-weight:800">${x.w}</td><td style="color:#b45309;font-weight:800">${x.u}</td><td><b>${p}%</b><div class="mbar"><i style="width:${p}%;background:${cc}"></i></div></td></tr>`;}).join('')}
+    </table></div></div>
+  <div class="card"><h2>💡 प्रदर्शन सुझाव (Performance Suggestions)</h2><ul class="sugg">${sug.map(s=>`<li class="${s[0]}">${s[1]}</li>`).join('')}</ul></div>
+  <div class="card"><h2>📝 उत्तर-सारणी (कॉपी में नोट करने के लिए)</h2>
+    <p style="margin:0 0 8px;color:#475569">अपने उत्तर और सही उत्तर को match करके कॉपी में लिखें।</p>
+    <div class="keygrid">${res.ans.map((a,i)=>`<div class="${ev.st[i]==='c'?'k-ok':ev.st[i]==='w'?'k-bad':''}"><b>Q${i+1}.</b> आपका: ${a>=0?LET[a]:'—'} | सही: <b>${LET[Q[i].a]}</b> ${ev.st[i]==='c'?'✔':ev.st[i]==='w'?'✖':'○'}</div>`).join('')}</div></div>
+  <div class="card noprint" style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-pri" id="rsExp">🔬 Wave Explorer खोलें</button>
+    <button class="btn btn-gray" onclick="window.print()">🖨 प्रिंट / PDF</button>
+    <button class="btn btn-ok" id="rsNew">🔄 नया टेस्ट शुरू करें</button>
+  </div>
+  <div class="card"><h2>🔎 विस्तृत Review (चरण-दर-चरण हल)</h2>
+    <div class="filters noprint" id="filters">
+      <button data-f="all">सभी (All) · ${NQ}</button><button data-f="w">गलत (Incorrect) · ${ev.w}</button><button data-f="u">छोड़े गए (Unattempted) · ${ev.u}</button>
+    </div>
+  </div>
+  <div id="reviewList"></div>`;
+  $('rsExp').onclick=openDrawer;
+  $('rsNew').onclick=()=>modal('<h3>🔄 नया टेस्ट?</h3><p>वर्तमान स्कोरकार्ड हट जाएगा। क्या आपने उत्तर अपनी कॉपी में नोट कर लिए हैं?</p>',[{t:'रद्द करें',cls:'btn-gray'},{t:'हाँ, नया टेस्ट',cls:'btn-pri',fn:resetAll}]);
+  $('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;rvFilter=b.dataset.f;drawReview();};
+  rvFilter='all';showScreen('result');drawReview();
+}
+function drawReview(){
+  const ev=evaluate(RES);
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===rvFilter));
+  let h='';
+  for(let i=0;i<NQ;i++){
+    const s=ev.st[i];if(rvFilter!=='all'&&s!==rvFilter)continue;
+    const q=Q[i],my=RES.ans[i];
+    h+=`<div class="card rv ${s}">
+      <div style="display:flex;justify-content:flex-end"><span class="status ${s}">${s==='c'?'✔ सही':s==='w'?'✖ गलत':'○ छोड़ा गया'}</span></div>
+      ${qBody(i,'review')}
+      <div class="ansline">आपका उत्तर: <span style="color:${s==='c'?'#16a34a':s==='w'?'#dc2626':'#b45309'}">${my>=0?LET[my]+') '+q.o[my]:'कोई उत्तर नहीं दिया'}</span><br>सही उत्तर: <span style="color:#16a34a">${LET[q.a]}) ${q.o[q.a]}</span></div>
+      <div class="expl"><h4>📖 चरण-दर-चरण हल / व्याख्या</h4><ol>${q.e.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;
+  }
+  if(!h)h='<div class="card" style="text-align:center;font-weight:700">🎉 इस श्रेणी में कोई प्रश्न नहीं है।</div>';
+  $('reviewList').innerHTML=h;
+}
+function resetAll(){
+  localStorage.removeItem(RES_KEY);localStorage.removeItem(KEY);
+  S={name:'',ans:Array(NQ).fill(-1),mark:Array(NQ).fill(false),cur:0,remaining:TOTAL,started:false};
+  $('stuChip').classList.add('hidden');$('nameInput').value=localStorage.getItem(NAME_KEY)||'';
+  showScreen('welcome');
+}
+
+/* ============ WAVE EXPLORER ============ */
+const MED={air:{n:'वायु (गैस)',v:344,cols:26,r:3.2},water:{n:'जल (द्रव)',v:1482,cols:38,r:3.6},iron:{n:'लोहा (ठोस)',v:5950,cols:52,r:4},vac:{n:'निर्वात',v:0,cols:0,r:0}};
+const ex={f:440,a:60,m:'air',playing:false};
+let exOpen=false,raf=0,dimW={},exA=null;
+function sizeCv(cv,h){const dpr=window.devicePixelRatio||1,w=cv.clientWidth||600;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return{c,w,h};}
+function resizeEx(){dimW={wv:sizeCv($('cvWave'),210),pt:sizeCv($('cvPart'),190)};}
+function exCycles(){const m=MED[ex.m]===MED.vac?MED.air:MED[ex.m];const ratio=(ex.f/m.v)/(440/344);return Math.max(.6,Math.min(7,2*Math.sqrt(ratio)));}
+function exPhase(t){const fv=.5+Math.log10(ex.f/100)/Math.log10(20);return fv*t;}
+function drawWave(t){
+  const{c,w:W,h:H}=dimW.wv;c.clearRect(0,0,W,H);
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f172a');g.addColorStop(1,'#1e3a8a');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const cy=H/2+18,L=W-40;
+  if(ex.m==='vac'){
+    c.strokeStyle='#64748b';c.setLineDash([6,5]);c.beginPath();c.moveTo(20,cy);c.lineTo(W-20,cy);c.stroke();c.setLineDash([]);
+    c.fillStyle='#fca5a5';c.font='700 15px sans-serif';c.textAlign='center';c.fillText('निर्वात (Vacuum): माध्यम नहीं → ध्वनि तरंग संचरित नहीं होती',W/2,cy-20);return;}
+  const cyc=exCycles(),lam=L/cyc,ph=exPhase(t),amp=ex.a/100*(H*.3);
+  for(let k=5;k>=0;k--){
+    const ox=20+k*4,oy=-k*6;
+    c.beginPath();
+    for(let x=0;x<=L;x+=3){const y=cy+oy-amp*Math.sin(2*Math.PI*(x/lam-ph));x===0?c.moveTo(ox+x,y):c.lineTo(ox+x,y);}
+    c.strokeStyle=k===0?'#38bdf8':`rgba(129,140,248,${.5-k*.07})`;c.lineWidth=k===0?3.2:2;c.stroke();
+    if(k===0){c.lineTo(ox+L,cy);c.lineTo(ox,cy);c.closePath();c.fillStyle='rgba(56,189,248,.12)';c.fill();}
+  }
+  c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([5,4]);c.beginPath();c.moveTo(20,cy);c.lineTo(20+L,cy);c.stroke();c.setLineDash([]);
+  // wavelength marker
+  let x1=(lam*(.25+ph))%lam;if(x1<12)x1+=lam;const x2=x1+lam;
+  c.font='700 13px sans-serif';c.textAlign='center';
+  if(x2<L-4){const yy=Math.max(22,cy-amp-18);
+    c.strokeStyle='#fbbf24';c.fillStyle='#fbbf24';c.lineWidth=1.6;
+    c.beginPath();c.moveTo(20+x1,yy);c.lineTo(20+x2,yy);c.stroke();
+    [[20+x1,1],[20+x2,-1]].forEach(([x,d])=>{c.beginPath();c.moveTo(x,yy);c.lineTo(x+7*d,yy-4);c.lineTo(x+7*d,yy+4);c.closePath();c.fill();});
+    c.fillText('λ (तरंगदैर्ध्य)',20+(x1+x2)/2,yy-6);}
+  // amplitude marker
+  c.strokeStyle='#4ade80';c.fillStyle='#4ade80';c.beginPath();c.moveTo(W-14,cy);c.lineTo(W-14,cy-amp);c.stroke();
+  c.beginPath();c.moveTo(W-14,cy-amp);c.lineTo(W-18,cy-amp+7);c.lineTo(W-10,cy-amp+7);c.closePath();c.fill();
+  c.textAlign='right';c.fillText('A',W-20,cy-amp/2);
+  c.fillStyle='#cbd5e1';c.font='11px sans-serif';c.textAlign='left';c.fillText('विस्थापन – दूरी (मंद गति)',12,16);
+}
+function drawParticles(t){
+  const{c,w:W,h:H}=dimW.pt;c.clearRect(0,0,W,H);
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#111827');g.addColorStop(1,'#1f2937');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const m=MED[ex.m];
+  if(ex.m==='vac'){c.fillStyle='#fca5a5';c.font='700 15px sans-serif';c.textAlign='center';c.fillText('कोई कण नहीं – कंपन आगे नहीं बढ़ सकते',W/2,H/2);return;}
+  const cyc=exCycles(),ph=exPhase(t),R=6,n=m.cols,A=ex.a/100;
+  for(let r=0;r<R;r++){
+    const z=r/(R-1),y=24+z*(H-52),sx=.78+.22*z,span=(W-50)*sx,sp=span/n;
+    const disp=Math.min(A*.8*span/(2*Math.PI*cyc),sp*2.5*A+0.01);
+    for(let i=0;i<n;i++){
+      const u=(i+.5)/n,arg=2*Math.PI*(u*cyc-ph);
+      const x=W/2+(u-.5)*span+disp*Math.sin(arg);
+      const cp=-Math.cos(arg)*(.25+.75*A);
+      const hue=210-((cp+1)/2)*205;
+      c.globalAlpha=.45+.55*z;c.fillStyle=`hsl(${hue.toFixed(0)},85%,${52+6*z}%)`;
+      c.beginPath();c.arc(x,y,m.r*(.55+.45*z)+.4,0,6.2832);c.fill();
+      c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.arc(x-1,y-1,m.r*.3*(.55+.45*z),0,6.2832);c.fill();
+    }
+  }
+  c.globalAlpha=1;c.fillStyle='#94a3b8';c.font='11px sans-serif';c.textAlign='left';c.fillText('माध्यम: '+m.n+' • (पीछे की पंक्तियाँ छोटी = गहराई का प्रभाव)',10,H-8);
+}
+function exFrame(now){if(!exOpen)return;const t=now/1000;try{drawWave(t);drawParticles(t);}catch(e){}raf=requestAnimationFrame(exFrame);}
+function fmtLam(x){return x>=100?x.toFixed(0):x>=10?x.toFixed(1):x.toFixed(2);}
+function updateInfo(){
+  const m=MED[ex.m],lam=m.v?m.v/ex.f:null,T=1000/ex.f;
+  const loud=ex.a<30?'धीमी':ex.a<70?'मध्यम':'तेज',pitch=ex.f<250?'निम्न तारत्व (भारी)':ex.f<1000?'मध्यम तारत्व':'उच्च तारत्व (तीखी)';
+  $('exFv').textContent=ex.f+' Hz';$('exAv').textContent=ex.a+'% ('+loud+')';$('exMv').textContent=m.n;
+  $('exInfo').innerHTML=`<div><b>${m.v?m.v+' m/s':'0 (नहीं चलती)'}</b><span>चाल v</span></div><div><b>${lam?fmtLam(lam)+' m':'—'}</b><span>λ = v/ν</span></div><div><b>${T.toFixed(2)} ms</b><span>T = 1/ν</span></div><div><b>${pitch}</b><span>तारत्व</span></div><div><b>${ex.m==='vac'?'मौन':loud}</b><span>प्रबलता</span></div><div style="grid-column:1/-1"><b style="font-size:15px">v = ν × λ → ${m.v?m.v+' = '+ex.f+' × '+fmtLam(lam):'निर्वात में ध्वनि का संचरण नहीं'}</b><span>सूत्र का सत्यापन</span></div>`;
+  exAudioUpdate();
+}
+function exAudioStart(){
+  const c=getAC();if(!c){toast('ऑडियो उपलब्ध नहीं – केवल दृश्य मोड');return false;}
+  const o1=c.createOscillator(),o2=c.createOscillator(),h=c.createGain(),lp=c.createBiquadFilter(),mg=c.createGain();
+  o1.type='sine';o2.type='sine';h.gain.value=0;lp.type='lowpass';lp.frequency.value=12000;mg.gain.value=0;
+  o1.connect(lp);o2.connect(h);h.connect(lp);lp.connect(mg);mg.connect(c.destination);o1.start();o2.start();
+  exA={o1,o2,h,lp,mg};exAudioUpdate();return true;
+}
+function exAudioUpdate(){
+  if(!exA||!AC)return;const t=AC.currentTime;
+  const vol=ex.m==='vac'?0:Math.pow(ex.a/100,1.6)*.28*(ex.m==='water'?.8:1);
+  exA.mg.gain.setTargetAtTime(vol,t,.03);exA.o1.frequency.setTargetAtTime(ex.f,t,.02);exA.o2.frequency.setTargetAtTime(ex.f*2,t,.02);
+  exA.h.gain.setTargetAtTime(ex.m==='iron'?.4:0,t,.05);exA.lp.frequency.setTargetAtTime(ex.m==='water'?1000:12000,t,.05);
+}
+function exAudioStop(){
+  if(!exA)return;const a=exA;exA=null;
+  try{a.mg.gain.setTargetAtTime(0,AC.currentTime,.03);setTimeout(()=>{try{a.o1.stop();a.o2.stop();}catch(e){}},200);}catch(e){}
+}
+function exSetPlay(on){
+  if(on){if(!exAudioStart())return;}else exAudioStop();
+  ex.playing=on;$('exPlay').textContent=on?'⏹ रोकें (Stop Tone)':'▶ ध्वनि सुनें (Play Tone)';
+  if(on&&ex.m==='vac')toast('🌌 निर्वात में कोई ध्वनि सुनाई नहीं देगी!');
+}
+function openDrawer(){
+  $('drawer').classList.remove('hidden');exOpen=true;resizeEx();updateInfo();
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(exFrame);
+}
+function closeDrawer(){exSetPlay(false);$('drawer').classList.add('hidden');exOpen=false;cancelAnimationFrame(raf);}
+$('openExpWelcome').onclick=openDrawer;$('exClose').onclick=closeDrawer;$('drawerBg').onclick=closeDrawer;
+$('exF').oninput=e=>{ex.f=+e.target.value;updateInfo();};
+$('exA').oninput=e=>{ex.a=+e.target.value;updateInfo();};
+$('exPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;ex.f=+b.dataset.f;$('exF').value=ex.f;updateInfo();};
+$('exMed').onclick=e=>{const b=e.target.closest('button');if(!b)return;ex.m=b.dataset.m;
+  document.querySelectorAll('#exMed button').forEach(x=>x.classList.toggle('on',x===b));updateInfo();
+  if(ex.m==='vac'&&ex.playing)toast('🌌 निर्वात में ध्वनि नहीं चलती – आवाज़ बंद!');};
+$('exPlay').onclick=()=>exSetPlay(!ex.playing);
+window.addEventListener('resize',()=>{if(exOpen)resizeEx();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(exOpen)closeDrawer();else closeModal();}});
+
+/* ============ INIT ============ */
+(function init(){
+  setSfx(sfxOn,true);
+  $('nameInput').value=localStorage.getItem(NAME_KEY)||'';
+  const ses=loadSession();
+  if(ses){
+    S=ses;
+    if(S.remaining<=0){S.name=S.name||'छात्र';$('stuName').textContent=S.name;submitTest(true);return;}
+    beginTest(true);return;
+  }
+  try{const r=JSON.parse(localStorage.getItem(RES_KEY));
+    if(r&&Array.isArray(r.ans)&&r.ans.length===NQ){renderResult(r);return;}}catch(e){}
+  showScreen('welcome');
+})();
+</script>
+</body>
+</html>
