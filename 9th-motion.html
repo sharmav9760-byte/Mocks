@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>कक्षा 9 विज्ञान – अध्याय 7 गति (Motion) | UP Board मॉक टेस्ट</title>
+<style>
+:root{--p:#4f46e5;--p2:#7c3aed;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans Devanagari','Mukta','Nirmala UI','Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#eef2ff 0%,#fdf2f8 55%,#ecfeff 100%);background-attachment:fixed;color:var(--ink);line-height:1.65;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+.notice{background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;font-weight:700;text-align:center;padding:10px 14px;font-size:15px;box-shadow:0 2px 8px rgba(249,115,22,.35)}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.topin{max-width:960px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.brand{font-weight:800;color:var(--p);font-size:16px}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:11px;margin-top:-4px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;background:#eef2ff;color:var(--p);border-radius:12px;padding:2px 14px;border:2px solid #c7d2fe}
+.timer.low{background:#fffbeb;color:#b45309;border-color:#fcd34d}
+.timer.crit{background:#fef2f2;color:var(--bad);border-color:#fca5a5;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;transition:.15s;color:#fff;background:var(--p)}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:10px}
+.btn.ghost{background:#fff;color:var(--p);border:2px solid #c7d2fe}
+.btn.green{background:var(--ok)}.btn.red{background:var(--bad)}.btn.amber{background:#d97706}.btn.violet{background:var(--p2)}.btn.gray{background:#475569}
+.wrap{max-width:960px;margin:auto;padding:16px 14px 60px}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(79,70,229,.1);border:1px solid #e0e7ff;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#db2777);color:#fff;border-radius:22px;padding:26px 20px;text-align:center;box-shadow:0 10px 30px rgba(79,70,229,.35)}
+.hero h1{margin:6px 0;font-size:clamp(22px,5vw,34px)}
+.hero p{margin:4px 0;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.inp{width:100%;padding:12px 14px;border-radius:12px;border:2px solid #c7d2fe;font-size:17px;font-family:inherit;outline:none}
+.inp:focus{border-color:var(--p);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+.inp.err{border-color:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;user-select:none}
+.sw input{width:20px;height:20px;accent-color:var(--p)}
+.rules li{margin:5px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{border-radius:12px;padding:8px;text-align:center;font-weight:700;font-size:13px}
+.stat b{display:block;font-size:22px}
+.s-a{background:#dcfce7;color:#166534}.s-m{background:#ede9fe;color:#5b21b6}.s-u{background:#fee2e2;color:#991b1b}
+.prog{height:12px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qno{background:var(--p);color:#fff;border-radius:10px;padding:2px 12px;font-weight:800}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:#e0f2fe;color:#075985}
+.tag.t2{background:#fef3c7;color:#92400e}.tag.t3{background:#fce7f3;color:#9d174d}
+.qtext{font-size:18px;font-weight:600;margin:8px 0 12px}
+.fig{background:#f8fafc;border:1px dashed #94a3b8;border-radius:14px;padding:8px;margin:8px 0 14px;text-align:center}
+.fig .cap{font-size:12px;color:var(--mut)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 14px;font-size:16px;color:var(--ink);transition:.15s}
+.opt:hover{border-color:#a5b4fc;background:#f5f3ff}
+.opt .ol{flex:none;width:30px;height:30px;border-radius:50%;background:#e0e7ff;color:var(--p);display:grid;place-items:center;font-weight:800}
+.opt.sel{border-color:var(--p);background:#eef2ff;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.opt.sel .ol{background:var(--p);color:#fff}
+.opt.right{border-color:var(--ok);background:#f0fdf4}.opt.right .ol{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#fef2f2}.opt.wrong .ol{background:var(--bad);color:#fff}
+.opt.static{cursor:default}.opt.static:hover{background:inherit}
+.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:16px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.pb{position:relative;height:42px;border-radius:10px;border:2px solid transparent;font-weight:800;background:#e2e8f0;color:#334155}
+.pb.vis{background:#fee2e2;color:#991b1b}
+.pb.ans{background:#22c55e;color:#fff}
+.pb.mk{background:var(--p2);color:#fff}
+.pb.mk.ans::after{content:"";position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#4ade80;border:2px solid #fff}
+.pb.cur{border-color:#0f172a;box-shadow:0 0 0 3px rgba(15,23,42,.2)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:60;display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;border-radius:18px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;z-index:90;font-size:14px;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+/* result */
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#e2e8f0 0)}
+.ring>div{width:116px;height:116px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;line-height:1.1;font-weight:800;font-size:30px}
+.ring small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;flex:1;min-width:260px}
+.kpi{border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:13px}
+.kpi b{display:block;font-size:24px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+th{background:#eef2ff;color:var(--p)}
+.bar{height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.sug{background:#fffbeb;border-left:5px solid var(--warn);border-radius:10px;padding:12px 14px}
+.sug li{margin:5px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fbtn{border:2px solid #c7d2fe;background:#fff;color:var(--p);border-radius:99px;padding:6px 16px;font-weight:700}
+.fbtn.on{background:var(--p);color:#fff;border-color:var(--p)}
+.rv{border-left:6px solid #94a3b8}
+.rv.ok{border-left-color:var(--ok)}.rv.no{border-left-color:var(--bad)}.rv.un{border-left-color:var(--warn)}
+.badge{font-weight:800;font-size:12px;border-radius:99px;padding:2px 10px}
+.b-ok{background:#dcfce7;color:#166534}.b-no{background:#fee2e2;color:#991b1b}.b-un{background:#fef3c7;color:#92400e}
+.expl{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:10px 14px;margin-top:12px}
+.expl ol{margin:6px 0 0;padding-left:22px}
+.ansline{margin-top:10px;font-weight:700;font-size:14px}
+/* drawer */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);background:#fff;z-index:80;transform:translateX(105%);transition:transform .3s;box-shadow:-10px 0 40px rgba(0,0,0,.3);overflow:auto}
+.drawer.open{transform:none}
+.dh{position:sticky;top:0;background:linear-gradient(90deg,#0ea5e9,#4f46e5);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.dh h2{margin:0;font-size:18px}
+.db{padding:14px}
+.sl{display:grid;grid-template-columns:120px 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-weight:600;font-size:14px}
+.sl input{width:100%;accent-color:var(--p)}
+.sl output{font-weight:800;color:var(--p);text-align:right}
+canvas{width:100%;height:220px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;display:block}
+.track{position:relative;height:36px;background:repeating-linear-gradient(90deg,#cbd5e1 0 2px,transparent 2px 40px),#f1f5f9;border-radius:10px;margin:8px 0;overflow:hidden;border:1px solid var(--line)}
+.car{position:absolute;top:2px;font-size:24px;transition:left .05s linear}
+.ro{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ro div{background:#eef2ff;border-radius:10px;padding:8px 10px;font-size:14px}
+.ro b{color:var(--p)}
+.dback{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:70}
+sup,sub{line-height:0}
+@media(max-width:560px){.qtext{font-size:17px}.opt{font-size:15px}.sl{grid-template-columns:90px 1fr 56px}.ro{grid-template-columns:1fr}.timer{font-size:19px}}
+@media print{.notice,.topbar,.filters,.noprint,.drawer,.dback{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="notice" id="notice">⚠️ आवश्यक निर्देश: टेस्ट सबमिट करने के बाद उत्तर सही से match करके अपनी कॉपी पर ज़रूर नोट कर लें।</div>
+
+<header class="topbar">
+  <div class="topin">
+    <div class="brand">🚀 गति (Motion) – मॉक टेस्ट<small>UP Board • कक्षा 9 विज्ञान • अध्याय 7</small></div>
+    <div id="timerBox" class="timer hidden" aria-live="off">⏱ <span id="timerTxt">30:00</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn sm ghost" id="sfxBtn" type="button" aria-pressed="true">🔊 SFX: On</button>
+      <button class="btn sm red hidden" id="topSubmit" type="button">सबमिट</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- WELCOME -->
+<section id="welcome">
+  <div class="hero">
+    <div style="font-size:46px">🏃‍♂️💨📈</div>
+    <h1>गति (Motion) – मॉक टेस्ट</h1>
+    <p>कक्षा 9 • विज्ञान • UP Board (NCERT/UPMSP पैटर्न) • अध्याय 7</p>
+    <div class="chips"><span class="chip">📝 30 MCQ</span><span class="chip">🎯 30 अंक</span><span class="chip">⏱ 30 मिनट</span><span class="chip">➖ नेगेटिव मार्किंग नहीं</span></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <label for="nameIn" style="font-weight:800;font-size:17px">👤 छात्र/छात्रा का नाम</label>
+    <input id="nameIn" class="inp" type="text" maxlength="40" placeholder="अपना पूरा नाम यहाँ लिखें" autocomplete="name" style="margin:8px 0 12px">
+    <div id="nameErr" class="hidden" style="color:var(--bad);font-weight:600;margin-bottom:8px">कृपया टेस्ट शुरू करने से पहले अपना नाम दर्ज करें।</div>
+    <label class="sw" style="margin-bottom:14px"><input type="checkbox" id="sfxChk" checked> 🔊 Sound Effects चालू रखें (Mute/Unmute)</label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn green" id="startBtn" type="button" style="font-size:17px;padding:12px 26px">▶ Start Test</button>
+      <button class="btn ghost" id="openExpW" type="button">🔬 Motion Explorer (अभ्यास)</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">📋 परीक्षा निर्देश</h3>
+    <ul class="rules">
+      <li>कुल <b>30 प्रश्न</b> हैं, सभी बहुविकल्पीय (A, B, C, D) – सही विकल्प पर क्लिक/टिक करें। प्रत्येक प्रश्न <b>1 अंक</b> का है।</li>
+      <li>समय <b>30 मिनट</b> है। <b>Start Test</b> दबाते ही टाइमर शुरू होगा और समय समाप्त होने पर टेस्ट अपने-आप सबमिट हो जाएगा।</li>
+      <li><b>पुनर्विचार (Mark for Review)</b> से कठिन प्रश्न चिह्नित करें; <b>उत्तर हटाएँ</b> से चुना विकल्प हटाएँ।</li>
+      <li>पेज गलती से रीलोड हो जाए तो नाम, उत्तर और <b>बचा हुआ समय</b> सुरक्षित रहेगा।</li>
+      <li>सबमिट के बाद स्कोरकार्ड, सही उत्तर और चरण-दर-चरण हिंदी हल दिखेगा – उसे अपनी कॉपी में उतार लें।</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TEST -->
+<section id="test" class="hidden">
+  <div class="card" style="padding:12px 14px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px"><b id="whoami">👤</b><span style="color:var(--mut);font-weight:600;font-size:14px" id="progTxt"></span></div>
+    <div class="stats">
+      <div class="stat s-a"><b id="cAns">0</b>Answered</div>
+      <div class="stat s-m"><b id="cMark">0</b>Marked for Review</div>
+      <div class="stat s-u"><b id="cUn">30</b>Unattempted</div>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+  </div>
+  <div class="card" id="qcard"></div>
+  <div class="card">
+    <h3 style="margin:0 0 10px">🧭 प्रश्न पैलेट (Question Palette)</h3>
+    <div class="pal" id="palette"></div>
+    <div class="legend">
+      <span><i style="background:#22c55e"></i>उत्तर दिया</span><span><i style="background:#7c3aed"></i>पुनर्विचार</span><span><i style="background:#fee2e2"></i>देखा, उत्तर नहीं</span><span><i style="background:#e2e8f0"></i>नहीं देखा</span>
+    </div>
+    <div style="margin-top:16px;text-align:center"><button class="btn red" id="submitBtn" type="button" style="font-size:17px;padding:12px 30px">✅ टेस्ट सबमिट करें</button></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="hidden">
+  <div class="hero" id="resHero"></div>
+  <div class="card" style="margin-top:16px" id="scoreCard"></div>
+  <div class="card"><h3 style="margin-top:0">📊 उप-विषयवार प्रदर्शन (Topic-wise Breakdown)</h3><div style="overflow-x:auto"><table id="topicTbl"></table></div></div>
+  <div class="card"><h3 style="margin-top:0">💡 प्रदर्शन सुझाव (Performance Suggestions)</h3><div class="sug" id="sugBox"></div></div>
+  <div class="card noprint" style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn violet" id="openExpR" type="button">🔬 Motion Explorer</button>
+    <button class="btn gray" id="printBtn" type="button">🖨 प्रिंट / PDF</button>
+    <button class="btn green" id="againBtn" type="button">🔁 नया टेस्ट</button>
+  </div>
+  <h2 style="margin:20px 0 10px">📖 विस्तृत समीक्षा (Detailed Review)</h2>
+  <div class="filters" id="filters"></div>
+  <div id="review"></div>
+</section>
+
+</main>
+
+<!-- Submit modal -->
+<div class="overlay hidden" id="modal"><div class="mbox">
+  <h3 style="margin-top:0">टेस्ट सबमिट करें?</h3>
+  <div id="modalBody" style="margin-bottom:14px"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="mNo" type="button">वापस जाएँ</button><button class="btn red" id="mYes" type="button">हाँ, सबमिट करें</button></div>
+</div></div>
+
+<!-- Motion Explorer -->
+<div class="dback hidden" id="dback"></div>
+<aside class="drawer" id="drawer" aria-label="Motion Explorer">
+  <div class="dh"><h2>🔬 Interactive Motion Explorer</h2><button class="btn sm ghost" id="closeExp" type="button">✕ बंद करें</button></div>
+  <div class="db">
+    <p style="margin-top:0;color:var(--mut);font-size:14px">सरल रेखा में एकसमान त्वरण वाली गति। नीचे स्लाइडर बदलकर दूरी-समय (<i>s–t</i>) व वेग-समय (<i>v–t</i>) ग्राफ़ में बदलाव देखें। (यह पूरी तरह ऑफ़लाइन चलता है।)</p>
+    <div class="sl"><label for="sU">प्रारंभिक वेग <i>u</i></label><input type="range" id="sU" min="-10" max="30" step="1" value="0"><output id="oU">0 m/s</output></div>
+    <div class="sl"><label for="sA">त्वरण <i>a</i></label><input type="range" id="sA" min="-5" max="5" step="0.5" value="2"><output id="oA">2 m/s²</output></div>
+    <div class="sl"><label for="sT">समय <i>t</i></label><input type="range" id="sT" min="1" max="20" step="1" value="10"><output id="oT">10 s</output></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button class="btn sm green" id="exPlay" type="button">▶ चलाकर देखें</button><button class="btn sm ghost" id="exReset" type="button">↺ रीसेट</button></div>
+    <div class="track" id="track"><span class="car" id="car">🚗</span></div>
+    <canvas id="cvS" aria-label="दूरी-समय ग्राफ़"></canvas>
+    <div style="height:10px"></div>
+    <canvas id="cvV" aria-label="वेग-समय ग्राफ़"></canvas>
+    <div class="ro" id="readout"></div>
+    <div style="background:#fefce8;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;font-size:14px">
+      <b>याद रखें:</b> <i>v</i> = <i>u</i> + <i>at</i> &nbsp;|&nbsp; <i>s</i> = <i>ut</i> + ½<i>at</i><sup>2</sup> &nbsp;|&nbsp; 2<i>as</i> = <i>v</i><sup>2</sup> − <i>u</i><sup>2</sup><br>
+      <i>s–t</i> ग्राफ़ का ढाल = वेग; <i>v–t</i> ग्राफ़ का ढाल = त्वरण; <i>v–t</i> ग्राफ़ के नीचे का क्षेत्रफल = विस्थापन।
+    </div>
+  </div>
+</aside>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/* ================= SVG HELPERS ================= */
+const SV=(inner,vb='0 0 340 210')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" style="width:100%;max-width:420px;height:auto;font-family:inherit">${inner}</svg>`;
+const T=(x,y,t,a='start',c='#0f172a',s=12,ex='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" ${ex}>${t}</text>`;
+const Ln=(x1,y1,x2,y2,c='#2563eb',w=2.5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const Ar=(x1,y1,x2,y2,c='#0f172a',w=1.8)=>{const a=Math.atan2(y2-y1,x2-x1),s=9,p=[x2-s*Math.cos(a-.4),y2-s*Math.sin(a-.4)],q=[x2-s*Math.cos(a+.4),y2-s*Math.sin(a+.4)];return Ln(x1,y1,x2,y2,c,w)+`<polygon points="${x2},${y2} ${p[0]},${p[1]} ${q[0]},${q[1]}" fill="${c}"/>`};
+const Dt=(x,y,c='#dc2626',r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const Pg=(pts,fill,st='none')=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${fill}" stroke="${st}"/>`;
+const B=(x,y,t,c='#dc2626',a='middle')=>T(x,y,t,a,c,13,'font-weight="700"');
+function G({xl,yl,xmax,ymax,xt,yt,body}){
+  const X0=50,Y0=170,W=250,H=140,px=x=>X0+x/xmax*W,py=y=>Y0-y/ymax*H;let s='';
+  xt.forEach(v=>{s+=Ln(px(v),Y0,px(v),Y0-H,'#e2e8f0',1)+Ln(px(v),Y0,px(v),Y0+4,'#334155',1.2)+T(px(v),Y0+17,v,'middle','#334155',11)});
+  yt.forEach(v=>{s+=Ln(X0,py(v),X0+W,py(v),'#e2e8f0',1)+Ln(X0-4,py(v),X0,py(v),'#334155',1.2)+T(X0-8,py(v)+4,v,'end','#334155',11)});
+  s+=body(px,py);
+  s+=Ar(X0,Y0,X0+W+16,Y0,'#0f172a')+Ar(X0,Y0,X0,Y0-H-16,'#0f172a');
+  s+=T(X0-12,Y0+16,'O','end','#0f172a',12,'font-weight="700"')+T(334,205,xl,'end','#0f172a',12)+T(6,14,yl,'start','#0f172a',12);
+  return SV(s);
+}
+/* ---- Figures ---- */
+const fig11=()=>G({xl:'समय t (s)',yl:'दूरी s (m)',xmax:10,ymax:50,xt:[2,4,6,8,10],yt:[10,20,30,40,50],body:(x,y)=>Ln(x(0),y(0),x(10),y(50),'#2563eb',3)+Dt(x(10),y(50))+B(x(10)-8,y(50)-6,'P','#dc2626','end')});
+const fig12=()=>G({xl:'समय t (s)',yl:'दूरी s (m)',xmax:12,ymax:50,xt:[4,8,12],yt:[10,20,30,40,50],body:(x,y)=>Ln(x(0),y(0),x(4),y(20),'#2563eb',3)+Ln(x(4),y(20),x(8),y(20),'#f59e0b',3)+Ln(x(8),y(20),x(12),y(50),'#16a34a',3)+Dt(x(4),y(20))+Dt(x(8),y(20))+Dt(x(12),y(50))+B(x(4)-6,y(20)-7,'A','#dc2626','end')+B(x(8)+2,y(20)+16,'B')+B(x(12)-8,y(50)-4,'C','#dc2626','end')});
+const fig13=()=>G({xl:'समय t (s)',yl:'वेग v (m/s)',xmax:8,ymax:10,xt:[2,4,6,8],yt:[2,4,6,8,10],body:(x,y)=>Pg([[x(0),y(0)],[x(0),y(8)],[x(6),y(8)],[x(6),y(0)]],'rgba(99,102,241,.2)')+Ln(x(0),y(8),x(6),y(8),'#2563eb',3)+Ln(x(6),y(8),x(6),y(0),'#64748b',1.5,'4 3')+Dt(x(0),y(8))+Dt(x(6),y(8))+T(x(3),y(8)-8,'v = 8 m/s (नियत)','middle','#1d4ed8',12)+T(x(3),y(4),'क्षेत्रफल','middle','#4338ca',12)});
+const fig14=()=>G({xl:'समय t (s)',yl:'वेग v (m/s)',xmax:10,ymax:20,xt:[2,4,6,8,10],yt:[5,10,15,20],body:(x,y)=>Pg([[x(0),y(0)],[x(10),y(20)],[x(10),y(0)]],'rgba(99,102,241,.2)')+Ln(x(0),y(0),x(10),y(20),'#2563eb',3)+Ln(x(10),y(20),x(10),y(0),'#64748b',1.5,'4 3')+Ln(x(0),y(20),x(10),y(20),'#64748b',1.5,'4 3')+Dt(x(10),y(20))+B(x(10)-8,y(20)+16,'P','#dc2626','end')});
+const fig15=()=>G({xl:'समय t (s)',yl:'वेग v (m/s)',xmax:12,ymax:12,xt:[2,4,6,8,10,12],yt:[2,4,6,8,10],body:(x,y)=>Pg([[x(0),y(0)],[x(4),y(10)],[x(10),y(10)],[x(12),y(0)]],'rgba(34,197,94,.2)')+Ln(x(0),y(0),x(4),y(10),'#2563eb',3)+Ln(x(4),y(10),x(10),y(10),'#f59e0b',3)+Ln(x(10),y(10),x(12),y(0),'#dc2626',3)+Ln(x(4),y(10),x(4),y(0),'#64748b',1.2,'4 3')+Ln(x(10),y(10),x(10),y(0),'#64748b',1.2,'4 3')+B(x(4)-4,y(10)-6,'A','#dc2626','end')+B(x(10)+4,y(10)-6,'B','#dc2626','start')+B(x(12),y(0)-6,'C','#dc2626')});
+const fig16=()=>{let pts=[];for(let i=0;i<=60;i++){const t=i/10;pts.push(t)}return G({xl:'समय t (s)',yl:'दूरी s (m)',xmax:6,ymax:36,xt:[1,2,3,4,5,6],yt:[9,18,27,36],body:(x,y)=>`<polyline fill="none" stroke="#2563eb" stroke-width="3" points="${pts.map(t=>x(t).toFixed(1)+','+y(t*t).toFixed(1)).join(' ')}"/>`+Dt(x(6),y(36))+B(x(6)-8,y(36)+14,'Q','#dc2626','end')})};
+const fig17=()=>SV(
+  `<path d="M70 150 A100 100 0 0 1 270 150" fill="rgba(99,102,241,.08)" stroke="#2563eb" stroke-width="3"/>`+Ln(70,150,270,150,'#dc2626',2.5,'6 4')+Ar(150,52,172,50,'#2563eb',2.5)+Ar(270,138,270,152,'#2563eb',2.5)+Dt(170,150,'#0f172a',3)+Ln(170,150,236,80,'#16a34a',1.5,'3 3')+
+  Dt(70,150)+Dt(270,150)+B(58,170,'A')+B(282,170,'B')+T(170,168,'O (केंद्र)','middle','#0f172a',12)+T(215,106,'r = 7 m','middle','#15803d',12)+T(170,40,'अर्धवृत्ताकार पथ A→B','middle','#1d4ed8',12)+T(170,192,'AB = सीधी रेखा (व्यास)','middle','#b91c1c',12)+T(170,205,'(π = 22/7)','middle','#64748b',11));
+const fig18=()=>SV(
+  `<circle cx="170" cy="105" r="72" fill="rgba(99,102,241,.07)" stroke="#2563eb" stroke-width="3"/>`+Ln(170,105,242,105,'#16a34a',2,'4 3')+Dt(170,105,'#0f172a',3.5)+Dt(242,105)+B(160,122,'O','#0f172a')+B(258,102,'P')+T(206,98,'r','middle','#15803d',13)+Ar(152,35.5,132,44,'#2563eb',2.5)+T(170,18,'गति की दिशा (वामावर्त)','middle','#1d4ed8',12)+T(170,200,'P पर वस्तु का तात्क्षणिक वेग किस दिशा में है?','middle','#0f172a',12));
+const fig19=()=>G({xl:'समय t (s)',yl:'वेग v (m/s)',xmax:6,ymax:24,xt:[1,2,3,4,5,6],yt:[5,10,15,20],body:(x,y)=>Pg([[x(0),y(0)],[x(0),y(20)],[x(5),y(0)]],'rgba(244,63,94,.15)')+Ln(x(0),y(20),x(5),y(0),'#dc2626',3)+Dt(x(0),y(20))+Dt(x(5),y(0))+B(x(0)+8,y(20)-6,'A','#dc2626','start')+B(x(5),y(0)-6,'B')});
+const fig20=()=>G({xl:'समय t (s)',yl:'दूरी s (m)',xmax:6,ymax:45,xt:[1,2,3,4,5,6],yt:[10,20,30,40],body:(x,y)=>Ln(x(0),y(0),x(5),y(40),'#2563eb',3)+Ln(x(0),y(0),x(5),y(20),'#dc2626',3)+Dt(x(5),y(40),'#2563eb')+Dt(x(5),y(20),'#dc2626')+B(x(5)+14,y(40)+4,'A','#2563eb')+B(x(5)+14,y(20)+4,'B','#dc2626')});
+
+const AR_STD=['A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है','A और R दोनों सत्य हैं, परंतु R, A की सही व्याख्या नहीं है','A सत्य है, परंतु R असत्य है','A असत्य है, परंतु R सत्य है'];
+
+/* ================= QUESTIONS ================= */
+const Q=[
+/* ---------- Concepts & Descriptive (1-10) ---------- */
+{c:'concept',tag:'दूरी व विस्थापन',q:'दूरी (distance) और विस्थापन (displacement) के संबंध में निम्नलिखित में से कौन-सा कथन सही है?',o:['दूरी सदिश राशि है तथा विस्थापन अदिश राशि है','दूरी अदिश राशि है जो कभी ऋणात्मक नहीं होती; विस्थापन सदिश राशि है जो शून्य भी हो सकता है','दूरी का परिमाण सदैव विस्थापन के परिमाण से कम या बराबर होता है','दूरी और विस्थापन के SI मात्रक अलग-अलग होते हैं'],a:1,
+ e:['दूरी = वस्तु द्वारा वास्तव में तय किए गए पथ की कुल लंबाई। यह केवल परिमाण वाली अदिश राशि है और सदैव धनात्मक (या शून्य) होती है।','विस्थापन = प्रारंभिक व अंतिम स्थिति के बीच की न्यूनतम सीधी दूरी, दिशा सहित। यह सदिश राशि है और शून्य, धनात्मक या ऋणात्मक हो सकता है।','विस्थापन का परिमाण सदैव दूरी से कम या बराबर होता है, इसलिए विकल्प C उल्टा (गलत) है।','दोनों का SI मात्रक मीटर (m) है, अतः D गलत है। सही उत्तर: B।']},
+{c:'concept',tag:'एकसमान गति',q:'किसी वस्तु की गति को "एकसमान गति (uniform motion)" कब कहा जाता है?',o:['जब वस्तु समान समय-अंतरालों में असमान दूरियाँ तय करे','जब वस्तु केवल वृत्ताकार पथ पर चले','जब वस्तु किसी भी समान समय-अंतराल में समान दूरी तय करे (समय-अंतराल कितना भी छोटा हो)','जब वस्तु का त्वरण नियत हो'],a:2,
+ e:['एकसमान गति में वस्तु की चाल नियत रहती है; वह बराबर समय में बराबर दूरी तय करती है।','विकल्प A असमान गति की परिभाषा है। विकल्प B का कोई संबंध नहीं है।','नियत त्वरण की स्थिति में वेग बदलता रहता है, इसलिए गति एकसमान नहीं होती – D गलत। सही उत्तर: C।']},
+{c:'concept',tag:'कथन-कारण (Assertion–Reason)',q:'<b>कथन (A):</b> नियत चाल से वृत्ताकार पथ पर घूमती वस्तु की गति त्वरित गति होती है।<br><b>कारण (R):</b> वृत्ताकार गति में वस्तु की दिशा लगातार बदलती है, अतः उसका वेग (सदिश) बदलता रहता है।',o:AR_STD,a:0,
+ e:['त्वरण = वेग में परिवर्तन की दर। वेग एक सदिश राशि है, जिसमें परिमाण (चाल) और दिशा दोनों शामिल हैं।','वृत्ताकार पथ पर चाल नियत होने पर भी दिशा प्रत्येक क्षण बदलती है, इसलिए वेग बदलता है – अतः R सत्य है।','वेग बदल रहा है, इसलिए त्वरण शून्य नहीं है – अतः A भी सत्य है और R, A की सही व्याख्या है। सही उत्तर: A।']},
+{c:'concept',tag:'अदिश व सदिश राशियाँ',q:'निम्नलिखित में से कौन-सी राशि सदिश (vector) राशि <b>नहीं</b> है?',o:['विस्थापन','वेग','त्वरण','चाल'],a:3,
+ e:['सदिश राशि में परिमाण और दिशा दोनों होते हैं: विस्थापन, वेग और त्वरण सदिश हैं।','चाल = तय की गई दूरी / समय। इसमें केवल परिमाण होता है, दिशा नहीं – अतः यह अदिश राशि है।','सही उत्तर: D (चाल)।']},
+{c:'concept',tag:'असमान गति',q:'निम्नलिखित में से कौन-सी गति "असमान गति (non-uniform motion)" का उदाहरण है?',o:['सीधी सड़क पर नियत चाल से चलती कार','स्टेशन पर रुकने के लिए धीमी होती हुई रेलगाड़ी','नियत वेग से ऊपर जाती हुई लिफ़्ट','समान समय-अंतराल में समान दूरी तय करती चींटी'],a:1,
+ e:['असमान गति में वस्तु समान समय-अंतरालों में असमान दूरी तय करती है, अर्थात उसकी चाल बदलती रहती है।','A, C व D में चाल नियत है, इसलिए ये एकसमान गति हैं।','स्टेशन पर रुकती रेलगाड़ी की चाल लगातार घट रही है, अतः यह असमान गति है। सही उत्तर: B।']},
+{c:'concept',tag:'मंदन (ऋणात्मक त्वरण)',q:'"मंदन (retardation)" के संबंध में कौन-सा कथन सही है?',o:['यह समय के साथ वेग बढ़ने की दर है','यह वह त्वरण है जो सदैव शून्य रहता है','यह वेग घटने की दर है; इसमें त्वरण की दिशा वेग की दिशा के विपरीत होती है','यह केवल वृत्तीय गति में उत्पन्न होने वाला त्वरण है'],a:2,
+ e:['जब किसी वस्तु का वेग समय के साथ घटता है तो त्वरण ऋणात्मक होता है; इसे मंदन या ऋणात्मक त्वरण कहते हैं।','इसमें त्वरण वेग की दिशा के विपरीत दिशा में होता है (जैसे ब्रेक लगाने पर कार)।','अतः केवल कथन C सही है। सही उत्तर: C।']},
+{c:'concept',tag:'मापक यंत्र',q:'किसी कार में लगे ओडोमीटर (odometer) और स्पीडोमीटर (speedometer) क्रमशः क्या मापते हैं?',o:['तय की गई दूरी; तात्क्षणिक चाल','विस्थापन; औसत वेग','तात्क्षणिक चाल; तय की गई दूरी','त्वरण; वेग'],a:0,
+ e:['ओडोमीटर वाहन द्वारा तय की गई कुल दूरी (km में) मापता है।','स्पीडोमीटर किसी क्षण की चाल (तात्क्षणिक चाल) बताता है, जो प्रायः km/h में होती है।','इसलिए क्रम "दूरी; तात्क्षणिक चाल" है। सही उत्तर: A।']},
+{c:'concept',tag:'कथन-कारण (Assertion–Reason)',q:'<b>कथन (A):</b> नियत चाल से चलती वस्तु का वेग भी सदैव नियत रहता है।<br><b>कारण (R):</b> वेग में दिशा भी सम्मिलित होती है, इसलिए दिशा बदलने पर वेग बदल जाता है।',o:AR_STD,a:3,
+ e:['वेग = विस्थापन / समय; यह सदिश है, अतः इसमें परिमाण के साथ दिशा भी होती है। R सत्य है।','यदि चाल नियत हो परंतु दिशा बदल रही हो (जैसे वृत्ताकार पथ पर), तो वेग नियत नहीं रहता। अतः A असत्य है।','A असत्य और R सत्य है। सही उत्तर: D।']},
+{c:'concept',tag:'एकसमान त्वरण',q:'किसी वस्तु का त्वरण 3 m/s<sup>2</sup> एकसमान (नियत) है। इसका अर्थ है कि:',o:['वस्तु प्रत्येक सेकंड में 3 m दूरी तय करती है','वस्तु का वेग सदैव 3 m/s रहेगा','वस्तु के वेग में प्रत्येक सेकंड समान रूप से 3 m/s का परिवर्तन होता है','वस्तु 3 सेकंड में 1 m/s का वेग प्राप्त करती है'],a:2,
+ e:['त्वरण = वेग में परिवर्तन / समय। 3 m/s² का अर्थ है कि प्रत्येक 1 s में वेग 3 m/s बदलता है।','यह दूरी या नियत वेग का मान नहीं बताता, अतः A और B गलत हैं।','3 s में परिवर्तन 9 m/s होगा, 1 m/s नहीं – D गलत। सही उत्तर: C।']},
+{c:'concept',tag:'कथन-कारण (Assertion–Reason)',q:'<b>कथन (A):</b> किसी वस्तु का औसत वेग शून्य हो सकता है, फिर भी उसकी औसत चाल शून्य नहीं होती।<br><b>कारण (R):</b> औसत चाल = कुल दूरी / कुल समय, जबकि औसत वेग = कुल विस्थापन / कुल समय।',o:['A सत्य है, परंतु R असत्य है','A असत्य है, परंतु R सत्य है','A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है','A और R दोनों सत्य हैं, परंतु R, A की सही व्याख्या नहीं है'],a:2,
+ e:['औसत चाल = कुल दूरी ÷ कुल समय तथा औसत वेग = कुल विस्थापन ÷ कुल समय – अतः R सत्य है।','यदि वस्तु चलकर प्रारंभिक बिंदु पर लौट आए तो विस्थापन = 0, इसलिए औसत वेग = 0, परंतु दूरी शून्य नहीं है, अतः औसत चाल ≠ 0। A भी सत्य है।','R ही A का कारण स्पष्ट करता है। सही उत्तर: C।']},
+/* ---------- Graphs & Circular Motion (11-20) ---------- */
+{c:'graph',tag:'दूरी-समय ग्राफ़',q:'दिए गए दूरी-समय ग्राफ़ में मूलबिंदु O से गुज़रती सरल रेखा OP किस प्रकार की गति दर्शाती है?',fig:fig11(),o:['वस्तु विरामावस्था में है','वस्तु एकसमान चाल से चल रही है','वस्तु एकसमान त्वरण से चल रही है','वस्तु मंदित हो रही है'],a:1,
+ e:['दूरी-समय ग्राफ़ का ढाल (slope) वस्तु की चाल को दर्शाता है।','सरल रेखा का ढाल नियत होता है, अतः चाल नियत है। यहाँ चाल = 50 ÷ 10 = 5 m/s।','नियत चाल अर्थात एकसमान गति। सही उत्तर: B।']},
+{c:'graph',tag:'दूरी-समय ग्राफ़',q:'दिए गए दूरी-समय ग्राफ़ (O→A→B→C) के संबंध में कौन-सा कथन सही है?',fig:fig12(),o:['AB खंड में वस्तु एकसमान चाल से चल रही है तथा BC खंड में विराम में है','AB खंड में वस्तु विराम में है तथा BC खंड में उसकी चाल OA खंड से कम है','OA और BC खंड में वस्तु की चाल समान है','AB खंड में वस्तु विरामावस्था में है तथा BC खंड में उसकी चाल OA खंड से अधिक है'],a:3,
+ e:['AB क्षैतिज रेखा है: समय बढ़ रहा है पर दूरी नहीं बदल रही, अतः वस्तु विराम में है।','OA की चाल = 20 ÷ 4 = 5 m/s।','BC की चाल = (50 − 20) ÷ (12 − 8) = 30 ÷ 4 = 7.5 m/s, जो OA से अधिक है (ग्राफ़ में BC अधिक तीखी/ढालू है)।','अतः सही उत्तर: D।']},
+{c:'graph',tag:'वेग-समय ग्राफ़ व क्षेत्रफल',q:'दिए गए वेग-समय ग्राफ़ से वस्तु का त्वरण तथा 6 s में उसका विस्थापन क्या है?',fig:fig13(),o:['त्वरण = 0; विस्थापन = 48 m','त्वरण = 8 m/s²; विस्थापन = 48 m','त्वरण = 0; विस्थापन = 8 m','त्वरण = 1.33 m/s²; विस्थापन = 6 m'],a:0,
+ e:['वेग-समय ग्राफ़ क्षैतिज है, यानी वेग नियत (8 m/s) है। ढाल = 0, इसलिए त्वरण = 0।','विस्थापन = ग्राफ़ के नीचे का क्षेत्रफल = आयत का क्षेत्रफल = 8 × 6 = 48 m।','सही उत्तर: A।']},
+{c:'graph',tag:'वेग-समय ग्राफ़ व क्षेत्रफल',q:'दिए गए वेग-समय ग्राफ़ में वस्तु विरामावस्था से चलती है। उसका त्वरण तथा 10 s में तय की गई दूरी क्रमशः कितनी है?',fig:fig14(),o:['2 m/s²; 200 m','20 m/s²; 100 m','2 m/s²; 100 m','0.5 m/s²; 100 m'],a:2,
+ e:['त्वरण = ढाल = (20 − 0) ÷ (10 − 0) = 2 m/s²।','दूरी = त्रिभुज का क्षेत्रफल = ½ × आधार × ऊँचाई = ½ × 10 × 20 = 100 m।','सत्यापन: s = ut + ½at² = 0 + ½ × 2 × 10² = 100 m ✔। सही उत्तर: C।']},
+{c:'graph',tag:'वेग-समय ग्राफ़ व क्षेत्रफल',q:'दिए गए वेग-समय ग्राफ़ (O→A→B→C) के अनुसार 12 s में वस्तु का कुल विस्थापन कितना है?',fig:fig15(),o:['100 m','90 m','120 m','80 m'],a:1,
+ e:['कुल विस्थापन = समलंब चतुर्भुज OABC का क्षेत्रफल (तीन भागों में)।','OA (त्रिभुज): ½ × 4 × 10 = 20 m','AB (आयत): 6 × 10 = 60 m (समय 4 s से 10 s तक)','BC (त्रिभुज): ½ × 2 × 10 = 10 m','कुल = 20 + 60 + 10 = 90 m। सही उत्तर: B।']},
+{c:'graph',tag:'वक्रीय दूरी-समय ग्राफ़',q:'दिए गए दूरी-समय ग्राफ़ में वक्र OQ (परवलय) के अनुसार वस्तु की चाल के बारे में क्या कहा जा सकता है?',fig:fig16(),o:['चाल नियत है','वस्तु विरामावस्था में है','चाल लगातार घट रही है','चाल लगातार बढ़ रही है (त्वरित गति)'],a:3,
+ e:['दूरी-समय ग्राफ़ का ढाल चाल बताता है। वक्र का ढाल समय के साथ लगातार बढ़ रहा है।','अतः चाल बढ़ रही है, यानी गति असमान तथा त्वरित है (यहाँ s = t², जो एकसमान त्वरण a = 2 m/s² दर्शाता है)।','सही उत्तर: D।']},
+{c:'graph',tag:'वृत्ताकार/अर्धवृत्ताकार पथ',q:'एक धावक 7 m त्रिज्या के अर्धवृत्ताकार पथ पर बिंदु A से B तक दौड़ता है (आकृति देखें)। उसके द्वारा तय की गई दूरी तथा विस्थापन क्रमशः कितने हैं? (π = 22/7)',fig:fig17(),o:['दूरी = 22 m; विस्थापन = 14 m','दूरी = 14 m; विस्थापन = 22 m','दूरी = 44 m; विस्थापन = 14 m','दूरी = 22 m; विस्थापन = 0'],a:0,
+ e:['दूरी = अर्धवृत्त की लंबाई = πr = (22/7) × 7 = 22 m।','विस्थापन = A से B तक सीधी रेखा की लंबाई = व्यास = 2r = 2 × 7 = 14 m (A से B की ओर)।','दूरी 22 m तथा विस्थापन 14 m है। सही उत्तर: A।']},
+{c:'graph',tag:'वृत्तीय गति में वेग की दिशा',q:'आकृति में एक वस्तु वृत्ताकार पथ पर चल रही है। बिंदु P पर उसके तात्क्षणिक वेग की दिशा क्या होगी?',fig:fig18(),o:['वृत्त के केंद्र O की ओर','त्रिज्या के अनुदिश O से दूर (बाहर की ओर)','P पर खींची गई स्पर्श रेखा (tangent) के अनुदिश','वृत्त के व्यास के अनुदिश'],a:2,
+ e:['वृत्ताकार गति में किसी भी बिंदु पर तात्क्षणिक वेग की दिशा उस बिंदु पर खींची गई स्पर्श रेखा के अनुदिश होती है।','यह त्रिज्या OP के लंबवत् होती है। यदि वस्तु P पर डोरी से छूट जाए तो वह इसी स्पर्श रेखा की दिशा में सीधी जाएगी (जैसे हैमर थ्रो)।','इसलिए वेग की दिशा लगातार बदलती है। सही उत्तर: C।']},
+{c:'graph',tag:'वेग-समय ग्राफ़ (मंदन)',q:'दिए गए वेग-समय ग्राफ़ में बिंदु A से B तक वस्तु का त्वरण तथा तय की गई दूरी क्या है?',fig:fig19(),o:['+4 m/s²; 100 m','−4 m/s²; 100 m','0; 50 m','−4 m/s² (मंदन); 50 m'],a:3,
+ e:['त्वरण = ढाल = (0 − 20) ÷ (5 − 0) = −4 m/s²। ऋणात्मक चिह्न बताता है कि वेग घट रहा है, यानी यह मंदन है।','दूरी = त्रिभुज OAB का क्षेत्रफल = ½ × 5 × 20 = 50 m।','सत्यापन: v² = u² + 2as ⇒ 0 = 400 + 2(−4)s ⇒ s = 50 m ✔। सही उत्तर: D।']},
+{c:'graph',tag:'दो दूरी-समय ग्राफ़ की तुलना',q:'दिए गए दूरी-समय ग्राफ़ में दो वस्तुओं A तथा B की गति दर्शाई गई है। उनकी चालें तथा चालों का अनुपात (A : B) क्या है?',fig:fig20(),o:['A की चाल = 8 m/s; B की चाल = 4 m/s; अनुपात 2 : 1','A की चाल = 4 m/s; B की चाल = 8 m/s; अनुपात 1 : 2','A और B की चाल बराबर है; अनुपात 1 : 1','A की चाल = 40 m/s; B की चाल = 20 m/s; अनुपात 2 : 1'],a:0,
+ e:['चाल = दूरी ÷ समय (ग्राफ़ का ढाल)। 5 s पर A ने 40 m और B ने 20 m दूरी तय की है।','A की चाल = 40 ÷ 5 = 8 m/s; B की चाल = 20 ÷ 5 = 4 m/s।','अनुपात = 8 : 4 = 2 : 1। A का ग्राफ़ अधिक ढालू है, इसलिए उसकी चाल अधिक है। सही उत्तर: A।']},
+/* ---------- Numericals (21-30) ---------- */
+{c:'num',tag:'v = u + at',q:'एक रेलगाड़ी विरामावस्था से 0.5 m/s² के एकसमान त्वरण से चलना प्रारंभ करती है। 20 s बाद उसका वेग कितना होगा?',o:['20 m/s','40 m/s','10 m/s','5 m/s'],a:2,
+ e:['दिया है: u = 0, a = 0.5 m/s², t = 20 s। ज्ञात करना है: v।','सूत्र: v = u + at','v = 0 + 0.5 × 20 = 10 m/s','सही उत्तर: C (10 m/s)।']},
+{c:'num',tag:'s = ut + ½at²',q:'एक वस्तु 10 m/s के प्रारंभिक वेग से 2 m/s² के एकसमान त्वरण से चलती है। 5 s में वह कितनी दूरी तय करेगी?',o:['75 m','60 m','100 m','50 m'],a:0,
+ e:['दिया है: u = 10 m/s, a = 2 m/s², t = 5 s।','सूत्र: s = ut + ½at²','s = 10 × 5 + ½ × 2 × 5² = 50 + 25 = 75 m','सही उत्तर: A (75 m)।']},
+{c:'num',tag:'2as = v² − u²',q:'20 m/s की चाल से चलती कार में ब्रेक लगाने पर 5 m/s² का मंदन उत्पन्न होता है। कार रुकने से पहले कितनी दूरी तय करेगी?',o:['20 m','80 m','60 m','40 m'],a:3,
+ e:['दिया है: u = 20 m/s, v = 0, a = −5 m/s² (मंदन)।','सूत्र: 2as = v² − u²','2 × (−5) × s = 0 − 400 ⇒ −10s = −400','s = 40 m। सही उत्तर: D।']},
+{c:'num',tag:'औसत चाल',q:'एक कार पहले 60 km की दूरी 30 km/h की चाल से और अगले 60 km की दूरी 60 km/h की चाल से तय करती है। पूरी यात्रा में उसकी औसत चाल कितनी है?',o:['45 km/h','40 km/h','50 km/h','30 km/h'],a:1,
+ e:['पहले भाग का समय = 60 ÷ 30 = 2 h; दूसरे भाग का समय = 60 ÷ 60 = 1 h।','कुल दूरी = 60 + 60 = 120 km; कुल समय = 2 + 1 = 3 h।','औसत चाल = 120 ÷ 3 = 40 km/h। (दोनों चालों का सीधा औसत 45 लेना गलत है।) सही उत्तर: B।']},
+{c:'num',tag:'मात्रक परिवर्तन व मंदन',q:'54 km/h की चाल से चल रही एक बस ब्रेक लगाने के बाद एकसमान मंदन से 10 s में रुक जाती है। बस का मंदन (परिमाण) कितना है?',o:['5.4 m/s²','0.67 m/s²','1.5 m/s²','15 m/s²'],a:2,
+ e:['चाल को m/s में बदलें: 54 km/h = 54 × (5/18) = 15 m/s। अतः u = 15 m/s, v = 0, t = 10 s।','सूत्र: v = u + at ⇒ 0 = 15 + a × 10','a = −15 ÷ 10 = −1.5 m/s², अर्थात मंदन 1.5 m/s²। सही उत्तर: C।']},
+{c:'num',tag:'s = ½at² (विरामावस्था से)',q:'विरामावस्था से चलना प्रारंभ करने वाली एक बस एकसमान त्वरण से 10 s में 100 m दूरी तय करती है। बस का त्वरण कितना है?',o:['2 m/s²','1 m/s²','4 m/s²','10 m/s²'],a:0,
+ e:['दिया है: u = 0, s = 100 m, t = 10 s।','सूत्र: s = ut + ½at² = ½at²','100 = ½ × a × 10² = 50a','a = 100 ÷ 50 = 2 m/s²। सही उत्तर: A।']},
+{c:'num',tag:'गति के समीकरण',q:'एक साइकिल सवार का वेग 5 s में 18 km/h से बढ़कर 36 km/h हो जाता है। इस अवधि में उसने कितनी दूरी तय की (त्वरण एकसमान मानें)?',o:['25 m','50 m','75 m','37.5 m'],a:3,
+ e:['मात्रक परिवर्तन: u = 18 km/h = 5 m/s; v = 36 km/h = 10 m/s; t = 5 s।','त्वरण: a = (v − u) ÷ t = (10 − 5) ÷ 5 = 1 m/s²।','s = ut + ½at² = 5 × 5 + ½ × 1 × 25 = 25 + 12.5 = 37.5 m।','सत्यापन: औसत वेग × समय = (5 + 10)/2 × 5 = 37.5 m ✔। सही उत्तर: D।']},
+{c:'num',tag:'वृत्तीय पथ पर चाल व औसत वेग',q:'एक धावक 140 m व्यास वाले वृत्ताकार पथ का एक पूरा चक्कर 1 मिनट 50 सेकंड में लगाता है। उसकी चाल तथा औसत वेग क्रमशः क्या होंगे? (π = 22/7)',o:['चाल = 4 m/s; औसत वेग = 4 m/s','चाल = 4 m/s; औसत वेग = 0','चाल = 2 m/s; औसत वेग = 0','चाल = 8 m/s; औसत वेग = 0'],a:1,
+ e:['व्यास = 140 m ⇒ त्रिज्या r = 70 m। एक चक्कर की दूरी = 2πr = 2 × (22/7) × 70 = 440 m।','समय t = 1 मिनट 50 s = 110 s।','चाल = दूरी ÷ समय = 440 ÷ 110 = 4 m/s।','एक पूरे चक्कर के बाद धावक प्रारंभिक बिंदु पर लौट आता है, अतः विस्थापन = 0 और औसत वेग = 0। सही उत्तर: B।']},
+{c:'num',tag:'2as = v² − u²',q:'विरामावस्था से चलती एक वस्तु 5 m/s² के एकसमान त्वरण से 250 m दूरी तय करती है। उस समय उसका वेग कितना होगा?',o:['50 m/s','25 m/s','100 m/s','250 m/s'],a:0,
+ e:['दिया है: u = 0, a = 5 m/s², s = 250 m।','सूत्र: v² = u² + 2as','v² = 0 + 2 × 5 × 250 = 2500','v = √2500 = 50 m/s। सही उत्तर: A।']},
+{c:'num',tag:'ऊर्ध्वाधर गति (g = 10 m/s²)',q:'एक गेंद को ऊपर की ओर 20 m/s के वेग से फेंका जाता है। गुरुत्वीय त्वरण g = 10 m/s² (नीचे की ओर) लेने पर गेंद अधिकतम कितनी ऊँचाई तक पहुँचेगी?',o:['40 m','10 m','20 m','30 m'],a:2,
+ e:['ऊपर की दिशा धनात्मक लें: u = +20 m/s, a = −10 m/s²। उच्चतम बिंदु पर v = 0।','सूत्र: 2as = v² − u² ⇒ 2 × (−10) × h = 0 − 400','−20h = −400 ⇒ h = 20 m।','सत्यापन: ऊपर पहुँचने का समय t = (0 − 20)/(−10) = 2 s; h = 20×2 − ½×10×4 = 20 m ✔। सही उत्तर: C।']}
+];
+
+/* ================= CONSTANTS / STATE ================= */
+const TOTAL=Q.length,DURATION=1800,KEY='up9_motion_session_v1',NKEY='up9_motion_name',SKEY='up9_motion_sfx';
+const TOPICS={concept:{n:'संकल्पना व वर्णनात्मक MCQ',en:'Concepts & Descriptive MCQs',cls:''},graph:{n:'ग्राफ़ व वृत्तीय गति',en:'Graphs & Circular Motion',cls:'t2'},num:{n:'संख्यात्मक प्रश्न',en:'Numericals',cls:'t3'}};
+const L4=['A','B','C','D'];
+let S=null,remaining=DURATION,endAt=0,timerId=null,R=null,filter='all',lastSave=0;
+const $=id=>document.getElementById(id);
+const show=id=>{['welcome','test','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));$('timerBox').classList.toggle('hidden',id!=='test');$('topSubmit').classList.toggle('hidden',id!=='test');window.scrollTo({top:0,behavior:'instant'})};
+function toast(m,ms=2600){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add('hidden'),ms)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ================= SFX (Web Audio) ================= */
+let AC=null,sfxOn=true;
+try{sfxOn=localStorage.getItem(SKEY)!=='0'}catch(e){}
+function actx(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d=.1,type='sine',v=.08,delay=0,to){if(!sfxOn)return;const c=actx();if(!c)return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)}
+const sfx={click:()=>tone(900,.06,'triangle',.07,0,600),tick:()=>tone(1300,.04,'square',.025),chime:()=>{tone(784,.25,'sine',.08);tone(1175,.35,'sine',.07,.09)},clear:()=>{tone(660,.16,'sine',.07);tone(440,.26,'sine',.06,.08)},done:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.09,i*.14)),alert:()=>[0,.32,.64].forEach(d=>tone(480,.24,'square',.06,d,440)),warn:()=>{tone(700,.15,'sine',.07);tone(700,.15,'sine',.07,.22)}};
+function syncSfxUI(){$('sfxBtn').textContent=sfxOn?'🔊 SFX: On':'🔇 SFX: Off';$('sfxBtn').setAttribute('aria-pressed',sfxOn);$('sfxChk').checked=sfxOn}
+function setSfx(v){sfxOn=v;try{localStorage.setItem(SKEY,v?'1':'0')}catch(e){}syncSfxUI();if(v)sfx.click()}
+$('sfxBtn').onclick=()=>setSfx(!sfxOn);
+$('sfxChk').onchange=e=>setSfx(e.target.checked);
+document.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.opt,#sfxBtn,.pb,[data-sfx]'))sfx.click()},true);
+
+/* ================= PERSISTENCE ================= */
+function save(){if(!S)return;S.remaining=remaining;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function loadSession(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.name&&Array.isArray(s.ans)&&s.ans.length===TOTAL&&Array.isArray(s.mark)&&Array.isArray(s.vis)&&typeof s.remaining==='number')return s}catch(e){}return null}
+function clearSession(){try{localStorage.removeItem(KEY)}catch(e){}}
+
+/* ================= TEST FLOW ================= */
+function startTest(){
+  const n=$('nameIn').value.trim();
+  if(!n){$('nameErr').classList.remove('hidden');$('nameIn').classList.add('err');$('nameIn').focus();sfx.warn();setTimeout(()=>$('nameIn').classList.remove('err'),400);return}
+  try{localStorage.setItem(NKEY,n)}catch(e){}
+  S={name:n,ans:Array(TOTAL).fill(null),mark:Array(TOTAL).fill(false),vis:Array(TOTAL).fill(false),cur:0,remaining:DURATION};
+  S.vis[0]=true;remaining=DURATION;save();sfx.chime();enterTest()
+}
+function enterTest(){show('test');$('whoami').textContent='👤 '+S.name;renderAll();startTimer()}
+function startTimer(){clearInterval(timerId);endAt=Date.now()+remaining*1000;paintTimer();timerId=setInterval(tick,250)}
+function tick(){
+  const r=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  if(r!==remaining){
+    remaining=r;paintTimer();save();
+    if(r===300||r===60){sfx.warn();toast(r===300?'⏳ सिर्फ़ 5 मिनट बचे हैं!':'⚠️ सिर्फ़ 1 मिनट बचा है!')}
+  }
+  if(remaining<=0)finish(true)
+}
+function paintTimer(){
+  const m=Math.floor(remaining/60),s=remaining%60;$('timerTxt').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const b=$('timerBox');b.classList.toggle('low',remaining<=300&&remaining>60);b.classList.toggle('crit',remaining<=60)
+}
+function renderAll(){renderQ();renderPal();renderStats()}
+function renderStats(){
+  const a=S.ans.filter(x=>x!==null).length,m=S.mark.filter(Boolean).length;
+  $('cAns').textContent=a;$('cMark').textContent=m;$('cUn').textContent=TOTAL-a;
+  $('progBar').style.width=(a/TOTAL*100)+'%';$('progTxt').textContent=`प्रगति: ${a}/${TOTAL} हल किए गए (${Math.round(a/TOTAL*100)}%)`
+}
+function renderPal(){
+  $('palette').innerHTML=Q.map((_,i)=>{let c='pb';if(S.ans[i]!==null)c+=' ans';else if(S.vis[i]&&!S.mark[i])c+=' vis';if(S.mark[i])c+=' mk';if(i===S.cur)c+=' cur';
+    return `<button type="button" class="${c}" data-go="${i}" data-sfx aria-label="प्रश्न ${i+1}">${i+1}</button>`}).join('')
+}
+function renderQ(){
+  const i=S.cur,q=Q[i],t=TOPICS[q.c];
+  $('qcard').innerHTML=`
+  <div class="qhead"><span class="qno">प्रश्न ${i+1} / ${TOTAL}</span><span><span class="tag ${t.cls}">${t.n}</span> <span class="tag" style="background:#f1f5f9;color:#334155">${q.tag}</span> ${S.mark[i]?'<span class="tag" style="background:#ede9fe;color:#5b21b6">🔖 पुनर्विचार</span>':''}</span></div>
+  <div class="qtext">${q.q}</div>
+  ${q.fig?`<div class="fig">${q.fig}<div class="cap">आकृति – प्रश्न ${i+1}</div></div>`:''}
+  <div class="opts" role="radiogroup" aria-label="विकल्प">${q.o.map((o,k)=>`<button type="button" class="opt ${S.ans[i]===k?'sel':''}" role="radio" aria-checked="${S.ans[i]===k}" data-opt="${k}"><span class="ol">${L4[k]}</span><span>${o}</span></button>`).join('')}</div>
+  <div class="nav">
+    <button class="btn ghost" type="button" id="bPrev" ${i===0?'disabled':''}>⬅ पिछला</button>
+    <button class="btn violet" type="button" id="bMark" data-sfx>${S.mark[i]?'🔖 पुनर्विचार हटाएँ':'🔖 पुनर्विचार (Mark)'}</button>
+    <button class="btn amber" type="button" id="bClear" data-sfx ${S.ans[i]===null?'disabled':''}>🧹 उत्तर हटाएँ</button>
+    <button class="btn" type="button" id="bNext" ${i===TOTAL-1?'disabled':''}>अगला ➡</button>
+  </div>`
+}
+function go(i){if(i<0||i>=TOTAL)return;S.cur=i;S.vis[i]=true;save();renderAll();$('qcard').scrollIntoView({behavior:'smooth',block:'start'})}
+$('qcard').addEventListener('click',e=>{
+  const ob=e.target.closest('[data-opt]');
+  if(ob){S.ans[S.cur]=+ob.dataset.opt;S.vis[S.cur]=true;sfx.tick();save();renderAll();return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='bPrev')go(S.cur-1);
+  else if(b.id==='bNext')go(S.cur+1);
+  else if(b.id==='bMark'){S.mark[S.cur]=!S.mark[S.cur];S.mark[S.cur]?sfx.chime():sfx.clear();save();renderAll()}
+  else if(b.id==='bClear'){S.ans[S.cur]=null;sfx.clear();save();renderAll()}
+});
+$('palette').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx.click();go(+b.dataset.go)}});
+
+function openSubmit(){
+  const a=S.ans.filter(x=>x!==null).length,m=S.mark.filter(Boolean).length;
+  $('modalBody').innerHTML=`<p style="margin:0 0 8px">उत्तर दिए: <b style="color:var(--ok)">${a}</b> • छोड़े गए: <b style="color:var(--bad)">${TOTAL-a}</b> • पुनर्विचार चिह्नित: <b style="color:var(--p2)">${m}</b></p><p style="margin:0;color:var(--mut);font-size:14px">सबमिट करने के बाद उत्तर बदले नहीं जा सकेंगे। बचा समय: <b>${$('timerTxt').textContent}</b></p>`;
+  $('modal').classList.remove('hidden')
+}
+$('submitBtn').onclick=openSubmit;$('topSubmit').onclick=openSubmit;
+$('mNo').onclick=()=>$('modal').classList.add('hidden');
+$('mYes').onclick=()=>{$('modal').classList.add('hidden');finish(false)};
+
+function finish(auto){
+  if(!S)return;clearInterval(timerId);timerId=null;
+  const taken=auto?DURATION:Math.min(DURATION,DURATION-remaining);
+  const per={concept:{t:0,c:0,w:0,u:0},graph:{t:0,c:0,w:0,u:0},num:{t:0,c:0,w:0,u:0}};
+  let c=0,w=0,u=0;
+  Q.forEach((q,i)=>{const p=per[q.c];p.t++;const x=S.ans[i];if(x===null){u++;p.u++}else if(x===q.a){c++;p.c++}else{w++;p.w++}});
+  R={name:S.name,ans:S.ans.slice(),mark:S.mark.slice(),c,w,u,taken,per,auto};
+  S=null;clearSession();$('modal').classList.add('hidden');
+  auto?sfx.alert():sfx.done();
+  if(auto)setTimeout(()=>toast('⏰ समय समाप्त! टेस्ट स्वतः सबमिट हो गया।',4000),300);
+  renderResult();show('result')
+}
+
+/* ================= RESULT ================= */
+const fmtTime=s=>`${Math.floor(s/60)} मिनट ${s%60} सेकंड`;
+function renderResult(){
+  const {name,c,w,u,taken,per}=R,att=c+w,pct=Math.round(c/TOTAL*100),acc=att?Math.round(c/att*100):0;
+  const col=pct>=75?'#16a34a':pct>=50?'#f59e0b':'#dc2626';
+  const grade=pct>=90?'🏆 उत्कृष्ट':pct>=75?'🌟 बहुत अच्छा':pct>=50?'👍 अच्छा':pct>=33?'📘 सुधार की ज़रूरत':'💪 और मेहनत करें';
+  $('resHero').innerHTML=`<div style="font-size:44px">🎓</div><h1>${esc(name)}</h1><p>अध्याय 7 – गति (Motion) | मॉक टेस्ट परिणाम</p><div class="chips"><span class="chip">${grade}</span>${R.auto?'<span class="chip">⏰ समय समाप्त – ऑटो सबमिट</span>':''}</div>`;
+  $('scoreCard').innerHTML=`<div class="score"><div class="ring" style="--v:${pct};--c:${col}"><div><span>${c}<small>/ ${TOTAL} अंक</small></span></div></div>
+   <div class="kpis">
+    <div class="kpi" style="background:#dcfce7;color:#166534"><b>${c}</b>सही ✔</div>
+    <div class="kpi" style="background:#fee2e2;color:#991b1b"><b>${w}</b>गलत ✘</div>
+    <div class="kpi" style="background:#fef3c7;color:#92400e"><b>${u}</b>बिना हल किए</div>
+    <div class="kpi" style="background:#e0e7ff;color:#3730a3"><b>${acc}%</b>सटीकता (Accuracy)</div>
+    <div class="kpi" style="background:#fce7f3;color:#9d174d"><b>${pct}%</b>कुल प्रतिशत</div>
+    <div class="kpi" style="background:#e0f2fe;color:#075985"><b style="font-size:16px;line-height:2">${fmtTime(taken)}</b>लिया गया समय</div>
+   </div></div>
+   <p style="margin:12px 0 0;color:var(--mut);font-size:13px">कुल अंक: ${c} / ${TOTAL} • सटीकता = सही ÷ हल किए गए प्रश्न × 100 • नेगेटिव मार्किंग नहीं।</p>
+   <p style="margin:6px 0 0;font-weight:700;color:#b45309">✍️ आवश्यक निर्देश: नीचे दिए सही उत्तर अपनी कॉपी से match करके नोट कर लें।</p>`;
+  let rows='<tr><th>उप-विषय</th><th>कुल</th><th>सही</th><th>गलत</th><th>छोड़े</th><th>सटीकता</th></tr>';
+  Object.keys(TOPICS).forEach(k=>{const p=per[k],pp=Math.round(p.c/p.t*100);rows+=`<tr><td><b>${TOPICS[k].n}</b><br><small style="color:var(--mut)">${TOPICS[k].en}</small></td><td>${p.t}</td><td style="color:var(--ok);font-weight:700">${p.c}</td><td style="color:var(--bad);font-weight:700">${p.w}</td><td>${p.u}</td><td><b>${pp}%</b><div class="bar"><i style="width:${pp}%;background:${pp>=70?'#16a34a':pp>=40?'#f59e0b':'#dc2626'}"></i></div></td></tr>`});
+  $('topicTbl').innerHTML=rows;
+  // suggestions
+  const s=[];
+  if(pct>=90)s.push('🏆 शानदार प्रदर्शन! गति का अध्याय आपको बहुत अच्छे से समझ आ गया है। अब इसी स्तर पर गुरुत्वाकर्षण व बल एवं गति के नियम अध्यायों की तैयारी करें।');
+  else if(pct>=75)s.push('🌟 बहुत बढ़िया! आपकी पकड़ मज़बूत है। गलत प्रश्नों की व्याख्या एक बार ध्यान से पढ़ें, ताकि पूर्ण अंक पाए जा सकें।');
+  else if(pct>=50)s.push('👍 अच्छा प्रयास! आधार ठीक है, पर परीक्षा में अच्छे अंकों के लिए सूत्रों और ग्राफ़ की व्याख्या पर और अभ्यास करें।');
+  else if(pct>=33)s.push('📘 आप उत्तीर्ण सीमा के आसपास हैं। पहले परिभाषाएँ (दूरी, विस्थापन, चाल, वेग, त्वरण) और तीनों समीकरण याद करें, फिर संख्यात्मक प्रश्न हल करें।');
+  else s.push('💪 निराश न हों – हर टॉपर कभी यहीं से शुरू होता है। NCERT पाठ को एक बार पूरा पढ़ें, उदाहरण स्वयं हल करें और फिर यह टेस्ट दोबारा दें।');
+  const weak=Object.keys(TOPICS).filter(k=>per[k].c/per[k].t<.5);
+  if(weak.length)s.push('🎯 कमज़ोर क्षेत्र: <b>'+weak.map(k=>TOPICS[k].n).join(', ')+'</b> – इन पर विशेष ध्यान दें।');
+  else s.push('✅ सभी उप-विषयों में संतुलित प्रदर्शन है – इसे बनाए रखें।');
+  if(per.num.c/per.num.t<.7)s.push('🧮 संख्यात्मक में: पहले "दिया है" लिखें, मात्रक (km/h → m/s: ×5/18) बदलें, फिर सही समीकरण चुनें।');
+  if(per.graph.c/per.graph.t<.7)s.push('📈 ग्राफ़ में याद रखें: s–t का ढाल = चाल/वेग, v–t का ढाल = त्वरण, v–t के नीचे का क्षेत्रफल = विस्थापन।');
+  if(u>5)s.push('⏱ आपने '+u+' प्रश्न छोड़ दिए – समय प्रबंधन सुधारें: पहले आसान प्रश्न हल करें और कठिन पर "पुनर्विचार" लगाएँ।');
+  if(w>8)s.push('🔍 कई उत्तर गलत हुए – विकल्प चुनने से पहले सभी चारों विकल्प पढ़ें और कथन-कारण प्रश्नों में A व R को अलग-अलग जाँचें।');
+  s.push('🔬 ऊपर दिए Motion Explorer से u, a, t बदलकर ग्राफ़ का व्यवहार देखें और अवधारणा पक्की करें।');
+  $('sugBox').innerHTML='<ul style="margin:0;padding-left:20px">'+s.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  filter='all';renderFilters();renderReview()
+}
+function stat(i){const x=R.ans[i];return x===null?'un':x===Q[i].a?'ok':'no'}
+function renderFilters(){
+  const cnt={all:TOTAL,no:R.w,un:R.u};
+  $('filters').innerHTML=[['all','📚 सभी (All)'],['no','✘ गलत (Incorrect)'],['un','⏭ छोड़े गए (Unattempted)']].map(([k,l])=>`<button type="button" class="fbtn ${filter===k?'on':''}" data-f="${k}" data-sfx>${l} (${cnt[k]})</button>`).join('')
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;sfx.click();renderFilters();renderReview()});
+function renderReview(){
+  let html='';
+  Q.forEach((q,i)=>{
+    const st=stat(i);if(filter!=='all'&&filter!==st)return;
+    const sel=R.ans[i],t=TOPICS[q.c];
+    const badge=st==='ok'?'<span class="badge b-ok">✔ सही</span>':st==='no'?'<span class="badge b-no">✘ गलत</span>':'<span class="badge b-un">⏭ छोड़ा गया</span>';
+    html+=`<div class="card rv ${st}">
+     <div class="qhead"><span class="qno">प्रश्न ${i+1}</span><span><span class="tag ${t.cls}">${t.n}</span> ${badge}${R.mark[i]?' <span class="tag" style="background:#ede9fe;color:#5b21b6">🔖</span>':''}</span></div>
+     <div class="qtext">${q.q}</div>
+     ${q.fig?`<div class="fig">${q.fig}</div>`:''}
+     <div class="opts">${q.o.map((o,k)=>{let cl='opt static';if(k===q.a)cl+=' right';else if(k===sel)cl+=' wrong';return `<div class="${cl}"><span class="ol">${L4[k]}</span><span>${o}${k===q.a?' <b style="color:var(--ok)">✔ सही उत्तर</b>':''}${k===sel&&k!==q.a?' <b style="color:var(--bad)">✘ आपका उत्तर</b>':''}${k===sel&&k===q.a?' <b style="color:var(--ok)">(आपका उत्तर)</b>':''}</span></div>`}).join('')}</div>
+     <div class="ansline">आपका उत्तर: <span style="color:${st==='ok'?'var(--ok)':st==='no'?'var(--bad)':'var(--warn)'}">${sel===null?'— (छोड़ा गया)':L4[sel]}</span> &nbsp;|&nbsp; सही उत्तर: <span style="color:var(--ok)">${L4[q.a]}</span></div>
+     <div class="expl"><b>📝 चरण-दर-चरण हल / व्याख्या:</b><ol>${q.e.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`
+  });
+  $('review').innerHTML=html||'<div class="card" style="text-align:center;font-weight:700">🎉 इस श्रेणी में कोई प्रश्न नहीं है।</div>'
+}
+$('printBtn').onclick=()=>window.print();
+$('againBtn').onclick=()=>{R=null;$('nameIn').value=localStorage.getItem(NKEY)||'';show('welcome')};
+
+/* ================= MOTION EXPLORER ================= */
+const EX={tc:10,raf:0};
+const fmt=n=>Math.abs(n)<1e-9?'0':String(+n.toFixed(2));
+const niceStep=(r,n)=>{const raw=r/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return(f<1.5?1:f<3?2:f<7?5:10)*p};
+function plot(cv,fn,Tm,tc,o){
+  const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+  const N=140,vals=[];for(let i=0;i<=N;i++)vals.push(fn(Tm*i/N));
+  let mn=Math.min(0,...vals),mx=Math.max(0,...vals);if(mx-mn<1e-6)mx=mn+1;const pad=(mx-mn)*.1;mx+=pad;if(mn<0)mn-=pad;
+  const Lm=48,Rm=14,Tp=26,Bm=32,X=t=>Lm+(w-Lm-Rm)*t/Tm,Y=v=>h-Bm-(h-Bm-Tp)*(v-mn)/(mx-mn);
+  c.font='11px sans-serif';c.textBaseline='middle';
+  const sy=niceStep(mx-mn,5);c.strokeStyle='#e2e8f0';c.fillStyle='#475569';c.lineWidth=1;c.textAlign='right';
+  for(let v=Math.ceil(mn/sy)*sy;v<=mx+1e-9;v+=sy){c.beginPath();c.moveTo(Lm,Y(v));c.lineTo(w-Rm,Y(v));c.stroke();c.fillText(fmt(v),Lm-6,Y(v))}
+  const sx=niceStep(Tm,6);c.textAlign='center';c.textBaseline='top';
+  for(let t=0;t<=Tm+1e-9;t+=sx){c.beginPath();c.moveTo(X(t),Tp);c.lineTo(X(t),h-Bm);c.stroke();c.fillText(fmt(t),X(t),h-Bm+5)}
+  c.strokeStyle='#0f172a';c.lineWidth=1.6;c.beginPath();c.moveTo(Lm,Tp-6);c.lineTo(Lm,h-Bm);c.moveTo(Lm,Y(0));c.lineTo(w-Rm,Y(0));c.stroke();
+  c.fillStyle='#0f172a';c.font='bold 12px sans-serif';c.textAlign='left';c.textBaseline='top';c.fillText(o.title,Lm+6,4);
+  c.textAlign='right';c.textBaseline='bottom';c.fillText(o.xl,w-Rm,h-2);
+  // area under v-t
+  if(o.area){c.fillStyle='rgba(99,102,241,.2)';c.beginPath();c.moveTo(X(0),Y(0));for(let i=0;i<=N;i++){const t=Tm*i/N;if(t>tc)break;c.lineTo(X(t),Y(vals[i]))}c.lineTo(X(Math.min(tc,Tm)),Y(0));c.closePath();c.fill()}
+  // faint full curve
+  c.strokeStyle='#cbd5e1';c.lineWidth=2;c.beginPath();vals.forEach((v,i)=>{const t=Tm*i/N;i?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v))});c.stroke();
+  // progress curve
+  c.strokeStyle=o.color;c.lineWidth=3;c.beginPath();for(let i=0;i<=N;i++){const t=Tm*i/N;if(t>tc+1e-9)break;i?c.lineTo(X(t),Y(vals[i])):c.moveTo(X(t),Y(vals[i]))}c.lineTo(X(tc),Y(fn(tc)));c.stroke();
+  c.fillStyle='#dc2626';c.beginPath();c.arc(X(tc),Y(fn(tc)),5,0,7);c.fill();
+  return{mn,mx}
+}
+function exUpdate(full){
+  const u=+$('sU').value,a=+$('sA').value,t=+$('sT').value;
+  $('oU').textContent=u+' m/s';$('oA').textContent=a+' m/s²';$('oT').textContent=t+' s';
+  if(full)EX.tc=t;EX.tc=Math.min(EX.tc,t);const tc=EX.tc;
+  const sF=x=>u*x+.5*a*x*x,vF=x=>u+a*x;
+  plot($('cvS'),sF,t,tc,{title:'विस्थापन–समय ग्राफ़ (s–t)',xl:'t (s) →',color:'#2563eb'});
+  plot($('cvV'),vF,t,tc,{title:'वेग–समय ग्राफ़ (v–t) • छायांकित क्षेत्र = विस्थापन',xl:'t (s) →',color:'#dc2626',area:true});
+  const v=vF(tc),s=sF(tc);
+  let smin=0,smax=0;for(let i=0;i<=100;i++){const x=sF(t*i/100);smin=Math.min(smin,x);smax=Math.max(smax,x)}
+  const rng=(smax-smin)||1;$('car').style.left=`calc(${(s-smin)/rng*100}% - ${(s-smin)/rng*28}px)`;
+  const rev=(u*a<0)?`<br><small>⚠ वस्तु t = ${fmt(-u/a)} s पर रुककर दिशा बदलती है; इसलिए दूरी ≠ विस्थापन।</small>`:'';
+  $('readout').innerHTML=`<div>समय <i>t</i> = <b>${fmt(tc)} s</b></div><div>वेग <i>v</i> = <i>u</i> + <i>at</i> = ${u} + (${a})(${fmt(tc)}) = <b>${fmt(v)} m/s</b></div><div>विस्थापन <i>s</i> = <i>ut</i> + ½<i>at</i><sup>2</sup> = <b>${fmt(s)} m</b></div><div>जाँच: <i>v</i><sup>2</sup> − <i>u</i><sup>2</sup> = <b>${fmt(v*v-u*u)}</b> = 2<i>as</i> = <b>${fmt(2*a*s)}</b> ✔${rev}</div>`
+}
+function exPlay(){
+  cancelAnimationFrame(EX.raf);const t=+$('sT').value,dur=4500,st=performance.now();EX.tc=0;
+  const step=now=>{const k=Math.min(1,(now-st)/dur);EX.tc=t*k;exUpdate(false);if(k<1)EX.raf=requestAnimationFrame(step)};
+  EX.raf=requestAnimationFrame(step)
+}
+['sU','sA','sT'].forEach(id=>$(id).addEventListener('input',()=>{cancelAnimationFrame(EX.raf);exUpdate(true)}));
+$('exPlay').onclick=exPlay;
+$('exReset').onclick=()=>{cancelAnimationFrame(EX.raf);$('sU').value=0;$('sA').value=2;$('sT').value=10;exUpdate(true)};
+function openExp(){$('dback').classList.remove('hidden');$('drawer').classList.add('open');setTimeout(()=>exUpdate(true),60);sfx.chime()}
+function closeExp(){$('drawer').classList.remove('open');$('dback').classList.add('hidden');cancelAnimationFrame(EX.raf)}
+$('openExpW').onclick=openExp;$('openExpR').onclick=openExp;$('closeExp').onclick=closeExp;$('dback').onclick=closeExp;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExp()});
+window.addEventListener('resize',()=>{if($('drawer').classList.contains('open'))exUpdate(false)});
+
+/* ================= INIT ================= */
+$('startBtn').onclick=startTest;
+$('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')startTest()});
+$('nameIn').addEventListener('input',()=>$('nameErr').classList.add('hidden'));
+window.addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+(function init(){
+  syncSfxUI();
+  try{$('nameIn').value=localStorage.getItem(NKEY)||''}catch(e){}
+  const s=loadSession();
+  if(s){
+    S=s;S.cur=Math.min(Math.max(+S.cur||0,0),TOTAL-1);remaining=Math.max(0,Math.min(DURATION,Math.floor(S.remaining)));S.vis[S.cur]=true;
+    if(remaining<=0){enterTest();finish(true);return}
+    enterTest();toast(`🔄 ${S.name}, आपका पिछला सेशन पुनः प्राप्त हुआ – बचा समय ${$('timerTxt').textContent}`,4200)
+  }else show('welcome')
+})();
+</script>
+</body>
+</html>
